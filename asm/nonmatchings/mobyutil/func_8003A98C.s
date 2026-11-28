@@ -17,7 +17,7 @@ glabel func_8003A98C
     /* 2B1B4 8003A9B4 1800B2AF */  sw         $s2, 0x18($sp)
     /* 2B1B8 8003A9B8 1000B0AF */  sw         $s0, 0x10($sp)
     /* 2B1BC 8003A9BC 0000308E */  lw         $s0, 0x0($s1)
-    /* 2B1C0 8003A9C0 DB6F000C */  jal        func_8001BF6C
+    /* 2B1C0 8003A9C0 DB6F000C */  jal        OctDistance
     /* 2B1C4 8003A9C4 0C002426 */   addiu     $a0, $s1, 0xC
     /* 2B1C8 8003A9C8 21404000 */  addu       $t0, $v0, $zero
     /* 2B1CC 8003A9CC 05000392 */  lbu        $v1, 0x5($s0)
@@ -89,10 +89,10 @@ glabel func_8003A98C
     /* 2B2B8 8003AAB8 F49F428C */  lw         $v0, %lo((g_Spyro + 0x4))($v0)
     /* 2B2BC 8003AABC 1000258E */  lw         $a1, 0x10($s1)
     /* 2B2C0 8003AAC0 23206400 */  subu       $a0, $v1, $a0
-    /* 2B2C4 8003AAC4 2E6D000C */  jal        func_8001B4B8
+    /* 2B2C4 8003AAC4 2E6D000C */  jal        Atan2
     /* 2B2C8 8003AAC8 23284500 */   subu      $a1, $v0, $a1
     /* 2B2CC 8003AACC 46002492 */  lbu        $a0, 0x46($s1)
-    /* 2B2D0 8003AAD0 A76F000C */  jal        func_8001BE9C
+    /* 2B2D0 8003AAD0 A76F000C */  jal        AngleDistance
     /* 2B2D4 8003AAD4 21284000 */   addu      $a1, $v0, $zero
     /* 2B2D8 8003AAD8 2A104202 */  slt        $v0, $s2, $v0
     /* 2B2DC 8003AADC 73004014 */  bnez       $v0, .L8003ACAC
@@ -106,11 +106,11 @@ glabel func_8003A98C
     /* 2B2F8 8003AAF8 0780053C */  lui        $a1, %hi((g_Spyro + 0x4))
     /* 2B2FC 8003AAFC F49FA58C */  lw         $a1, %lo((g_Spyro + 0x4))($a1)
     /* 2B300 8003AB00 23206400 */  subu       $a0, $v1, $a0
-    /* 2B304 8003AB04 2E6D000C */  jal        func_8001B4B8
+    /* 2B304 8003AB04 2E6D000C */  jal        Atan2
     /* 2B308 8003AB08 23284500 */   subu      $a1, $v0, $a1
     /* 2B30C 8003AB0C 0780043C */  lui        $a0, %hi((g_Spyro + 0xE))
     /* 2B310 8003AB10 FE9F8490 */  lbu        $a0, %lo((g_Spyro + 0xE))($a0)
-    /* 2B314 8003AB14 A76F000C */  jal        func_8001BE9C
+    /* 2B314 8003AB14 A76F000C */  jal        AngleDistance
     /* 2B318 8003AB18 21284000 */   addu      $a1, $v0, $zero
     /* 2B31C 8003AB1C 2A108202 */  slt        $v0, $s4, $v0
     /* 2B320 8003AB20 62004014 */  bnez       $v0, .L8003ACAC

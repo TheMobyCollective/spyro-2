@@ -24,15 +24,15 @@ glabel func_80032B94
     /* 233D0 80032BD0 1800A427 */  addiu      $a0, $sp, 0x18
     /* 233D4 80032BD4 0780103C */  lui        $s0, %hi((g_Spyro + 0x88))
     /* 233D8 80032BD8 78A01026 */  addiu      $s0, $s0, %lo((g_Spyro + 0x88))
-    /* 233DC 80032BDC 6C6F000C */  jal        func_8001BDB0
+    /* 233DC 80032BDC 6C6F000C */  jal        VecCopy
     /* 233E0 80032BE0 21280002 */   addu      $a1, $s0, $zero
     /* 233E4 80032BE4 1800A427 */  addiu      $a0, $sp, 0x18
-    /* 233E8 80032BE8 526F000C */  jal        func_8001BD48
+    /* 233E8 80032BE8 526F000C */  jal        VecShiftRight
     /* 233EC 80032BEC 03000524 */   addiu     $a1, $zero, 0x3
     /* 233F0 80032BF0 1800A427 */  addiu      $a0, $sp, 0x18
     /* 233F4 80032BF4 21288000 */  addu       $a1, $a0, $zero
     /* 233F8 80032BF8 78FF1026 */  addiu      $s0, $s0, -0x88
-    /* 233FC 80032BFC 736F000C */  jal        func_8001BDCC
+    /* 233FC 80032BFC 736F000C */  jal        VecAdd
     /* 23400 80032C00 21300002 */   addu      $a2, $s0, $zero
     /* 23404 80032C04 1000A0AF */  sw         $zero, 0x10($sp)
     /* 23408 80032C08 21200002 */  addu       $a0, $s0, $zero

@@ -25,7 +25,7 @@ typedef struct {
 } Tracer;
 extern Tracer D_8006A2B4[0x20]; // 0xD80
 
-void func_8001C13C(Vector3D16*, Vector3D16*); // fDivVectorBy4AndMakeShort
-void func_8001C1C4(Vector3D16*, Vector3D16*); // fSetShortVector
+void VecToShortVecScaled(Vector3D16*, Vector3D16*); // fDivVectorBy4AndMakeShort
+void ShortVecCopy(Vector3D16*, Vector3D16*); // fSetShortVector
 
 #endif

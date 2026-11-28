@@ -152,7 +152,7 @@ glabel func_level_42_8006E78C
     /* 2DCFE84 8006E8E8 00000000 */   nop
     /* 2DCFE88 8006E8EC 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 2DCFE8C 8006E8F0 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 2DCFE90 8006E8F4 6C6F000C */  jal        func_8001BDB0
+    /* 2DCFE90 8006E8F4 6C6F000C */  jal        VecCopy
     /* 2DCFE94 8006E8F8 1000A427 */   addiu     $a0, $sp, 0x10
     /* 2DCFE98 8006E8FC 1000A427 */  addiu      $a0, $sp, 0x10
     /* 2DCFE9C 8006E900 1800A28F */  lw         $v0, 0x18($sp)

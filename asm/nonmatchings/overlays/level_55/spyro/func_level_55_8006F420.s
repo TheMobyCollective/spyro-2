@@ -498,7 +498,7 @@ glabel func_level_55_8006F420
     /* 3D20024 8006FA88 E1014014 */  bnez       $v0, .Llevel_55_80070210
     /* 3D20028 8006FA8C 11000424 */   addiu     $a0, $zero, 0x11
     /* 3D2002C 8006FA90 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* 3D20030 8006FA94 886E000C */  jal        func_8001BA20
+    /* 3D20030 8006FA94 886E000C */  jal        VecMagnitude
     /* 3D20034 8006FA98 01000524 */   addiu     $a1, $zero, 0x1
     /* 3D20038 8006FA9C 00044228 */  slti       $v0, $v0, 0x400
     /* 3D2003C 8006FAA0 DB014014 */  bnez       $v0, .Llevel_55_80070210
@@ -593,7 +593,7 @@ glabel func_level_55_8006F420
     /* 3D2018C 8006FBF0 87014014 */  bnez       $v0, .Llevel_55_80070210
     /* 3D20190 8006FBF4 11000424 */   addiu     $a0, $zero, 0x11
     /* 3D20194 8006FBF8 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* 3D20198 8006FBFC 886E000C */  jal        func_8001BA20
+    /* 3D20198 8006FBFC 886E000C */  jal        VecMagnitude
     /* 3D2019C 8006FC00 01000524 */   addiu     $a1, $zero, 0x1
     /* 3D201A0 8006FC04 00044228 */  slti       $v0, $v0, 0x400
     /* 3D201A4 8006FC08 81014014 */  bnez       $v0, .Llevel_55_80070210
@@ -686,7 +686,7 @@ glabel func_level_55_8006F420
     /* 3D202EC 8006FD50 2F014014 */  bnez       $v0, .Llevel_55_80070210
     /* 3D202F0 8006FD54 11000424 */   addiu     $a0, $zero, 0x11
     /* 3D202F4 8006FD58 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* 3D202F8 8006FD5C 886E000C */  jal        func_8001BA20
+    /* 3D202F8 8006FD5C 886E000C */  jal        VecMagnitude
     /* 3D202FC 8006FD60 01000524 */   addiu     $a1, $zero, 0x1
     /* 3D20300 8006FD64 00044228 */  slti       $v0, $v0, 0x400
     /* 3D20304 8006FD68 29014014 */  bnez       $v0, .Llevel_55_80070210

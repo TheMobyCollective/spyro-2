@@ -663,7 +663,7 @@ glabel func_800495E8
     /* 39E88 80049688 00002623 */  addi       $a2, $t9, 0x0 /* handwritten instruction */
     /* 39E8C 8004968C 0000F923 */  addi       $t9, $ra, 0x0 /* handwritten instruction */
     /* 39E90 80049690 801F053C */  lui        $a1, (0x1F800000 >> 16)
-    /* 39E94 80049694 B26D000C */  jal        func_8001B6C8
+    /* 39E94 80049694 B26D000C */  jal        RotVec8ToMatrix
     /* 39E98 80049698 10000423 */   addi      $a0, $t8, 0x10 /* handwritten instruction */
     /* 39E9C 8004969C 00003F23 */  addi       $ra, $t9, 0x0 /* handwritten instruction */
     /* 39EA0 800496A0 801F063C */  lui        $a2, (0x1F800010 >> 16)

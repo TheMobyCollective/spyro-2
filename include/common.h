@@ -243,7 +243,7 @@ typedef struct {
     int m_0x210;                       // 0x210–0x213
     int m_0x214;                       // 0x214–0x217; state (values 0, 1, 2)
     void *m_0x218;                     // 0x218–0x21B; temporary input pointer
-    Vector3D m_Vector_0x21C;           // 0x21C–0x227; passed to func_8001BDA0
+    Vector3D m_Vector_0x21C;           // 0x21C–0x227; passed to VecNull
 
     unsigned char m_0x228;             // 0x228
     unsigned char m_0x229;             // 0x229

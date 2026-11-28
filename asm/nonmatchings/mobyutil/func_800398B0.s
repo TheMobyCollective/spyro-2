@@ -32,7 +32,7 @@ glabel func_800398B0
     /* 2A114 80039914 2328A200 */  subu       $a1, $a1, $v0
     /* 2A118 80039918 2330C500 */  subu       $a2, $a2, $a1
     /* 2A11C 8003991C 21280000 */  addu       $a1, $zero, $zero
-    /* 2A120 80039920 886E000C */  jal        func_8001BA20
+    /* 2A120 80039920 886E000C */  jal        VecMagnitude
     /* 2A124 80039924 1400A6AF */   sw        $a2, 0x14($sp)
     /* 2A128 80039928 6748043C */  lui        $a0, (0x4867CCCF >> 16)
     /* 2A12C 8003992C CFCC8434 */  ori        $a0, $a0, (0x4867CCCF & 0xFFFF)

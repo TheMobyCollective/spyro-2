@@ -17,7 +17,7 @@ void func_level_50_80070308(void) {
 // https://decomp.me/scratch/Xc9ku - 100%
 //INCLUDE_ASM("asm/nonmatchings/overlays/level_50/camera", func_level_50_80070330);
 
-void func_8001BDB0(int*, Spyro*);                      /* extern */
+void VecCopy(int*, Spyro*);                      /* extern */
 void func_8001EE18(int*, int*, Spyro*);                /* extern */
 
 void func_level_50_80070330(int arg0) {
@@ -30,7 +30,7 @@ void func_level_50_80070330(int arg0) {
         g_Camera.m_0x142 = 1;
         g_Camera.m_0x145 = 0;
         g_Camera.unk_0x5C = 0;
-        func_8001BDB0(&g_Camera.m_CameraSubstate + 0x4, &g_Spyro);
+        VecCopy(&g_Camera.m_CameraSubstate + 0x4, &g_Spyro);
         temp_s0 = &g_Camera.m_CameraSubstate + 0xB;
         g_Camera.m_0x6C = g_Spyro.m_Vector_0x64.z;
         func_8001EE18(temp_s0, &g_Camera.m_CameraSubstate - 0xA, &g_Spyro);

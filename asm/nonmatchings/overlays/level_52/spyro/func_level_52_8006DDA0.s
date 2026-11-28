@@ -37,7 +37,7 @@ glabel func_level_52_8006DDA0
     /* 3B00BAC 8006DE10 44A020AC */  sw         $zero, %lo((g_Spyro + 0x54))($at)
     /* 3B00BB0 8006DE14 0780013C */  lui        $at, %hi((g_Spyro + 0x1BC))
     /* 3B00BB4 8006DE18 ACA120A0 */  sb         $zero, %lo((g_Spyro + 0x1BC))($at)
-    /* 3B00BB8 8006DE1C 686F000C */  jal        func_8001BDA0
+    /* 3B00BB8 8006DE1C 686F000C */  jal        VecNull
     /* 3B00BBC 8006DE20 3C006424 */   addiu     $a0, $v1, 0x3C
     /* 3B00BC0 8006DE24 0780053C */  lui        $a1, %hi((g_Spyro + 0x218))
     /* 3B00BC4 8006DE28 08A2A58C */  lw         $a1, %lo((g_Spyro + 0x218))($a1)

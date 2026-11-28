@@ -98,7 +98,7 @@ glabel func_level_43_80070368
     /* 2FC7A4C 800704B0 E47E1026 */  addiu      $s0, $s0, %lo((g_Camera + 0x60))
     /* 2FC7A50 800704B4 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 2FC7A54 800704B8 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 2FC7A58 800704BC 6C6F000C */  jal        func_8001BDB0
+    /* 2FC7A58 800704BC 6C6F000C */  jal        VecCopy
     /* 2FC7A5C 800704C0 21200002 */   addu      $a0, $s0, $zero
     /* 2FC7A60 800704C4 80000426 */  addiu      $a0, $s0, 0x80
     /* 2FC7A64 800704C8 80101200 */  sll        $v0, $s2, 2
@@ -194,7 +194,7 @@ glabel func_level_43_80070368
     /* 2FC7BAC 80070610 E47E3126 */  addiu      $s1, $s1, %lo((g_Camera + 0x60))
     /* 2FC7BB0 80070614 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 2FC7BB4 80070618 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 2FC7BB8 8007061C 6C6F000C */  jal        func_8001BDB0
+    /* 2FC7BB8 8007061C 6C6F000C */  jal        VecCopy
     /* 2FC7BBC 80070620 21202002 */   addu      $a0, $s1, $zero
     /* 2FC7BC0 80070624 80002426 */  addiu      $a0, $s1, 0x80
     /* 2FC7BC4 80070628 80801200 */  sll        $s0, $s2, 2
@@ -223,7 +223,7 @@ glabel func_level_43_80070368
     /* 2FC7C18 8007067C 0680053C */  lui        $a1, %hi((g_Camera + 0x16C))
     /* 2FC7C1C 80070680 F07FA58C */  lw         $a1, %lo((g_Camera + 0x16C))($a1)
     /* 2FC7C20 80070684 28FF2426 */  addiu      $a0, $s1, -0xD8
-    /* 2FC7C24 80070688 6C6F000C */  jal        func_8001BDB0
+    /* 2FC7C24 80070688 6C6F000C */  jal        VecCopy
     /* 2FC7C28 8007068C 0C00A524 */   addiu     $a1, $a1, 0xC
     /* 2FC7C2C 80070690 A8FF2426 */  addiu      $a0, $s1, -0x58
     /* 2FC7C30 80070694 80801200 */  sll        $s0, $s2, 2
@@ -310,7 +310,7 @@ glabel func_level_43_80070368
     /* 2FC7D68 800707CC E47E3126 */  addiu      $s1, $s1, %lo((g_Camera + 0x60))
     /* 2FC7D6C 800707D0 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 2FC7D70 800707D4 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 2FC7D74 800707D8 6C6F000C */  jal        func_8001BDB0
+    /* 2FC7D74 800707D8 6C6F000C */  jal        VecCopy
     /* 2FC7D78 800707DC 21202002 */   addu      $a0, $s1, $zero
     /* 2FC7D7C 800707E0 80002426 */  addiu      $a0, $s1, 0x80
     /* 2FC7D80 800707E4 80801200 */  sll        $s0, $s2, 2

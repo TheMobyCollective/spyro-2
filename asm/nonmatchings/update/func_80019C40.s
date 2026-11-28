@@ -83,26 +83,26 @@ glabel func_80019C40
   .L80019D5C:
     /* A55C 80019D5C 28002526 */  addiu      $a1, $s1, 0x28
     /* A560 80019D60 1C003126 */  addiu      $s1, $s1, 0x1C
-    /* A564 80019D64 806F000C */  jal        func_8001BE00
+    /* A564 80019D64 806F000C */  jal        VecSub
     /* A568 80019D68 21302002 */   addu      $a2, $s1, $zero
     /* A56C 80019D6C 1000A427 */  addiu      $a0, $sp, 0x10
     /* A570 80019D70 0780063C */  lui        $a2, %hi(D_800698EC)
     /* A574 80019D74 EC98C68C */  lw         $a2, %lo(D_800698EC)($a2)
-    /* A578 80019D78 8D6F000C */  jal        func_8001BE34
+    /* A578 80019D78 8D6F000C */  jal        VecMult
     /* A57C 80019D7C 21288000 */   addu      $a1, $a0, $zero
     /* A580 80019D80 1000A427 */  addiu      $a0, $sp, 0x10
     /* A584 80019D84 21288000 */  addu       $a1, $a0, $zero
-    /* A588 80019D88 986F000C */  jal        func_8001BE60
+    /* A588 80019D88 986F000C */  jal        VecDivide
     /* A58C 80019D8C 20000624 */   addiu     $a2, $zero, 0x20
     /* A590 80019D90 0680103C */  lui        $s0, %hi((g_Camera + 0x28))
     /* A594 80019D94 AC7E1026 */  addiu      $s0, $s0, %lo((g_Camera + 0x28))
     /* A598 80019D98 21200002 */  addu       $a0, $s0, $zero
     /* A59C 80019D9C 21282002 */  addu       $a1, $s1, $zero
-    /* A5A0 80019DA0 736F000C */  jal        func_8001BDCC
+    /* A5A0 80019DA0 736F000C */  jal        VecAdd
     /* A5A4 80019DA4 1000A627 */   addiu     $a2, $sp, 0x10
     /* A5A8 80019DA8 0780043C */  lui        $a0, %hi(D_8006B2EE)
     /* A5AC 80019DAC EEB28484 */  lh         $a0, %lo(D_8006B2EE)($a0)
-    /* A5B0 80019DB0 996D000C */  jal        func_8001B664
+    /* A5B0 80019DB0 996D000C */  jal        Cos
     /* A5B4 80019DB4 00000000 */   nop
     /* A5B8 80019DB8 0780033C */  lui        $v1, %hi(D_8006B2F0)
     /* A5BC 80019DBC F0B2638C */  lw         $v1, %lo(D_8006B2F0)($v1)
@@ -124,7 +124,7 @@ glabel func_80019C40
     /* A5FC 80019DFC 12180000 */  mflo       $v1
     /* A600 80019E00 031B0300 */  sra        $v1, $v1, 12
     /* A604 80019E04 23104300 */  subu       $v0, $v0, $v1
-    /* A608 80019E08 876D000C */  jal        func_8001B61C
+    /* A608 80019E08 876D000C */  jal        Sin
     /* A60C 80019E0C 000002AE */   sw        $v0, 0x0($s0)
     /* A610 80019E10 0780033C */  lui        $v1, %hi(D_8006B2F0)
     /* A614 80019E14 F0B2638C */  lw         $v1, %lo(D_8006B2F0)($v1)
@@ -151,7 +151,7 @@ glabel func_80019C40
     /* A668 80019E68 23104300 */  subu       $v0, $v0, $v1
     /* A66C 80019E6C 0680013C */  lui        $at, %hi((g_Camera + 0x2C))
     /* A670 80019E70 B07E22AC */  sw         $v0, %lo((g_Camera + 0x2C))($at)
-    /* A674 80019E74 C06F000C */  jal        func_8001BF00
+    /* A674 80019E74 C06F000C */  jal        AngleDifference12Bit
     /* A678 80019E78 00000000 */   nop
     /* A67C 80019E7C 0780043C */  lui        $a0, %hi(D_800698EC)
     /* A680 80019E80 EC98848C */  lw         $a0, %lo(D_800698EC)($a0)
@@ -174,7 +174,7 @@ glabel func_80019C40
     /* A6C0 80019EC0 00000000 */   nop
     /* A6C4 80019EC4 0680053C */  lui        $a1, %hi((g_Camera + 0x46))
     /* A6C8 80019EC8 CA7EA584 */  lh         $a1, %lo((g_Camera + 0x46))($a1)
-    /* A6CC 80019ECC C06F000C */  jal        func_8001BF00
+    /* A6CC 80019ECC C06F000C */  jal        AngleDifference12Bit
     /* A6D0 80019ED0 21200000 */   addu      $a0, $zero, $zero
     /* A6D4 80019ED4 0780043C */  lui        $a0, %hi(D_800698EC)
     /* A6D8 80019ED8 EC98848C */  lw         $a0, %lo(D_800698EC)($a0)
@@ -341,7 +341,7 @@ glabel func_80019C40
     /* A930 8001A130 F09F8424 */  addiu      $a0, $a0, %lo(g_Spyro)
     /* A934 8001A134 0780103C */  lui        $s0, %hi(D_8006B2B8)
     /* A938 8001A138 B8B21026 */  addiu      $s0, $s0, %lo(D_8006B2B8)
-    /* A93C 8001A13C 6C6F000C */  jal        func_8001BDB0
+    /* A93C 8001A13C 6C6F000C */  jal        VecCopy
     /* A940 8001A140 21280002 */   addu      $a1, $s0, $zero
     /* A944 8001A144 0780023C */  lui        $v0, %hi(D_8006B2D0)
     /* A948 8001A148 D0B24284 */  lh         $v0, %lo(D_8006B2D0)($v0)

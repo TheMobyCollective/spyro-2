@@ -34,7 +34,7 @@ glabel func_8002BC68
     /* 1C4D4 8002BCD4 1000A427 */  addiu      $a0, $sp, 0x10
     /* 1C4D8 8002BCD8 1800A0AF */  sw         $zero, 0x18($sp)
     /* 1C4DC 8002BCDC 81FF4224 */  addiu      $v0, $v0, -0x7F
-    /* 1C4E0 8002BCE0 886E000C */  jal        func_8001BA20
+    /* 1C4E0 8002BCE0 886E000C */  jal        VecMagnitude
     /* 1C4E4 8002BCE4 1400A2AF */   sw        $v0, 0x14($sp)
     /* 1C4E8 8002BCE8 21284000 */  addu       $a1, $v0, $zero
     /* 1C4EC 8002BCEC 6000A228 */  slti       $v0, $a1, 0x60

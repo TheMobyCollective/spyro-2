@@ -49,7 +49,7 @@ glabel func_level_66_80070820
     /* 44BB658 800708BC C97F20A0 */  sb         $zero, %lo((g_Camera + 0x145))($at)
     /* 44BB65C 800708C0 0680013C */  lui        $at, %hi((g_Camera + 0x5C))
     /* 44BB660 800708C4 E07E20A0 */  sb         $zero, %lo((g_Camera + 0x5C))($at)
-    /* 44BB664 800708C8 6C6F000C */  jal        func_8001BDB0
+    /* 44BB664 800708C8 6C6F000C */  jal        VecCopy
     /* 44BB668 800708CC 2C003026 */   addiu     $s0, $s1, 0x2C
     /* 44BB66C 800708D0 21200002 */  addu       $a0, $s0, $zero
     /* 44BB670 800708D4 D8FF2526 */  addiu      $a1, $s1, -0x28

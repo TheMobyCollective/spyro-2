@@ -170,7 +170,7 @@ glabel func_level_65_8006EBE8
     /* 42C2334 8006ED98 00000000 */  nop
     /* 42C2338 8006ED9C 2F004010 */  beqz       $v0, .Llevel_65_8006EE5C
     /* 42C233C 8006EDA0 1000A427 */   addiu     $a0, $sp, 0x10
-    /* 42C2340 8006EDA4 6C6F000C */  jal        func_8001BDB0
+    /* 42C2340 8006EDA4 6C6F000C */  jal        VecCopy
     /* 42C2344 8006EDA8 A8FF0526 */   addiu     $a1, $s0, -0x58
     /* 42C2348 8006EDAC 0000038E */  lw         $v1, 0x0($s0)
     /* 42C234C 8006EDB0 0A000224 */  addiu      $v0, $zero, 0xA
@@ -241,12 +241,12 @@ glabel func_level_65_8006EBE8
     /* 42C243C 8006EEA0 0780013C */  lui        $at, %hi((g_Spyro + 0x54))
     /* 42C2440 8006EEA4 44A022AC */  sw         $v0, %lo((g_Spyro + 0x54))($at)
   .Llevel_65_8006EEA8:
-    /* 42C2444 8006EEA8 686F000C */  jal        func_8001BDA0
+    /* 42C2444 8006EEA8 686F000C */  jal        VecNull
     /* 42C2448 8006EEAC EC000426 */   addiu     $a0, $s0, 0xEC
     /* 42C244C 8006EEB0 38000426 */  addiu      $a0, $s0, 0x38
     /* 42C2450 8006EEB4 0780013C */  lui        $at, %hi((g_Spyro + 0x14C))
     /* 42C2454 8006EEB8 3CA120AC */  sw         $zero, %lo((g_Spyro + 0x14C))($at)
-    /* 42C2458 8006EEBC 886E000C */  jal        func_8001BA20
+    /* 42C2458 8006EEBC 886E000C */  jal        VecMagnitude
     /* 42C245C 8006EEC0 21280000 */   addu      $a1, $zero, $zero
     /* 42C2460 8006EEC4 0680033C */  lui        $v1, %hi(g_SoundTablePtr)
     /* 42C2464 8006EEC8 2070638C */  lw         $v1, %lo(g_SoundTablePtr)($v1)
@@ -294,7 +294,7 @@ glabel func_level_65_8006EBE8
     /* 42C24FC 8006EF60 31004010 */  beqz       $v0, .Llevel_65_8006F028
     /* 42C2500 8006EF64 2000B027 */   addiu     $s0, $sp, 0x20
     /* 42C2504 8006EF68 21200002 */  addu       $a0, $s0, $zero
-    /* 42C2508 8006EF6C 6C6F000C */  jal        func_8001BDB0
+    /* 42C2508 8006EF6C 6C6F000C */  jal        VecCopy
     /* 42C250C 8006EF70 A8FF2526 */   addiu     $a1, $s1, -0x58
     /* 42C2510 8006EF74 0000238E */  lw         $v1, 0x0($s1)
     /* 42C2514 8006EF78 0A000224 */  addiu      $v0, $zero, 0xA
@@ -379,12 +379,12 @@ glabel func_level_65_8006EBE8
   .Llevel_65_8006F0A0:
     /* 42C263C 8006F0A0 0780013C */  lui        $at, %hi((g_Spyro + 0x54))
     /* 42C2640 8006F0A4 44A022AC */  sw         $v0, %lo((g_Spyro + 0x54))($at)
-    /* 42C2644 8006F0A8 686F000C */  jal        func_8001BDA0
+    /* 42C2644 8006F0A8 686F000C */  jal        VecNull
     /* 42C2648 8006F0AC 04010426 */   addiu     $a0, $s0, 0x104
     /* 42C264C 8006F0B0 50000426 */  addiu      $a0, $s0, 0x50
     /* 42C2650 8006F0B4 0780013C */  lui        $at, %hi((g_Spyro + 0x14C))
     /* 42C2654 8006F0B8 3CA120AC */  sw         $zero, %lo((g_Spyro + 0x14C))($at)
-    /* 42C2658 8006F0BC 886E000C */  jal        func_8001BA20
+    /* 42C2658 8006F0BC 886E000C */  jal        VecMagnitude
     /* 42C265C 8006F0C0 21280000 */   addu      $a1, $zero, $zero
     /* 42C2660 8006F0C4 0680033C */  lui        $v1, %hi(g_SoundTablePtr)
     /* 42C2664 8006F0C8 2070638C */  lw         $v1, %lo(g_SoundTablePtr)($v1)
@@ -439,7 +439,7 @@ glabel func_level_65_8006EBE8
     /* 42C271C 8006F180 54FF2426 */  addiu      $a0, $s1, -0xAC
     /* 42C2720 8006F184 0780013C */  lui        $at, %hi((g_Spyro + 0x54))
     /* 42C2724 8006F188 44A020AC */  sw         $zero, %lo((g_Spyro + 0x54))($at)
-    /* 42C2728 8006F18C 886E000C */  jal        func_8001BA20
+    /* 42C2728 8006F18C 886E000C */  jal        VecMagnitude
     /* 42C272C 8006F190 21280000 */   addu      $a1, $zero, $zero
     /* 42C2730 8006F194 3000B027 */  addiu      $s0, $sp, 0x30
     /* 42C2734 8006F198 21200002 */  addu       $a0, $s0, $zero
@@ -450,7 +450,7 @@ glabel func_level_65_8006EBE8
     /* 42C2748 8006F1AC ACA122A0 */  sb         $v0, %lo((g_Spyro + 0x1BC))($at)
     /* 42C274C 8006F1B0 0780013C */  lui        $at, %hi((g_Spyro + 0x1BD))
     /* 42C2750 8006F1B4 ADA122A0 */  sb         $v0, %lo((g_Spyro + 0x1BD))($at)
-    /* 42C2754 8006F1B8 6C6F000C */  jal        func_8001BDB0
+    /* 42C2754 8006F1B8 6C6F000C */  jal        VecCopy
     /* 42C2758 8006F1BC B4FE2526 */   addiu     $a1, $s1, -0x14C
     /* 42C275C 8006F1C0 21200002 */  addu       $a0, $s0, $zero
     /* 42C2760 8006F1C4 3800A28F */  lw         $v0, 0x38($sp)

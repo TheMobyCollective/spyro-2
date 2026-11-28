@@ -385,7 +385,7 @@ glabel func_level_23_8006EF88
     /* 19AD1C4 8006F428 18A08424 */  addiu      $a0, $a0, %lo((g_Spyro + 0x28))
     /* 19AD1C8 8006F42C 000080AC */  sw         $zero, 0x0($a0)
     /* 19AD1CC 8006F430 78008424 */  addiu      $a0, $a0, 0x78
-    /* 19AD1D0 8006F434 886E000C */  jal        func_8001BA20
+    /* 19AD1D0 8006F434 886E000C */  jal        VecMagnitude
     /* 19AD1D4 8006F438 21280000 */   addu      $a1, $zero, $zero
     /* 19AD1D8 8006F43C AA2A033C */  lui        $v1, (0x2AAAAAAB >> 16)
     /* 19AD1DC 8006F440 ABAA6334 */  ori        $v1, $v1, (0x2AAAAAAB & 0xFFFF)

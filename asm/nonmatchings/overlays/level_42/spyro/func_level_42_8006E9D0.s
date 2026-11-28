@@ -121,7 +121,7 @@ glabel func_level_42_8006E9D0
     /* 2DD0058 8006EABC 44A020AC */  sw         $zero, %lo((g_Spyro + 0x54))($at)
     /* 2DD005C 8006EAC0 0780013C */  lui        $at, %hi((g_Spyro + 0x1BC))
     /* 2DD0060 8006EAC4 ACA120A0 */  sb         $zero, %lo((g_Spyro + 0x1BC))($at)
-    /* 2DD0064 8006EAC8 686F000C */  jal        func_8001BDA0
+    /* 2DD0064 8006EAC8 686F000C */  jal        VecNull
     /* 2DD0068 8006EACC 3C006424 */   addiu     $a0, $v1, 0x3C
     /* 2DD006C 8006EAD0 0780053C */  lui        $a1, %hi((g_Spyro + 0x218))
     /* 2DD0070 8006EAD4 08A2A58C */  lw         $a1, %lo((g_Spyro + 0x218))($a1)

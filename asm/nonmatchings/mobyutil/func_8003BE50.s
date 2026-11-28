@@ -31,7 +31,7 @@ glabel func_8003BE50
     /* 2C6AC 8003BEAC 60004014 */  bnez       $v0, .L8003C030
     /* 2C6B0 8003BEB0 21A80000 */   addu      $s5, $zero, $zero
     /* 2C6B4 8003BEB4 7000A48F */  lw         $a0, 0x70($sp)
-    /* 2C6B8 8003BEB8 DB6F000C */  jal        func_8001BF6C
+    /* 2C6B8 8003BEB8 DB6F000C */  jal        OctDistance
     /* 2C6BC 8003BEBC 04006526 */   addiu     $a1, $s3, 0x4
     /* 2C6C0 8003BEC0 02006386 */  lh         $v1, 0x2($s3)
     /* 2C6C4 8003BEC4 00000000 */  nop
@@ -114,7 +114,7 @@ glabel func_8003BE50
     /* 2C7E8 8003BFE8 12180000 */  mflo       $v1
     /* 2C7EC 8003BFEC 831A0300 */  sra        $v1, $v1, 10
     /* 2C7F0 8003BFF0 23104300 */  subu       $v0, $v0, $v1
-    /* 2C7F4 8003BFF4 DB6F000C */  jal        func_8001BF6C
+    /* 2C7F4 8003BFF4 DB6F000C */  jal        OctDistance
     /* 2C7F8 8003BFF8 1400A2AF */   sw        $v0, 0x14($sp)
     /* 2C7FC 8003BFFC 21184000 */  addu       $v1, $v0, $zero
     /* 2C800 8003C000 2A107400 */  slt        $v0, $v1, $s4
@@ -286,7 +286,7 @@ glabel func_8003BE50
     /* 2CA5C 8003C25C 2400A6AF */  sw         $a2, 0x24($sp)
   .L8003C260:
     /* 2CA60 8003C260 7000A58F */  lw         $a1, 0x70($sp)
-    /* 2CA64 8003C264 DB6F000C */  jal        func_8001BF6C
+    /* 2CA64 8003C264 DB6F000C */  jal        OctDistance
     /* 2CA68 8003C268 2000A427 */   addiu     $a0, $sp, 0x20
     /* 2CA6C 8003C26C 2D014228 */  slti       $v0, $v0, 0x12D
     /* 2CA70 8003C270 0F004010 */  beqz       $v0, .L8003C2B0

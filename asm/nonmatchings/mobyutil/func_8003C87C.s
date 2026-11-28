@@ -25,10 +25,10 @@ glabel func_8003C87C
     /* 2D0C4 8003C8C4 6000B68F */  lw         $s6, 0x60($sp)
     /* 2D0C8 8003C8C8 00290500 */  sll        $a1, $a1, 4
     /* 2D0CC 8003C8CC 0C00A524 */  addiu      $a1, $a1, 0xC
-    /* 2D0D0 8003C8D0 806F000C */  jal        func_8001BE00
+    /* 2D0D0 8003C8D0 806F000C */  jal        VecSub
     /* 2D0D4 8003C8D4 21282502 */   addu      $a1, $s1, $a1
     /* 2D0D8 8003C8D8 1800A427 */  addiu      $a0, $sp, 0x18
-    /* 2D0DC 8003C8DC 886E000C */  jal        func_8001BA20
+    /* 2D0DC 8003C8DC 886E000C */  jal        VecMagnitude
     /* 2D0E0 8003C8E0 01000524 */   addiu     $a1, $zero, 0x1
     /* 2D0E4 8003C8E4 2A105000 */  slt        $v0, $v0, $s0
     /* 2D0E8 8003C8E8 19004010 */  beqz       $v0, .L8003C950
@@ -57,7 +57,7 @@ glabel func_8003C87C
     /* 2D13C 8003C93C 00290500 */  sll        $a1, $a1, 4
     /* 2D140 8003C940 0C00A524 */  addiu      $a1, $a1, 0xC
     /* 2D144 8003C944 21282502 */  addu       $a1, $s1, $a1
-    /* 2D148 8003C948 806F000C */  jal        func_8001BE00
+    /* 2D148 8003C948 806F000C */  jal        VecSub
     /* 2D14C 8003C94C 020023A6 */   sh        $v1, 0x2($s1)
   .L8003C950:
     /* 2D150 8003C950 21208002 */  addu       $a0, $s4, $zero

@@ -25,7 +25,7 @@ glabel func_80038E6C
     /* 296B4 80038EB4 0400438E */  lw         $v1, 0x4($s2)
     /* 296B8 80038EB8 21280000 */  addu       $a1, $zero, $zero
     /* 296BC 80038EBC 23104300 */  subu       $v0, $v0, $v1
-    /* 296C0 80038EC0 886E000C */  jal        func_8001BA20
+    /* 296C0 80038EC0 886E000C */  jal        VecMagnitude
     /* 296C4 80038EC4 1400A2AF */   sw        $v0, 0x14($sp)
     /* 296C8 80038EC8 1A005000 */  div        $zero, $v0, $s0
     /* 296CC 80038ECC 02000016 */  bnez       $s0, .L80038ED8

@@ -573,7 +573,7 @@ glabel func_level_66_8006F7A4
     /* 44BAC9C 8006FF00 50014014 */  bnez       $v0, .Llevel_66_80070444
     /* 44BACA0 8006FF04 11000424 */   addiu     $a0, $zero, 0x11
     /* 44BACA4 8006FF08 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* 44BACA8 8006FF0C 886E000C */  jal        func_8001BA20
+    /* 44BACA8 8006FF0C 886E000C */  jal        VecMagnitude
     /* 44BACAC 8006FF10 01000524 */   addiu     $a1, $zero, 0x1
     /* 44BACB0 8006FF14 00044228 */  slti       $v0, $v0, 0x400
     /* 44BACB4 8006FF18 4A014014 */  bnez       $v0, .Llevel_66_80070444
@@ -668,7 +668,7 @@ glabel func_level_66_8006F7A4
     /* 44BAE04 80070068 F6004014 */  bnez       $v0, .Llevel_66_80070444
     /* 44BAE08 8007006C 11000424 */   addiu     $a0, $zero, 0x11
     /* 44BAE0C 80070070 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* 44BAE10 80070074 886E000C */  jal        func_8001BA20
+    /* 44BAE10 80070074 886E000C */  jal        VecMagnitude
     /* 44BAE14 80070078 01000524 */   addiu     $a1, $zero, 0x1
     /* 44BAE18 8007007C 00044228 */  slti       $v0, $v0, 0x400
     /* 44BAE1C 80070080 F0004014 */  bnez       $v0, .Llevel_66_80070444
@@ -761,7 +761,7 @@ glabel func_level_66_8006F7A4
     /* 44BAF64 800701C8 9E004014 */  bnez       $v0, .Llevel_66_80070444
     /* 44BAF68 800701CC 11000424 */   addiu     $a0, $zero, 0x11
     /* 44BAF6C 800701D0 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* 44BAF70 800701D4 886E000C */  jal        func_8001BA20
+    /* 44BAF70 800701D4 886E000C */  jal        VecMagnitude
     /* 44BAF74 800701D8 01000524 */   addiu     $a1, $zero, 0x1
     /* 44BAF78 800701DC 00044228 */  slti       $v0, $v0, 0x400
     /* 44BAF7C 800701E0 98004014 */  bnez       $v0, .Llevel_66_80070444

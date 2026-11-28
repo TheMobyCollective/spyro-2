@@ -64,7 +64,7 @@ glabel func_800156FC
     /* 5F7C 8001577C BE70000C */  jal        func_8001C2F8
     /* 5F80 80015780 BCFF0626 */   addiu     $a2, $s0, -0x44
     /* 5F84 80015784 F0FF0426 */  addiu      $a0, $s0, -0x10
-    /* 5F88 80015788 6C6F000C */  jal        func_8001BDB0
+    /* 5F88 80015788 6C6F000C */  jal        VecCopy
     /* 5F8C 8001578C E4FF0526 */   addiu     $a1, $s0, -0x1C
     /* 5F90 80015790 0780033C */  lui        $v1, %hi(D_800681C8)
     /* 5F94 80015794 C881638C */  lw         $v1, %lo(D_800681C8)($v1)

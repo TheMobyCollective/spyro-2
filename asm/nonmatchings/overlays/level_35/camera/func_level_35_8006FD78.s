@@ -28,7 +28,7 @@ glabel func_level_35_8006FD78
     /* 29D5368 8006FDCC C97F20A0 */  sb         $zero, %lo((g_Camera + 0x145))($at)
     /* 29D536C 8006FDD0 0680013C */  lui        $at, %hi((g_Camera + 0x5C))
     /* 29D5370 8006FDD4 E07E20A0 */  sb         $zero, %lo((g_Camera + 0x5C))($at)
-    /* 29D5374 8006FDD8 6C6F000C */  jal        func_8001BDB0
+    /* 29D5374 8006FDD8 6C6F000C */  jal        VecCopy
     /* 29D5378 8006FDDC 21284002 */   addu      $a1, $s2, $zero
     /* 29D537C 8006FDE0 2C003026 */  addiu      $s0, $s1, 0x2C
     /* 29D5380 8006FDE4 21200002 */  addu       $a0, $s0, $zero

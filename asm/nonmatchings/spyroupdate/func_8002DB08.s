@@ -12,10 +12,10 @@ glabel func_8002DB08
     /* 1E31C 8002DB1C E0A01026 */  addiu      $s0, $s0, %lo((g_Spyro + 0xF0))
     /* 1E320 8002DB20 21200002 */  addu       $a0, $s0, $zero
     /* 1E324 8002DB24 1800BFAF */  sw         $ra, 0x18($sp)
-    /* 1E328 8002DB28 6C6F000C */  jal        func_8001BDB0
+    /* 1E328 8002DB28 6C6F000C */  jal        VecCopy
     /* 1E32C 8002DB2C E4FF0526 */   addiu     $a1, $s0, -0x1C
     /* 1E330 8002DB30 21200002 */  addu       $a0, $s0, $zero
-    /* 1E334 8002DB34 CF6E000C */  jal        func_8001BB3C
+    /* 1E334 8002DB34 CF6E000C */  jal        VecNormalizeToSize
     /* 1E338 8002DB38 21282002 */   addu      $a1, $s1, $zero
     /* 1E33C 8002DB3C 0000028E */  lw         $v0, 0x0($s0)
     /* 1E340 8002DB40 00000000 */  nop

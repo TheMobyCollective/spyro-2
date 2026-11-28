@@ -16,7 +16,7 @@ glabel func_8002D9C4
     /* 1E1E8 8002D9E8 00000000 */  nop
     /* 1E1EC 8002D9EC 3D004004 */  bltz       $v0, .L8002DAE4
     /* 1E1F0 8002D9F0 3800B027 */   addiu     $s0, $sp, 0x38
-    /* 1E1F4 8002D9F4 686F000C */  jal        func_8001BDA0
+    /* 1E1F4 8002D9F4 686F000C */  jal        VecNull
     /* 1E1F8 8002D9F8 21200002 */   addu      $a0, $s0, $zero
     /* 1E1FC 8002D9FC 0000248E */  lw         $a0, 0x0($s1)
     /* 1E200 8002DA00 1000A527 */  addiu      $a1, $sp, 0x10
@@ -28,11 +28,11 @@ glabel func_8002D9C4
   .L8002DA18:
     /* 1E218 8002DA18 21200002 */  addu       $a0, $s0, $zero
     /* 1E21C 8002DA1C 21280002 */  addu       $a1, $s0, $zero
-    /* 1E220 8002DA20 806F000C */  jal        func_8001BE00
+    /* 1E220 8002DA20 806F000C */  jal        VecSub
     /* 1E224 8002DA24 21302002 */   addu      $a2, $s1, $zero
     /* 1E228 8002DA28 21206002 */  addu       $a0, $s3, $zero
     /* 1E22C 8002DA2C 21286002 */  addu       $a1, $s3, $zero
-    /* 1E230 8002DA30 736F000C */  jal        func_8001BDCC
+    /* 1E230 8002DA30 736F000C */  jal        VecAdd
     /* 1E234 8002DA34 21300002 */   addu      $a2, $s0, $zero
     /* 1E238 8002DA38 0C003126 */  addiu      $s1, $s1, 0xC
     /* 1E23C 8002DA3C 01005226 */  addiu      $s2, $s2, 0x1
@@ -62,15 +62,15 @@ glabel func_8002D9C4
     /* 1E29C 8002DA9C 3C00A3AF */  sw         $v1, 0x3C($sp)
     /* 1E2A0 8002DAA0 10400000 */  mfhi       $t0
     /* 1E2A4 8002DAA4 23300601 */  subu       $a2, $t0, $a2
-    /* 1E2A8 8002DAA8 486F000C */  jal        func_8001BD20
+    /* 1E2A8 8002DAA8 486F000C */  jal        VecShiftLeft
     /* 1E2AC 8002DAAC 4000A6AF */   sw        $a2, 0x40($sp)
     /* 1E2B0 8002DAB0 0780043C */  lui        $a0, %hi((g_Spyro + 0x7C))
     /* 1E2B4 8002DAB4 6CA08424 */  addiu      $a0, $a0, %lo((g_Spyro + 0x7C))
     /* 1E2B8 8002DAB8 21288000 */  addu       $a1, $a0, $zero
-    /* 1E2BC 8002DABC 736F000C */  jal        func_8001BDCC
+    /* 1E2BC 8002DABC 736F000C */  jal        VecAdd
     /* 1E2C0 8002DAC0 21306002 */   addu      $a2, $s3, $zero
     /* 1E2C4 8002DAC4 21206002 */  addu       $a0, $s3, $zero
-    /* 1E2C8 8002DAC8 886E000C */  jal        func_8001BA20
+    /* 1E2C8 8002DAC8 886E000C */  jal        VecMagnitude
     /* 1E2CC 8002DACC 01000524 */   addiu     $a1, $zero, 0x1
     /* 1E2D0 8002DAD0 21004228 */  slti       $v0, $v0, 0x21
     /* 1E2D4 8002DAD4 04004014 */  bnez       $v0, .L8002DAE8

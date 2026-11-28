@@ -11,25 +11,25 @@ glabel func_8001EE18
     /* F628 8001EE28 21880000 */  addu       $s1, $zero, $zero
     /* F62C 8001EE2C 0500C010 */  beqz       $a2, .L8001EE44
     /* F630 8001EE30 2800BFAF */   sw        $ra, 0x28($sp)
-    /* F634 8001EE34 806F000C */  jal        func_8001BE00
+    /* F634 8001EE34 806F000C */  jal        VecSub
     /* F638 8001EE38 1000A427 */   addiu     $a0, $sp, 0x10
     /* F63C 8001EE3C 947B0008 */  j          .L8001EE50
     /* F640 8001EE40 1000A427 */   addiu     $a0, $sp, 0x10
   .L8001EE44:
-    /* F644 8001EE44 6C6F000C */  jal        func_8001BDB0
+    /* F644 8001EE44 6C6F000C */  jal        VecCopy
     /* F648 8001EE48 1000A427 */   addiu     $a0, $sp, 0x10
     /* F64C 8001EE4C 1000A427 */  addiu      $a0, $sp, 0x10
   .L8001EE50:
-    /* F650 8001EE50 886E000C */  jal        func_8001BA20
+    /* F650 8001EE50 886E000C */  jal        VecMagnitude
     /* F654 8001EE54 21280000 */   addu      $a1, $zero, $zero
     /* F658 8001EE58 21204000 */  addu       $a0, $v0, $zero
     /* F65C 8001EE5C 1800A58F */  lw         $a1, 0x18($sp)
-    /* F660 8001EE60 2E6D000C */  jal        func_8001B4B8
+    /* F660 8001EE60 2E6D000C */  jal        Atan2
     /* F664 8001EE64 01000624 */   addiu     $a2, $zero, 0x1
     /* F668 8001EE68 040002AE */  sw         $v0, 0x4($s0)
     /* F66C 8001EE6C 1000A48F */  lw         $a0, 0x10($sp)
     /* F670 8001EE70 1400A58F */  lw         $a1, 0x14($sp)
-    /* F674 8001EE74 2E6D000C */  jal        func_8001B4B8
+    /* F674 8001EE74 2E6D000C */  jal        Atan2
     /* F678 8001EE78 01000624 */   addiu     $a2, $zero, 0x1
     /* F67C 8001EE7C 0000038E */  lw         $v1, 0x0($s0)
     /* F680 8001EE80 21204000 */  addu       $a0, $v0, $zero
@@ -106,7 +106,7 @@ glabel func_8001EE18
     /* F778 8001EF78 040002AE */  sw         $v0, 0x4($s0)
   .L8001EF7C:
     /* F77C 8001EF7C 1000A427 */  addiu      $a0, $sp, 0x10
-    /* F780 8001EF80 886E000C */  jal        func_8001BA20
+    /* F780 8001EF80 886E000C */  jal        VecMagnitude
     /* F784 8001EF84 01000524 */   addiu     $a1, $zero, 0x1
     /* F788 8001EF88 080002AE */  sw         $v0, 0x8($s0)
     /* F78C 8001EF8C 21102002 */  addu       $v0, $s1, $zero

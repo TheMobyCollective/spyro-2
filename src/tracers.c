@@ -25,9 +25,9 @@ void func_800504A8(void) {
             }
 
             if (D_8006A2B4[i].unk67) {
-                func_8001C1C4(&D_8006A2B4[i].unk4[D_8006A2B4[i].unk64], D_8006A2B4[i].unk0);
+                ShortVecCopy(&D_8006A2B4[i].unk4[D_8006A2B4[i].unk64], D_8006A2B4[i].unk0);
             } else {
-                func_8001C13C(&D_8006A2B4[i].unk4[D_8006A2B4[i].unk64], D_8006A2B4[i].unk0);
+                VecToShortVecScaled(&D_8006A2B4[i].unk4[D_8006A2B4[i].unk64], D_8006A2B4[i].unk0);
             }
 
         }

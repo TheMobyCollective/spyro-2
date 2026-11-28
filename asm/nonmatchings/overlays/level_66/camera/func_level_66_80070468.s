@@ -89,7 +89,7 @@ glabel func_level_66_80070468
     /* 44BB32C 80070590 E47E1026 */  addiu      $s0, $s0, %lo((g_Camera + 0x60))
     /* 44BB330 80070594 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 44BB334 80070598 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 44BB338 8007059C 6C6F000C */  jal        func_8001BDB0
+    /* 44BB338 8007059C 6C6F000C */  jal        VecCopy
     /* 44BB33C 800705A0 21200002 */   addu      $a0, $s0, $zero
     /* 44BB340 800705A4 80000426 */  addiu      $a0, $s0, 0x80
     /* 44BB344 800705A8 80101200 */  sll        $v0, $s2, 2
@@ -137,17 +137,17 @@ glabel func_level_66_80070468
   .Llevel_66_80070644:
     /* 44BB3E0 80070644 0780103C */  lui        $s0, %hi(g_Spyro)
     /* 44BB3E4 80070648 F09F1026 */  addiu      $s0, $s0, %lo(g_Spyro)
-    /* 44BB3E8 8007064C 6C6F000C */  jal        func_8001BDB0
+    /* 44BB3E8 8007064C 6C6F000C */  jal        VecCopy
     /* 44BB3EC 80070650 21280002 */   addu      $a1, $s0, $zero
     /* 44BB3F0 80070654 1000A427 */  addiu      $a0, $sp, 0x10
     /* 44BB3F4 80070658 0680053C */  lui        $a1, %hi((g_Camera + 0x16C))
     /* 44BB3F8 8007065C F07FA58C */  lw         $a1, %lo((g_Camera + 0x16C))($a1)
     /* 44BB3FC 80070660 21300002 */  addu       $a2, $s0, $zero
-    /* 44BB400 80070664 806F000C */  jal        func_8001BE00
+    /* 44BB400 80070664 806F000C */  jal        VecSub
     /* 44BB404 80070668 0C00A524 */   addiu     $a1, $a1, 0xC
     /* 44BB408 8007066C 1000A48F */  lw         $a0, 0x10($sp)
     /* 44BB40C 80070670 1400A58F */  lw         $a1, 0x14($sp)
-    /* 44BB410 80070674 2E6D000C */  jal        func_8001B4B8
+    /* 44BB410 80070674 2E6D000C */  jal        Atan2
     /* 44BB414 80070678 01000624 */   addiu     $a2, $zero, 0x1
     /* 44BB418 8007067C 0680033C */  lui        $v1, %hi((g_Camera + 0x134))
     /* 44BB41C 80070680 B87F638C */  lw         $v1, %lo((g_Camera + 0x134))($v1)
@@ -175,7 +175,7 @@ glabel func_level_66_80070468
     /* 44BB474 800706D8 00000000 */  nop
     /* 44BB478 800706DC 21005314 */  bne        $v0, $s3, .Llevel_66_80070764
     /* 44BB47C 800706E0 1000A427 */   addiu     $a0, $sp, 0x10
-    /* 44BB480 800706E4 886E000C */  jal        func_8001BA20
+    /* 44BB480 800706E4 886E000C */  jal        VecMagnitude
     /* 44BB484 800706E8 21280000 */   addu      $a1, $zero, $zero
     /* 44BB488 800706EC 21284000 */  addu       $a1, $v0, $zero
     /* 44BB48C 800706F0 0048A228 */  slti       $v0, $a1, 0x4800

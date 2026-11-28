@@ -41,7 +41,7 @@ glabel func_8003CA00
     /* 2D284 8003CA84 2000A427 */  addiu      $a0, $sp, 0x20
     /* 2D288 8003CA88 21286002 */  addu       $a1, $s3, $zero
     /* 2D28C 8003CA8C 21300000 */  addu       $a2, $zero, $zero
-    /* 2D290 8003CA90 B26D000C */  jal        func_8001B6C8
+    /* 2D290 8003CA90 B26D000C */  jal        RotVec8ToMatrix
     /* 2D294 8003CA94 2200A2A3 */   sb        $v0, 0x22($sp)
     /* 2D298 8003CA98 21206002 */  addu       $a0, $s3, $zero
     /* 2D29C 8003CA9C 1000A527 */  addiu      $a1, $sp, 0x10
@@ -49,7 +49,7 @@ glabel func_8003CA00
     /* 2D2A4 8003CAA4 32000224 */  addiu      $v0, $zero, 0x32
     /* 2D2A8 8003CAA8 1000A2AF */  sw         $v0, 0x10($sp)
     /* 2D2AC 8003CAAC 1400A0AF */  sw         $zero, 0x14($sp)
-    /* 2D2B0 8003CAB0 696E000C */  jal        func_8001B9A4
+    /* 2D2B0 8003CAB0 696E000C */  jal        VecRotateByMatrix
     /* 2D2B4 8003CAB4 1800A0AF */   sw        $zero, 0x18($sp)
     /* 2D2B8 8003CAB8 B3F20008 */  j          .L8003CACC
     /* 2D2BC 8003CABC 01005226 */   addiu     $s2, $s2, 0x1

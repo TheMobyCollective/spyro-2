@@ -156,7 +156,7 @@ glabel func_titlescreen_and_loading_8006FA98
     /* 25A34 8006FC98 0000228E */  lw         $v0, 0x0($s1)
     /* 25A38 8006FC9C 18008424 */  addiu      $a0, $a0, 0x18
     /* 25A3C 8006FCA0 21802202 */  addu       $s0, $s1, $v0
-    /* 25A40 8006FCA4 6C6F000C */  jal        func_8001BDB0
+    /* 25A40 8006FCA4 6C6F000C */  jal        VecCopy
     /* 25A44 8006FCA8 21280002 */   addu      $a1, $s0, $zero
     /* 25A48 8006FCAC 0C001026 */  addiu      $s0, $s0, 0xC
     /* 25A4C 8006FCB0 21880002 */  addu       $s1, $s0, $zero

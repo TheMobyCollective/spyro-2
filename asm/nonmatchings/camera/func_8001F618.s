@@ -16,10 +16,10 @@ glabel func_8001F618
     /* FE3C 8001F63C 5000B0AF */  sw         $s0, 0x50($sp)
     /* FE40 8001F640 0780013C */  lui        $at, %hi(D_8006ABA4)
     /* FE44 8001F644 A4AB20AC */  sw         $zero, %lo(D_8006ABA4)($at)
-    /* FE48 8001F648 806F000C */  jal        func_8001BE00
+    /* FE48 8001F648 806F000C */  jal        VecSub
     /* FE4C 8001F64C 21302002 */   addu      $a2, $s1, $zero
     /* FE50 8001F650 1800A427 */  addiu      $a0, $sp, 0x18
-    /* FE54 8001F654 886E000C */  jal        func_8001BA20
+    /* FE54 8001F654 886E000C */  jal        VecMagnitude
     /* FE58 8001F658 01000524 */   addiu     $a1, $zero, 0x1
     /* FE5C 8001F65C 83120200 */  sra        $v0, $v0, 10
     /* FE60 8001F660 01005024 */  addiu      $s0, $v0, 0x1
@@ -76,7 +76,7 @@ glabel func_8001F618
     /* FF14 8001F714 2000A2AF */  sw         $v0, 0x20($sp)
   .L8001F718:
     /* FF18 8001F718 21204002 */  addu       $a0, $s2, $zero
-    /* FF1C 8001F71C 6C6F000C */  jal        func_8001BDB0
+    /* FF1C 8001F71C 6C6F000C */  jal        VecCopy
     /* FF20 8001F720 21282002 */   addu      $a1, $s1, $zero
     /* FF24 8001F724 3100001A */  blez       $s0, .L8001F7EC
     /* FF28 8001F728 21880000 */   addu      $s1, $zero, $zero
@@ -84,7 +84,7 @@ glabel func_8001F618
     /* FF30 8001F730 21206002 */  addu       $a0, $s3, $zero
   .L8001F734:
     /* FF34 8001F734 21284002 */  addu       $a1, $s2, $zero
-    /* FF38 8001F738 736F000C */  jal        func_8001BDCC
+    /* FF38 8001F738 736F000C */  jal        VecAdd
     /* FF3C 8001F73C 1800A627 */   addiu     $a2, $sp, 0x18
     /* FF40 8001F740 1000A0AF */  sw         $zero, 0x10($sp)
     /* FF44 8001F744 21204002 */  addu       $a0, $s2, $zero
@@ -127,7 +127,7 @@ glabel func_8001F618
     /* FFCC 8001F7CC FC7D0008 */  j          .L8001F7F0
     /* FFD0 8001F7D0 21100000 */   addu      $v0, $zero, $zero
   .L8001F7D4:
-    /* FFD4 8001F7D4 6C6F000C */  jal        func_8001BDB0
+    /* FFD4 8001F7D4 6C6F000C */  jal        VecCopy
     /* FFD8 8001F7D8 3800A527 */   addiu     $a1, $sp, 0x38
     /* FFDC 8001F7DC 01003126 */  addiu      $s1, $s1, 0x1
     /* FFE0 8001F7E0 2A103002 */  slt        $v0, $s1, $s0

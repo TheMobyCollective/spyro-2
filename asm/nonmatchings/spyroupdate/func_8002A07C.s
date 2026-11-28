@@ -9,7 +9,7 @@ glabel func_8002A07C
     /* 1A884 8002A084 0780103C */  lui        $s0, %hi((g_Spyro + 0x7C))
     /* 1A888 8002A088 6CA01026 */  addiu      $s0, $s0, %lo((g_Spyro + 0x7C))
     /* 1A88C 8002A08C 1400BFAF */  sw         $ra, 0x14($sp)
-    /* 1A890 8002A090 686F000C */  jal        func_8001BDA0
+    /* 1A890 8002A090 686F000C */  jal        VecNull
     /* 1A894 8002A094 21200002 */   addu      $a0, $s0, $zero
     /* 1A898 8002A098 ABC7000C */  jal        func_80031EAC
     /* 1A89C 8002A09C 00000000 */   nop

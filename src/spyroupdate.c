@@ -4,10 +4,10 @@
 #include "tracers.h"
 #include "pad.h"
 
-extern void func_8001BB3C(Vector3D *vector, int targetMagnitude);
-extern void func_8001BCC4(Vector3D *vector, int currentMagnitude, int targetMagnitude);
-extern void func_8001BDB0(Vector3D *destination, Vector3D *source);
-extern void func_8001BDCC(Vector3D *destination, Vector3D *source, Vector3D *offset);
+extern void VecNormalizeToSize(Vector3D *vector, int targetMagnitude);
+extern void VecScaleToLength(Vector3D *vector, int currentMagnitude, int targetMagnitude);
+extern void VecCopy(Vector3D *destination, Vector3D *source);
+extern void VecAdd(Vector3D *destination, Vector3D *source, Vector3D *offset);
 
 extern Tracer *func_800502FC(void *arg0, int arg1, int arg2, int arg3);
 
@@ -33,7 +33,7 @@ void func_80035D38();
 // https://decomp.me/scratch/ZlfJs
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002A07C);
 void func_8002A07C(void) {
-    func_8001BDA0(&g_Spyro.m_Vector_0x7C);
+    VecNull(&g_Spyro.m_Vector_0x7C);
     func_80031EAC();
     func_80030C94();
     func_8002A164();
@@ -80,13 +80,13 @@ void func_8002A164(void) {
     g_Spyro.m_Rotation_0x0C.yaw = g_Spyro.m_Vector_0x64.z >> 4;
 
     // Generate and combine Spyro's rotation matrices.
-    func_8001B6C8(
+    RotVec8ToMatrix(
         &g_Spyro.m_Rotation_0x0C,
         &g_Spyro.m_RotationMatrix_0x30,
         nullptr
     );
 
-    func_8001B6C8(
+    RotVec8ToMatrix(
         &g_Spyro.m_Rotation_0x10,
         &g_Spyro.m_RotationMatrix_0x19C,
         nullptr
@@ -131,13 +131,13 @@ void func_8002A164(void) {
             func_800216D8(9);
             g_Camera.m_CameraSubstate = 2;
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Camera.m_MotionPositionOrigin,
                 &g_Camera.m_Position
             );
         }
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x184,
             &g_Spyro.m_Position
         );
@@ -166,8 +166,8 @@ void func_8002A164(void) {
             g_Spyro.m_Vector_0x94.y = 0;
         }
         else {
-            func_8001BDA0(&g_Spyro.m_Vector_0xA0);
-            func_8001BDA0(&g_Spyro.m_Vector_0x94);
+            VecNull(&g_Spyro.m_Vector_0xA0);
+            VecNull(&g_Spyro.m_Vector_0x94);
             func_800351D8(6);
         }
 
@@ -179,7 +179,7 @@ void func_8002A164(void) {
             g_Camera.m_CameraSubstate = 2;
         }
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x184,
             &g_Spyro.m_Position
         );
@@ -281,17 +281,17 @@ void func_8002A78C(void) {
 
     // Check whether movement adjustment is enabled.
     if (g_Spyro.m_0x244 & 1) {
-        func_8001BDA0(&adjustmentVector);
+        VecNull(&adjustmentVector);
 
         // Build a working vector from Spyro's current movement vector.
-        func_8001BDB0(&movementVector, &g_Spyro.m_Vector_0x7C);
-        func_8001BD48(&movementVector, 6);
-        func_8001BDCC(
+        VecCopy(&movementVector, &g_Spyro.m_Vector_0x7C);
+        VecShiftRight(&movementVector, 6);
+        VecAdd(
             &movementVector,
             &movementVector,
             &g_Spyro.m_Position
         );
-        func_8001BE00(
+        VecSub(
             &movementVector,
             &g_Spyro.m_Vector_0x248,
             &movementVector
@@ -299,17 +299,17 @@ void func_8002A78C(void) {
 
         // Calculate the magnitude, optionally including the Z component.
         if (g_Spyro.m_0x244 & 4) {
-            movementMagnitude = func_8001BA20(&movementVector, 1);
+            movementMagnitude = VecMagnitude(&movementVector, 1);
         } else {
-            movementMagnitude = func_8001BA20(&movementVector, 0);
+            movementMagnitude = VecMagnitude(&movementVector, 0);
             movementVector.z = 0;
         }
 
         // Apply the directional projection adjustment.
         if (g_Spyro.m_0x244 & 2) {
             if (movementMagnitude >= g_Spyro.m_0x254) {
-                func_8001BD48(&movementVector, 6);
-                func_8001BB3C(&movementVector, 0x1000);
+                VecShiftRight(&movementVector, 6);
+                VecNormalizeToSize(&movementVector, 0x1000);
 
                 // Calculate the movement vector's projection onto
                 // Spyro's current movement vector (12-bit fixed point).
@@ -322,8 +322,8 @@ void func_8002A78C(void) {
                 if (movementProjection < 0) {
                     // Calculate the Y angular difference when enabled.
                     if (g_Spyro.m_0x244 & 4) {
-                        projectionAngleY = (func_8001B4B8(
-                            func_8001BA20(&movementVector, 0),
+                        projectionAngleY = (Atan2(
+                            VecMagnitude(&movementVector, 0),
                             movementVector.z,
                             1
                         ) - g_Spyro.m_Vector_0x64.y) & 0xFFF;
@@ -337,7 +337,7 @@ void func_8002A78C(void) {
                     }
 
                     // Calculate the Z angular difference.
-                    projectionAngleZ = (func_8001B4B8(
+                    projectionAngleZ = (Atan2(
                         movementVector.x,
                         movementVector.y,
                         1
@@ -349,20 +349,20 @@ void func_8002A78C(void) {
                         adjustmentVector.z = projectionAngleZ - 0x1000;
                     }
 
-                    func_8001BD48(&adjustmentVector, 5);
+                    VecShiftRight(&adjustmentVector, 5);
 
                     // Apply the angular corrections.
                     g_Spyro.m_Vector_0x64.y += adjustmentVector.y;
                     g_Spyro.m_Vector_0x64.z += adjustmentVector.z;
 
                     // Scale the movement vector and apply the correction.
-                    func_8001BCC4(
+                    VecScaleToLength(
                         &movementVector,
                         0x1000,
                         -movementProjection
                     );
 
-                    func_8001BDCC(
+                    VecAdd(
                         &g_Spyro.m_Vector_0x7C,
                         &g_Spyro.m_Vector_0x7C,
                         &movementVector
@@ -374,13 +374,13 @@ void func_8002A78C(void) {
             magnitudeWithOffset = movementMagnitude + 0x2000;
             adjustedMagnitude = magnitudeWithOffset - g_Spyro.m_0x254;
 
-            func_8001BCC4(
+            VecScaleToLength(
                 &movementVector,
                 movementMagnitude,
                 adjustedMagnitude
             );
 
-            func_8001BDCC(
+            VecAdd(
                 &g_Spyro.m_Vector_0x7C,
                 &g_Spyro.m_Vector_0x7C,
                 &movementVector
@@ -388,8 +388,8 @@ void func_8002A78C(void) {
 
             // Calculate the Y angular difference when enabled.
             if (g_Spyro.m_0x244 & 4) {
-                thresholdAngleY = (func_8001B4B8(
-                    func_8001BA20(&movementVector, 0),
+                thresholdAngleY = (Atan2(
+                    VecMagnitude(&movementVector, 0),
                     movementVector.z,
                     1
                 ) - g_Spyro.m_Vector_0x64.y) & 0xFFF;
@@ -402,7 +402,7 @@ void func_8002A78C(void) {
             }
 
             // Calculate the Z angular difference.
-            thresholdAngleZ = (func_8001B4B8(
+            thresholdAngleZ = (Atan2(
                 movementVector.x,
                 movementVector.y,
                 1
@@ -419,8 +419,8 @@ void func_8002A78C(void) {
                 adjustedMagnitude = 0x2000;
             }
 
-            func_8001BCC4(&adjustmentVector, 0x2000, adjustedMagnitude);
-            func_8001BD48(&adjustmentVector, 3);
+            VecScaleToLength(&adjustmentVector, 0x2000, adjustedMagnitude);
+            VecShiftRight(&adjustmentVector, 3);
 
             // Apply the angular corrections.
             g_Spyro.m_Vector_0x64.y += adjustmentVector.y;
@@ -527,14 +527,14 @@ int func_8002AAFC(int commandIndex, int mode) {
                     func_800351D8(0xD);
                 }
 
-                func_8001BB3C(&g_Spyro.m_Vector_0xE0, 0x800);
+                VecNormalizeToSize(&g_Spyro.m_Vector_0xE0, 0x800);
 
-                func_8001BDB0(
+                VecCopy(
                     &g_Spyro.m_Vector_0x94,
                     &g_Spyro.m_Vector_0xE0
                 );
 
-                func_8001BDB0(
+                VecCopy(
                     &g_Spyro.m_Vector_0x88,
                     &g_Spyro.m_Vector_0xE0
                 );
@@ -542,12 +542,12 @@ int func_8002AAFC(int commandIndex, int mode) {
                 effectObject = D_800670B4(0x2CC, 0);
 
                 if (effectObject != nullptr) {
-                    func_8001BDB0(
+                    VecCopy(
                         (Vector3D *)(effectObject + 0xC),
                         &g_Spyro.m_Position
                     );
 
-                    effectAngle = func_8001B4B8(
+                    effectAngle = Atan2(
                         g_Spyro.m_Vector_0xE0.x,
                         g_Spyro.m_Vector_0xE0.y,
                         0
@@ -562,14 +562,14 @@ int func_8002AAFC(int commandIndex, int mode) {
                     func_800351D8(0xD);
                 }
 
-                func_8001BB3C(&g_Spyro.m_Vector_0x11C, 0x800);
+                VecNormalizeToSize(&g_Spyro.m_Vector_0x11C, 0x800);
 
-                func_8001BDB0(
+                VecCopy(
                     &g_Spyro.m_Vector_0x94,
                     &g_Spyro.m_Vector_0x11C
                 );
 
-                func_8001BDB0(
+                VecCopy(
                     &g_Spyro.m_Vector_0x88,
                     &g_Spyro.m_Vector_0x11C
                 );
@@ -577,12 +577,12 @@ int func_8002AAFC(int commandIndex, int mode) {
                 effectObject = D_800670B4(0x2CC, 0);
 
                 if (effectObject != nullptr) {
-                    func_8001BDB0(
+                    VecCopy(
                         (Vector3D *)(effectObject + 0xC),
                         &g_Spyro.m_Position
                     );
 
-                    effectAngle = func_8001B4B8(
+                    effectAngle = Atan2(
                         g_Spyro.m_Vector_0x11C.x,
                         g_Spyro.m_Vector_0x11C.y,
                         0
@@ -729,12 +729,12 @@ int func_8002AFDC(SHORTMATRIX *rotationMatrix, Vector3D *point1, Vector3D *point
     int result;
 
     // Transform the first point using the supplied rotation matrix.
-    func_8001B9A4(rotationMatrix, point1, point1);
-    func_8001BDCC(point1, point1, &g_Spyro.m_Position);
+    VecRotateByMatrix(rotationMatrix, point1, point1);
+    VecAdd(point1, point1, &g_Spyro.m_Position);
 
     // Transform the second point using the currently loaded GTE matrix.
-    func_8001B9A4(nullptr, point2, point2);
-    func_8001BDCC(point2, point2, &g_Spyro.m_Position);
+    VecRotateByMatrix(nullptr, point2, point2);
+    VecAdd(point2, point2, &g_Spyro.m_Position);
 
     if (func_8003CE94(point1, point2) != 0) {
         result = func_8002B078(D_8006AB94);
@@ -845,7 +845,7 @@ int func_8002B228(void) {
                 return 0;
             }
 
-            func_8001BE00(
+            VecSub(
                 &relativeVector,
                 &g_Spyro.m_CollisionObject_0x140->m_Vector_0x0C,
                 &g_Spyro.m_Position
@@ -853,7 +853,7 @@ int func_8002B228(void) {
 
             SUB_ANGLE(
                 angleDifference,
-                func_8001B4B8(relativeVector.x, relativeVector.y, 1),
+                Atan2(relativeVector.x, relativeVector.y, 1),
                 g_Spyro.m_Vector_0x64.z
             );
 
@@ -916,13 +916,13 @@ void func_8002B4E4(Vector3D *outputVector, int useCameraRotation) {
         ) & 0xFFF;
 
         outputVector->x = (
-            (-inputComponents[0] * func_8001B664(relativeAngle)) -
-            (inputComponents[1] * func_8001B61C(relativeAngle))
+            (-inputComponents[0] * Cos(relativeAngle)) -
+            (inputComponents[1] * Sin(relativeAngle))
         ) >> 12;
 
         outputVector->y = (
-            (inputComponents[1] * func_8001B664(relativeAngle)) -
-            (inputComponents[0] * func_8001B61C(relativeAngle))
+            (inputComponents[1] * Cos(relativeAngle)) -
+            (inputComponents[0] * Sin(relativeAngle))
         ) >> 12;
     } else {
         outputVector->x = inputComponents[0];
@@ -1137,7 +1137,7 @@ int func_8002BC68(void) {
                 analogueInput.y = D_80066F38[0xF] - 0x7F;
                 analogueInput.z = 0;
 
-                inputMagnitude = func_8001BA20(&analogueInput, 0);
+                inputMagnitude = VecMagnitude(&analogueInput, 0);
 
                 if (inputMagnitude < 0x60) {
                     // Calculate the shortest angular difference.
@@ -1193,7 +1193,7 @@ void func_8002BDBC(void) {
     g_Spyro.m_Vector_0x88.y = 0;
     g_Spyro.m_Vector_0x88.z = 0;
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         &g_Spyro.m_RotationMatrix_0x30,
         &g_Spyro.m_Vector_0x88,
         &g_Spyro.m_Vector_0x88
@@ -1240,39 +1240,39 @@ void func_8002BE04(void) {
         unrotatedPoint.z = -g_Spyro.m_0x270 - 0x40;
     }
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         &g_Spyro.m_RotationMatrix_0x30,
         &rotatedPoint,
         &rotatedPoint
     );
 
-    func_8001BDCC(
+    VecAdd(
         &rotatedPoint,
         &rotatedPoint,
         &g_Spyro.m_Position
     );
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         nullptr,
         &unrotatedPoint,
         &unrotatedPoint
     );
 
-    func_8001BDCC(
+    VecAdd(
         &unrotatedPoint,
         &unrotatedPoint,
         &g_Spyro.m_Position
     );
 
     if (func_8003CE94(&rotatedPoint, &unrotatedPoint) != 0) {
-        if ((signed char)func_8001B4B8(
+        if ((signed char)Atan2(
                 D_8006AB88.z,
-                func_8001BA20(&D_8006AB88, 0),
+                VecMagnitude(&D_8006AB88, 0),
                 0
             ) >= 0x17) {
             g_Spyro.m_0x106 = 1;
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Spyro.m_Vector_0xE0,
                 &D_8006AB88
             );
@@ -1288,16 +1288,16 @@ void func_8002BFBC(void) {
     Vector3D vectorDifference;
 
     // Check the magnitude of the source vector, ignoring Z.
-    if (func_8001BA20(&g_Spyro.m_Vector_0x94, 0) >= 0x181) {
+    if (VecMagnitude(&g_Spyro.m_Vector_0x94, 0) >= 0x181) {
 
         // Calculate the difference between the vectors at 0xA0 and 0x94.
-        func_8001BE00(&vectorDifference, &g_Spyro.m_Vector_0xA0, &g_Spyro.m_Vector_0x94);
+        VecSub(&vectorDifference, &g_Spyro.m_Vector_0xA0, &g_Spyro.m_Vector_0x94);
 
         // Check the magnitude of the resulting difference, ignoring Z.
-        if (func_8001BA20(&vectorDifference, 0) >= 0xC1) {
+        if (VecMagnitude(&vectorDifference, 0) >= 0xC1) {
             vectorDifference.z = 0;
 
-            func_8001BDB0(&g_Spyro.m_Vector_0xE0, &vectorDifference);
+            VecCopy(&g_Spyro.m_Vector_0xE0, &vectorDifference);
 
             g_Spyro.m_0x106 = 1;
         }
@@ -1309,7 +1309,7 @@ void func_8002BFBC(void) {
 void func_8002C038(void) {
     int dotProduct;
 
-    func_8001BDB0(
+    VecCopy(
         &g_Spyro.m_Vector_0x94,
         &g_Spyro.m_Vector_0x88
     );
@@ -1317,7 +1317,7 @@ void func_8002C038(void) {
     if (g_Spyro.m_0x106 != 0) {
         g_Spyro.m_Vector_0xE0.z = 0;
 
-        func_8001BB3C(
+        VecNormalizeToSize(
             &g_Spyro.m_Vector_0xE0,
             0x1000
         );
@@ -1327,13 +1327,13 @@ void func_8002C038(void) {
              (g_Spyro.m_Vector_0x94.y * g_Spyro.m_Vector_0xE0.y)) >> 12;
 
         if (dotProduct > 0) {
-            func_8001BCC4(
+            VecScaleToLength(
                 &g_Spyro.m_Vector_0xE0,
                 0x1000,
                 dotProduct
             );
 
-            func_8001BDCC(
+            VecAdd(
                 &g_Spyro.m_Vector_0x94,
                 &g_Spyro.m_Vector_0x94,
                 &g_Spyro.m_Vector_0xE0
@@ -1365,7 +1365,7 @@ void func_8002CC88(void) {
     firstAngleVector = (Vector3D *)(stateCounter + 5);
 
     *stateCounter += 1;
-    func_8001BDA0(firstAngleVector);
+    VecNull(firstAngleVector);
 
     g_Spyro.m_Vector_0xD4.z = 0x1000;
     g_Spyro.m_0xEC = 0;
@@ -1384,25 +1384,25 @@ void func_8002CC88(void) {
         collisionScratch.secondCollisionOffset[2] =
             -g_Spyro.m_0x270 - 0x60;
 
-        func_8001B9A4(
+        VecRotateByMatrix(
             &g_Spyro.m_RotationMatrix_0x30,
             (Vector3D *)collisionScratch.firstCollisionOffset,
             (Vector3D *)collisionScratch.firstCollisionOffset
         );
 
-        func_8001BDCC(
+        VecAdd(
             (Vector3D *)collisionScratch.firstCollisionOffset,
             (Vector3D *)collisionScratch.firstCollisionOffset,
             &g_Spyro.m_Position
         );
 
-        func_8001B9A4(
+        VecRotateByMatrix(
             nullptr,
             (Vector3D *)collisionScratch.secondCollisionOffset,
             (Vector3D *)collisionScratch.secondCollisionOffset
         );
 
-        func_8001BDCC(
+        VecAdd(
             (Vector3D *)collisionScratch.secondCollisionOffset,
             (Vector3D *)collisionScratch.secondCollisionOffset,
             &g_Spyro.m_Position
@@ -1417,14 +1417,14 @@ void func_8002CC88(void) {
         );
 
         if (collisionCheckResult != 0) {
-            func_8001BDB0(
+            VecCopy(
                 firstAngleVector,
                 &D_8006AB88
             );
 
-            collisionAngle = func_8001BA20(&D_8006AB88, 0);
+            collisionAngle = VecMagnitude(&D_8006AB88, 0);
 
-            collisionAngle = (signed char)func_8001B4B8(
+            collisionAngle = (signed char)Atan2(
                 D_8006AB88.z,
                 collisionAngle,
                 0
@@ -1471,25 +1471,25 @@ void func_8002CC88(void) {
                 collisionScratch.secondCollisionOffset[2] =
                     -g_Spyro.m_0x270 - 0x60;
 
-                func_8001B9A4(
+                VecRotateByMatrix(
                     &g_Spyro.m_RotationMatrix_0x30,
                     (Vector3D *)collisionScratch.firstCollisionOffset,
                     (Vector3D *)collisionScratch.firstCollisionOffset
                 );
 
-                func_8001BDCC(
+                VecAdd(
                     (Vector3D *)collisionScratch.firstCollisionOffset,
                     (Vector3D *)collisionScratch.firstCollisionOffset,
                     &g_Spyro.m_Position
                 );
 
-                func_8001B9A4(
+                VecRotateByMatrix(
                     0,
                     (Vector3D *)collisionScratch.secondCollisionOffset,
                     (Vector3D *)collisionScratch.secondCollisionOffset
                 );
 
-                func_8001BDCC(
+                VecAdd(
                     (Vector3D *)collisionScratch.secondCollisionOffset,
                     (Vector3D *)collisionScratch.secondCollisionOffset,
                     &g_Spyro.m_Position
@@ -1524,13 +1524,13 @@ void func_8002CC88(void) {
             collisionScratch.secondCollisionOffset[2] =
                 -g_Spyro.m_0x270 - 0x60;
 
-            func_8001BDCC(
+            VecAdd(
                 (Vector3D *)collisionScratch.firstCollisionOffset,
                 (Vector3D *)collisionScratch.firstCollisionOffset,
                 &g_Spyro.m_Position
             );
 
-            func_8001BDCC(
+            VecAdd(
                 (Vector3D *)collisionScratch.secondCollisionOffset,
                 (Vector3D *)collisionScratch.secondCollisionOffset,
                 &g_Spyro.m_Position
@@ -1547,14 +1547,14 @@ void func_8002CC88(void) {
             if (collisionCheckResult != 0) {
                 secondAngleVector = &g_Spyro.m_Vector_0xD4;
 
-                func_8001BDB0(
+                VecCopy(
                     secondAngleVector,
                     &D_8006AB88
                 );
 
-                collisionAngle = func_8001BA20(secondAngleVector, 0);
+                collisionAngle = VecMagnitude(secondAngleVector, 0);
 
-                collisionAngle = (signed char)func_8001B4B8(
+                collisionAngle = (signed char)Atan2(
                     g_Spyro.m_Vector_0xD4.z,
                     collisionAngle,
                     0
@@ -1583,7 +1583,7 @@ void func_8002CC88(void) {
         }
     }
 
-    func_8001BDB0(
+    VecCopy(
         (Vector3D *)collisionScratch.effectQueryPosition,
         &g_Spyro.m_Position
     );
@@ -1636,15 +1636,15 @@ void func_8002D0F8(void) {
 
         angleVector = (int *)(angleModeFlag - 0x26);
 
-        angleResult = func_8001BA20(angleVector, 0);
+        angleResult = VecMagnitude(angleVector, 0);
 
-        collisionScratch.angles[1] = -func_8001B4B8(
+        collisionScratch.angles[1] = -Atan2(
             angleResult,
             g_Spyro.m_Vector_0xE0.z,
             0
         );
 
-        collisionScratch.angles[2] = func_8001B4B8(
+        collisionScratch.angles[2] = Atan2(
             -angleVector[0],
             -g_Spyro.m_Vector_0xE0.y,
             0
@@ -1656,7 +1656,7 @@ void func_8002D0F8(void) {
         collisionScratch.angles[2] = g_Spyro.m_Vector_0x64.z >> 4;
     }
 
-    func_8001B6C8(
+    RotVec8ToMatrix(
         collisionScratch.angles,
         &collisionScratch.directionVector,
         nullptr
@@ -1666,51 +1666,51 @@ void func_8002D0F8(void) {
     collisionScratch.offsetVector.y = 0;
     collisionScratch.offsetVector.z = 0;
 
-    func_8001BDB0(
+    VecCopy(
         (Vector3D *)collisionScratch.secondOffsetMatrix,
         &collisionScratch.offsetVector
     );
 
     collisionScratch.secondOffsetMatrix[0] += 0xA0;
 
-    func_8001BDB0(
+    VecCopy(
         (Vector3D *)collisionScratch.firstOffsetMatrix,
         &collisionScratch.offsetVector
     );
 
     collisionScratch.firstOffsetMatrix[0] -= 0x80;
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         &collisionScratch.directionVector,
         (Vector3D *)collisionScratch.firstOffsetMatrix,
         (Vector3D *)collisionScratch.firstOffsetMatrix
     );
 
-    func_8001BDCC(
+    VecAdd(
         (Vector3D *)collisionScratch.firstOffsetMatrix,
         &g_Spyro.m_Position,
         (Vector3D *)collisionScratch.firstOffsetMatrix
     );
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         nullptr,
         (Vector3D *)collisionScratch.secondOffsetMatrix,
         (Vector3D *)collisionScratch.secondOffsetMatrix
     );
 
-    func_8001BDCC(
+    VecAdd(
         (Vector3D *)collisionScratch.secondOffsetMatrix,
         &g_Spyro.m_Position,
         (Vector3D *)collisionScratch.secondOffsetMatrix
     );
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         0,
         &collisionScratch.offsetVector,
         &collisionScratch.offsetVector
     );
 
-    func_8001BDCC(
+    VecAdd(
         &collisionScratch.offsetVector,
         &g_Spyro.m_Position,
         &collisionScratch.offsetVector
@@ -1721,7 +1721,7 @@ void func_8002D0F8(void) {
             (Vector3D *)collisionScratch.secondOffsetMatrix
         ) != 0) {
 
-        func_8001BE00(
+        VecSub(
             &collisionScratch.offsetVector,
             &D_8006AB70,
             &collisionScratch.offsetVector
@@ -1754,7 +1754,7 @@ void func_8002D0F8(void) {
             collisionScratch.offsetVector.z = 0;
         }
 
-        func_8001BDCC(
+        VecAdd(
             &g_Spyro.m_Position,
             &g_Spyro.m_Position,
             &collisionScratch.offsetVector
@@ -1782,51 +1782,51 @@ void func_8002D7F8(void) {
     collisionScratch.offsetVector.y = 0;
     collisionScratch.offsetVector.z = -g_Spyro.m_0x270;
 
-    func_8001BDB0(
+    VecCopy(
         (Vector3D *)collisionScratch.negativeOffsetMatrix,
         &collisionScratch.offsetVector
     );
 
     collisionScratch.negativeOffsetMatrix[2] -= 0x80;
 
-    func_8001BDB0(
+    VecCopy(
         (Vector3D *)collisionScratch.positiveOffsetMatrix,
         &collisionScratch.offsetVector
     );
 
     collisionScratch.positiveOffsetMatrix[2] += 0x80;
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         &g_Spyro.m_RotationMatrix_0x30,
         collisionScratch.negativeOffsetMatrix,
         collisionScratch.negativeOffsetMatrix
     );
 
-    func_8001BDCC(
+    VecAdd(
         (Vector3D *)collisionScratch.negativeOffsetMatrix,
         &g_Spyro.m_Position,
         (Vector3D *)collisionScratch.negativeOffsetMatrix
     );
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         nullptr,
         (Vector3D *)collisionScratch.positiveOffsetMatrix,
         (Vector3D *)collisionScratch.positiveOffsetMatrix
     );
 
-    func_8001BDCC(
+    VecAdd(
         (Vector3D *)collisionScratch.positiveOffsetMatrix,
         &g_Spyro.m_Position,
         (Vector3D *)collisionScratch.positiveOffsetMatrix
     );
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         nullptr,
         &collisionScratch.offsetVector,
         &collisionScratch.offsetVector
     );
 
-    func_8001BDCC(
+    VecAdd(
         &collisionScratch.offsetVector,
         &g_Spyro.m_Position,
         &collisionScratch.offsetVector
@@ -1839,7 +1839,7 @@ void func_8002D7F8(void) {
         (collisionData = &D_8006AB88.z,
          *collisionData > 0)) {
 
-        func_8001BE00(
+        VecSub(
             &collisionScratch.offsetVector,
             collisionData - 8,
             &collisionScratch.offsetVector
@@ -1872,7 +1872,7 @@ void func_8002D7F8(void) {
             collisionScratch.offsetVector.z = 0;
         }
 
-        func_8001BDCC(
+        VecAdd(
             &g_Spyro.m_Position,
             &g_Spyro.m_Position,
             &collisionScratch.offsetVector
@@ -1898,7 +1898,7 @@ int func_8002D9C4(void) {
     } vectorScratch;
 
     if (g_Spyro.m_0x29C >= 0) {
-        func_8001BDA0(&vectorScratch.accumulatedVector);
+        VecNull(&vectorScratch.accumulatedVector);
 
         func_8001C214(
             g_Spyro.m_0x29C,
@@ -1908,13 +1908,13 @@ int func_8002D9C4(void) {
         vectorIndex = 0;
 
         do {
-            func_8001BE00(
+            VecSub(
                 &vectorScratch.transformedVectors[vectorIndex],
                 &vectorScratch.transformedVectors[vectorIndex],
                 &g_Spyro.m_Vector_0x2A0[vectorIndex]
             );
 
-            func_8001BDCC(
+            VecAdd(
                 &vectorScratch.accumulatedVector,
                 &vectorScratch.accumulatedVector,
                 &vectorScratch.transformedVectors[vectorIndex]
@@ -1927,15 +1927,15 @@ int func_8002D9C4(void) {
         vectorScratch.accumulatedVector.y /= 3;
         vectorScratch.accumulatedVector.z /= 3;
 
-        func_8001BD20(&vectorScratch.accumulatedVector, 6);
+        VecShiftLeft(&vectorScratch.accumulatedVector, 6);
 
-        func_8001BDCC(
+        VecAdd(
             &g_Spyro.m_Vector_0x7C,
             &g_Spyro.m_Vector_0x7C,
             &vectorScratch.accumulatedVector
         );
 
-        if (func_8001BA20(&vectorScratch.accumulatedVector, 1) >= 0x21) {
+        if (VecMagnitude(&vectorScratch.accumulatedVector, 1) >= 0x21) {
             return 1;
         }
     }
@@ -1946,8 +1946,8 @@ int func_8002D9C4(void) {
 // https://decomp.me/scratch/INMRv
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002DB08);
 void func_8002DB08(int targetMagnitude) {
-    func_8001BDB0(&g_Spyro.m_Vector_0xF0,  &g_Spyro.m_Vector_0xD4);
-    func_8001BB3C(&g_Spyro.m_Vector_0xF0, targetMagnitude);
+    VecCopy(&g_Spyro.m_Vector_0xF0,  &g_Spyro.m_Vector_0xD4);
+    VecNormalizeToSize(&g_Spyro.m_Vector_0xF0, targetMagnitude);
     
     g_Spyro.m_Vector_0xF0.x = -g_Spyro.m_Vector_0xF0.x;
     g_Spyro.m_Vector_0xF0.y = -g_Spyro.m_Vector_0xF0.y;
@@ -1975,22 +1975,22 @@ void func_8002DB8C(Vector3D *inputVector) {
     }
 
     if (inputVector != nullptr) {
-        sineX = func_8001B664(g_Spyro.m_Vector_0x64.z);
-        cosineX = func_8001B61C(g_Spyro.m_Vector_0x64.z);
+        sineX = Cos(g_Spyro.m_Vector_0x64.z);
+        cosineX = Sin(g_Spyro.m_Vector_0x64.z);
 
         rotationScratch.workingVector.x =
             ((inputVector->x * sineX) + (inputVector->y * cosineX)) >> 12;
 
-        sineY = func_8001B664(g_Spyro.m_Vector_0x64.z);
-        cosineY = func_8001B61C(g_Spyro.m_Vector_0x64.z);
+        sineY = Cos(g_Spyro.m_Vector_0x64.z);
+        cosineY = Sin(g_Spyro.m_Vector_0x64.z);
 
         rotationScratch.workingVector.y =
             ((inputVector->y * sineY) - (inputVector->x * cosineY)) >> 12;
 
         rotationScratch.workingVector.z = inputVector->z;
 
-        rotationScratch.angleAdjustment.x = -func_8001B4B8(
-            func_8001BFC0(
+        rotationScratch.angleAdjustment.x = -Atan2(
+            SquareRoot0(
                 (rotationScratch.workingVector.x * rotationScratch.workingVector.x) +
                 (rotationScratch.workingVector.z * rotationScratch.workingVector.z)
             ),
@@ -1998,7 +1998,7 @@ void func_8002DB8C(Vector3D *inputVector) {
             1
         );
 
-        rotationScratch.angleAdjustment.y = -func_8001B4B8(
+        rotationScratch.angleAdjustment.y = -Atan2(
             rotationScratch.workingVector.z,
             rotationScratch.workingVector.x,
             1
@@ -2052,26 +2052,26 @@ void func_8002DB8C(Vector3D *inputVector) {
         (unsigned char)(g_Spyro.m_Rotation_0x0C.pitch - 0x20) >= 0xC1) {
 
         rotationScratch.workingVector.y =
-            ((-func_8001B61C(rotationScratch.angleAdjustment.x)) *
+            ((-Sin(rotationScratch.angleAdjustment.x)) *
              (g_Spyro.m_0x270 + 0x10)) >> 12;
 
         rotationScratch.workingVector.x =
-            ((-func_8001B61C(rotationScratch.angleAdjustment.y)) *
+            ((-Sin(rotationScratch.angleAdjustment.y)) *
              (g_Spyro.m_0x270 + 0x10)) >> 12;
 
         rotationScratch.workingVector.z =
             ((0x2000
-              - func_8001B664(rotationScratch.angleAdjustment.x)
-              - func_8001B664(rotationScratch.angleAdjustment.y)) *
+              - Cos(rotationScratch.angleAdjustment.x)
+              - Cos(rotationScratch.angleAdjustment.y)) *
              (g_Spyro.m_0x270 + 0x10)) >> 12;
 
-        func_8001B9A4(
+        VecRotateByMatrix(
             &g_Spyro.m_RotationMatrix_0x30,
             &rotationScratch.workingVector,
             &rotationScratch.workingVector
         );
 
-        func_8001BDCC(
+        VecAdd(
             &g_Spyro.m_Position,
             &g_Spyro.m_Position,
             &rotationScratch.workingVector
@@ -2088,10 +2088,10 @@ void func_8002DED0(Vector3D *inputVector) {
 
     angleAdjustment.x = 0;
 
-    angleAdjustment.z = func_8001BA20(inputVector, 0);
+    angleAdjustment.z = VecMagnitude(inputVector, 0);
 
     angleAdjustment.y =
-        func_8001B4B8(angleAdjustment.z, inputVector->z, 1) + 0x8E;
+        Atan2(angleAdjustment.z, inputVector->z, 1) + 0x8E;
 
     SUB_ANGLE(
         angleAdjustment.x,
@@ -2154,10 +2154,10 @@ void func_8002E00C(Vector3D *inputVector) {
     angleAdjustment.x = 0;
 
     if (g_Spyro.m_0x106 != 0) {
-        angle = func_8001BA20(inputVector, 0);
+        angle = VecMagnitude(inputVector, 0);
 
-        angleAdjustment.y = func_8001B4B8(inputVector->z, angle, 1);
-        angleAdjustment.z = func_8001B4B8(-inputVector->x, -inputVector->y, 1);
+        angleAdjustment.y = Atan2(inputVector->z, angle, 1);
+        angleAdjustment.z = Atan2(-inputVector->x, -inputVector->y, 1);
     } else {
         angleAdjustment.y = g_Spyro.m_Vector_0x64.y + 0x400;
         angleAdjustment.z = g_Spyro.m_Vector_0x64.z;
@@ -2228,9 +2228,9 @@ void func_8002E00C(Vector3D *inputVector) {
     translation.z = 0;
     translation.y = 0;
 
-    func_8001BDB0((Vector3D *)rotationScratch.transformMatrix, &translation);
+    VecCopy((Vector3D *)rotationScratch.transformMatrix, &translation);
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         &g_Spyro.m_RotationMatrix_0x30,
         &translation,
         &translation
@@ -2240,25 +2240,25 @@ void func_8002E00C(Vector3D *inputVector) {
     rotationScratch.packedAngles[1] = g_Spyro.m_Vector_0x64.y >> 4;
     rotationScratch.packedAngles[2] = g_Spyro.m_Vector_0x64.z >> 4;
 
-    func_8001B6C8(
+    RotVec8ToMatrix(
         rotationScratch.packedAngles,
         &rotationScratch.localVector,
         0
     );
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         &rotationScratch.localVector,
         rotationScratch.transformMatrix,
         rotationScratch.transformMatrix
     );
 
-    func_8001BE00(
+    VecSub(
         rotationScratch.transformMatrix,
         rotationScratch.transformMatrix,
         &translation
     );
 
-    func_8001BE00(
+    VecSub(
         &g_Spyro.m_Position,
         &g_Spyro.m_Position,
         rotationScratch.transformMatrix
@@ -2268,9 +2268,9 @@ void func_8002E00C(Vector3D *inputVector) {
 // https://decomp.me/scratch/oS4EW
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002E2BC);
 void func_8002E2BC(void) {
-    func_8001BDA0(&g_Spyro.m_Vector_0xA0);
-    func_8001BDA0(&g_Spyro.m_Vector_0x88);
-    func_8001BDA0(&g_Spyro.m_Vector_0x94);
+    VecNull(&g_Spyro.m_Vector_0xA0);
+    VecNull(&g_Spyro.m_Vector_0x88);
+    VecNull(&g_Spyro.m_Vector_0x94);
 
     g_Spyro.m_0xB8 = 0;
 }
@@ -2578,9 +2578,9 @@ void func_80030A6C(void) {
         }
     }
 
-    func_8001BDB0(&savedPosition, &g_Spyro.m_Position);
+    VecCopy(&savedPosition, &g_Spyro.m_Position);
 
-    func_8001BDB0(
+    VecCopy(
         &savedMovementVector,
         &g_Spyro.m_Vector_0x64
     );
@@ -2598,25 +2598,25 @@ void func_80030A6C(void) {
 
     g_Spyro.m_0x29C = -1;
 
-    func_8001BDB0(&g_Spyro.m_Position, &savedPosition);
+    VecCopy(&g_Spyro.m_Position, &savedPosition);
 
-    func_8001BDB0(
+    VecCopy(
         &g_Spyro.m_Vector_0x12C,
         &g_Spyro.m_Position
     );
 
-    func_8001BDB0(
+    VecCopy(
         &g_Spyro.m_Vector_0x64,
         &savedMovementVector
     );
 
-    func_8001B6C8(
+    RotVec8ToMatrix(
         &g_Spyro.m_Rotation_0x0C,
         &g_Spyro.m_RotationMatrix_0x30,
         0
     );
 
-    func_8001B6C8(
+    RotVec8ToMatrix(
         &g_Spyro.m_Rotation_0x10,
         &g_Spyro.m_RotationMatrix_0x19C,
         0
@@ -2638,12 +2638,12 @@ void func_80030A6C(void) {
 
         func_8002BDBC();
 
-        func_8001BDB0(
+        VecCopy(
             &g_Spyro.m_Vector_0x94,
             &g_Spyro.m_Vector_0x88
         );
 
-        func_8001BDB0(
+        VecCopy(
             &g_Spyro.m_Vector_0xA0,
             &g_Spyro.m_Vector_0x88
         );
@@ -2700,14 +2700,14 @@ void func_80030C94(void) {
         }
 
         if ((g_Spyro.m_0x20C & 0x8) != 0) {
-            func_8001BDB0(
+            VecCopy(
                 &movementAdjustment,
                 &g_Spyro.m_Vector_0x21C
             );
 
-            func_8001BD20(&movementAdjustment, 6);
+            VecShiftLeft(&movementAdjustment, 6);
 
-            func_8001BDCC(
+            VecAdd(
                 &g_Spyro.m_Vector_0x7C,
                 &g_Spyro.m_Vector_0x7C,
                 &movementAdjustment
@@ -2735,13 +2735,13 @@ void func_80030C94(void) {
             func_80012B1C(&g_Pad, &D_80068238);
 
             if ((g_Spyro.m_0x210 & 0x40) == 0) {
-                func_8001BE00(
+                VecSub(
                     &movementDelta,
                     &g_Spyro.m_Position,
                     &g_Spyro.m_Vector_0x22C
                 );
 
-                if (func_8001BA20(&movementDelta, 0) < 0x100 &&
+                if (VecMagnitude(&movementDelta, 0) < 0x100 &&
                     g_Spyro.m_0xBC < 0x640) {
                     g_Spyro.m_0x214 = 1;
                 }
@@ -2788,14 +2788,14 @@ void func_80030C94(void) {
         }
 
         if ((g_Spyro.m_0x20C & 0x400) != 0) {
-            func_8001BDB0(
+            VecCopy(
                 &g_Spyro.m_Vector_0x94,
                 &g_Spyro.m_Vector_0x21C
             );
 
-            func_8001BD20(&g_Spyro.m_Vector_0x94, 6);
+            VecShiftLeft(&g_Spyro.m_Vector_0x94, 6);
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Spyro.m_Vector_0x88,
                 &g_Spyro.m_Vector_0x94
             );
@@ -2803,13 +2803,13 @@ void func_80030C94(void) {
 
         // Adjust the heading using the secondary input vector.
         if ((g_Spyro.m_0x20C & 0x800) != 0) {
-            func_8001BE00(
+            VecSub(
                 &targetDirection,
                 (Vector3D *)g_Spyro.m_0x218 + 1,
                 &g_Spyro.m_Position
             );
 
-            headingDifference = func_8001B4B8(
+            headingDifference = Atan2(
                 targetDirection.x,
                 targetDirection.y,
                 1
@@ -2824,7 +2824,7 @@ void func_80030C94(void) {
             targetDirection.y = (D_80061BD8[headingTableIndex] * 13) >> 5;
             targetDirection.z = 0x200;
 
-            func_8001BDCC(
+            VecAdd(
                 &targetDirection,
                 &targetDirection,
                 (Vector3D *)g_Spyro.m_0x218 + 1
@@ -2849,20 +2849,20 @@ void func_80030C94(void) {
 
             g_Spyro.m_Vector_0x64.z += headingDifference;
 
-            func_8001BE00(
+            VecSub(
                 &targetDirection,
                 &targetDirection,
                 &g_Spyro.m_Position
             );
 
-            distance = func_8001BA20(&targetDirection, 1);
+            distance = VecMagnitude(&targetDirection, 1);
 
             if (distance >= 0x81) {
                 if (distance >= 0x1001) {
-                    func_8001BCC4(&targetDirection, distance, 0x1000);
+                    VecScaleToLength(&targetDirection, distance, 0x1000);
                 }
 
-                func_8001BDCC(
+                VecAdd(
                     &g_Spyro.m_Vector_0x7C,
                     &g_Spyro.m_Vector_0x7C,
                     &targetDirection
@@ -2884,7 +2884,7 @@ void func_80030C94(void) {
                 func_800351D8(g_Spyro.m_0x23C);
             }
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Spyro.m_Position,
                 &g_Spyro.m_Vector_0x22C
             );
@@ -3040,14 +3040,14 @@ void func_80031468(unsigned char *sourceData) {
     g_Spyro.m_0x20C |= 0x10000040;
 
     // Calculate the vector between Spyro's position and the reference position.
-    func_8001BE00(
+    VecSub(
         &workingVector,
         &g_Spyro.m_Position,
         (Vector3D *)((char *)D_80066F78 + 0xC)
     );
 
     // Store the angle derived from the calculated vector.
-    directionAngle = func_8001B4B8(
+    directionAngle = Atan2(
         -workingVector.x,
         -workingVector.y,
         0
@@ -3066,7 +3066,7 @@ void func_80031468(unsigned char *sourceData) {
     workingVector.z = 0;
 
     // Transform the calculated vector using the source vector.
-    func_8001BDCC(
+    VecAdd(
         &g_Spyro.m_Vector_0x22C,
         &workingVector,
         (Vector3D *)((char *)sourceData + 0xC)
@@ -3093,11 +3093,11 @@ int func_80031B94(Vector3D *targetPosition) {
     int targetDistance;
 
     // Calculate the offset between the target and Spyro.
-    func_8001BE00(&offsetVector, targetPosition, &g_Spyro.m_Position);
+    VecSub(&offsetVector, targetPosition, &g_Spyro.m_Position);
 
     // Calculate the target heading and its angular difference from Spyro's yaw.
-    angle = func_8001B4B8(offsetVector.x, offsetVector.y, 1);
-    headingDifference = func_8001BEBC(angle, g_Spyro.m_Vector_0x64.z);
+    angle = Atan2(offsetVector.x, offsetVector.y, 1);
+    headingDifference = AngleDistance12Bit(angle, g_Spyro.m_Vector_0x64.z);
 
     // Determine movement speed and the maximum permitted heading adjustment.
     if (headingDifference >= 0x320) {
@@ -3114,7 +3114,7 @@ int func_80031B94(Vector3D *targetPosition) {
     }
 
     // Apply a clamped adjustment to Spyro's yaw.
-    headingDifference = func_8001BF00(angle, g_Spyro.m_Vector_0x64.z);
+    headingDifference = AngleDifference12Bit(angle, g_Spyro.m_Vector_0x64.z);
 
     if (headingDifference < -maxHeadingStep) {
         headingDifference = -maxHeadingStep;
@@ -3127,7 +3127,7 @@ int func_80031B94(Vector3D *targetPosition) {
     g_Spyro.m_Vector_0x64.z += headingDifference;
 
     // Reset the working movement vector and update the camera-relative state.
-    func_8001BDA0(&g_Spyro.m_Vector_0x184);
+    VecNull(&g_Spyro.m_Vector_0x184);
     func_800308D4();
 
     // Correct Spyro's pitch, keeping the adjustment within the allowed range.
@@ -3170,18 +3170,18 @@ int func_80031B94(Vector3D *targetPosition) {
     g_Spyro.m_Rotation_0x0C.yaw = g_Spyro.m_Vector_0x64.z >> 4;
 
     // Rebuild the rotation matrix.
-    func_8001B6C8(
+    RotVec8ToMatrix(
         &g_Spyro.m_Rotation_0x0C,
         &g_Spyro.m_RotationMatrix_0x30,
         0
     );
 
     // Calculate the remaining distance to the target.
-    targetDistance = func_8001BA20(&offsetVector, 0);
+    targetDistance = VecMagnitude(&offsetVector, 0);
 
     if (targetDistance < 0x101) {
         // Snap Spyro's position to the target when sufficiently close.
-        func_8001BDB0(&g_Spyro.m_Position, targetPosition);
+        VecCopy(&g_Spyro.m_Position, targetPosition);
         return 0;
     } else {
         // Apply movement and advance Spyro towards the target.
@@ -3501,13 +3501,13 @@ void func_800327F0(void) {
     Vector3D cameraTestPosition;
     int angle;
 
-    func_8001BE00(
+    VecSub(
         &cameraTestPosition,
         &g_Camera.m_Position,
         &g_Spyro.m_Position
     );
 
-    angle = func_8001B4B8(
+    angle = Atan2(
         cameraTestPosition.x,
         cameraTestPosition.y,
         0
@@ -3517,7 +3517,7 @@ void func_800327F0(void) {
     cameraTestPosition.y = (D_80061BD8[angle] * 89) >> 10;
     cameraTestPosition.z = 0;
 
-    func_8001BDCC(
+    VecAdd(
         &cameraTestPosition,
         &cameraTestPosition,
         &g_Spyro.m_Position
@@ -3540,15 +3540,15 @@ void func_800328E8(Vector3D *targetPosition) {
     targetOffset.y = 0;
     targetOffset.z = 64;
 
-    func_8001B9A4(&g_Spyro.m_RotationMatrix_0x30, &targetOffset, &targetOffset);
-    func_8001BDCC(&targetOffset, &targetOffset, &g_Spyro.m_Position);
-    func_8001BE00(&targetOffset, targetPosition, &targetOffset);
+    VecRotateByMatrix(&g_Spyro.m_RotationMatrix_0x30, &targetOffset, &targetOffset);
+    VecAdd(&targetOffset, &targetOffset, &g_Spyro.m_Position);
+    VecSub(&targetOffset, targetPosition, &targetOffset);
 
-    func_8001B92C(transform, &g_Spyro.m_RotationMatrix_0x30);
-    func_8001B9A4(transform, &targetOffset, &targetOffset);
+    TransposeMatrix(transform, &g_Spyro.m_RotationMatrix_0x30);
+    VecRotateByMatrix(transform, &targetOffset, &targetOffset);
 
     g_Spyro.m_Vector_0x184.y =
-        func_8001B4B8(func_8001BA20(&targetOffset, 0), targetOffset.z, 1) & 0xFFF;
+        Atan2(VecMagnitude(&targetOffset, 0), targetOffset.z, 1) & 0xFFF;
 
     if (g_Spyro.m_Vector_0x184.y >= 0x801) {
         g_Spyro.m_Vector_0x184.y -= 0x1000;
@@ -3562,7 +3562,7 @@ void func_800328E8(Vector3D *targetPosition) {
         g_Spyro.m_Vector_0x184.y = 0x180;
     }
 
-    g_Spyro.m_Vector_0x184.z = func_8001B4B8(targetOffset.x, targetOffset.y, 1) & 0xFFF;
+    g_Spyro.m_Vector_0x184.z = Atan2(targetOffset.x, targetOffset.y, 1) & 0xFFF;
 
     if (g_Spyro.m_Vector_0x184.z >= 0x801) {
         g_Spyro.m_Vector_0x184.z -= 0x1000;
@@ -3594,7 +3594,7 @@ void func_80032AB4(void) {
     unsigned char *stateEntry;
 
     // Start with Spyro's position and apply the vertical offset.
-    func_8001BDB0(&collisionPosition, &g_Spyro.m_Position);
+    VecCopy(&collisionPosition, &g_Spyro.m_Position);
     collisionPosition.z -= g_Spyro.m_0x270;
 
     // Perform the collision tests at the adjusted position.
@@ -3626,9 +3626,9 @@ void func_80032B94(void) {
     }
 
     // Calculate the effect position from Spyro's movement vector.
-    func_8001BDB0(&effectPosition, &g_Spyro.m_Vector_0x88);
-    func_8001BD48(&effectPosition, 3);
-    func_8001BDCC(
+    VecCopy(&effectPosition, &g_Spyro.m_Vector_0x88);
+    VecShiftRight(&effectPosition, 3);
+    VecAdd(
         &effectPosition,
         &effectPosition,
         &g_Spyro.m_Position
@@ -3739,7 +3739,7 @@ void func_8003305C(int frameIndex, Vector3D *outputVector) {
 
         blendWeight = D_80062868[g_Spyro.m_0x1C];
 
-        func_8001BE34(
+        VecMult(
             outputVector,
             outputVector,
             0x100 - blendWeight
@@ -3747,29 +3747,29 @@ void func_8003305C(int frameIndex, Vector3D *outputVector) {
 
         blendWeight = D_80062868[g_Spyro.m_0x1C];
 
-        func_8001BE34(
+        VecMult(
             &blendVector,
             &blendVector,
             blendWeight
         );
 
-        func_8001BDCC(
+        VecAdd(
             outputVector,
             outputVector,
             &blendVector
         );
 
-        func_8001BD48(outputVector, 8);
+        VecShiftRight(outputVector, 8);
     }
 
     if (useSecondFrame == 0) {
-        func_8001B9A4(
+        VecRotateByMatrix(
             &g_Spyro.m_RotationMatrix_0x30,
             outputVector,
             outputVector
         );
 
-        func_8001BDCC(
+        VecAdd(
             outputVector,
             outputVector,
             &g_Spyro.m_Position
@@ -3801,7 +3801,7 @@ void func_8003305C(int frameIndex, Vector3D *outputVector) {
 
         blendWeight = D_80062868[g_Spyro.m_0x1C];
 
-        func_8001BE34(
+        VecMult(
             &decodedVector,
             &decodedVector,
             0x100 - blendWeight
@@ -3809,40 +3809,40 @@ void func_8003305C(int frameIndex, Vector3D *outputVector) {
 
         blendWeight = D_80062868[g_Spyro.m_0x1C];
 
-        func_8001BE34(
+        VecMult(
             &decodedSecondVector,
             &decodedSecondVector,
             blendWeight
         );
 
-        func_8001BDCC(
+        VecAdd(
             &decodedVector,
             &decodedVector,
             &decodedSecondVector
         );
 
-        func_8001BD48(&decodedVector, 8);
+        VecShiftRight(&decodedVector, 8);
     }
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         &g_Spyro.m_RotationMatrix_0x30,
         &decodedVector,
         &decodedVector
     );
 
-    func_8001B9A4(
+    VecRotateByMatrix(
         &g_Spyro.m_RotationMatrix_0x19C,
         outputVector,
         outputVector
     );
 
-    func_8001BDCC(
+    VecAdd(
         outputVector,
         outputVector,
         &g_Spyro.m_Position
     );
 
-    func_8001BDCC(
+    VecAdd(
         outputVector,
         outputVector,
         &decodedVector
@@ -3990,9 +3990,9 @@ void func_800347A4(void) {
         func_8002CC88();
 
         if (g_Spyro.m_0xC0 != 0 && g_Spyro.m_0xC4 == 0) {
-            vectorMagnitude = func_8001BA20(&g_Spyro.m_Vector_0xC8, 0);
+            vectorMagnitude = VecMagnitude(&g_Spyro.m_Vector_0xC8, 0);
 
-            g_Spyro.m_0xEC = (signed char)func_8001B4B8(
+            g_Spyro.m_0xEC = (signed char)Atan2(
                 g_Spyro.m_Vector_0xC8.z,
                 vectorMagnitude,
                 0
@@ -4373,7 +4373,7 @@ void func_800351D8(int state) {
             g_Spyro.m_0x58 = 1;
             g_Spyro.m_0x54 = 0;
 
-            g_Spyro.m_0xB8 = func_8001BA20(
+            g_Spyro.m_0xB8 = VecMagnitude(
                 &g_Spyro.m_Vector_0xA0, 0);
 
             if (state == 3) {
@@ -4411,7 +4411,7 @@ void func_800351D8(int state) {
                 D_800670FC != nullptr &&
                 g_Spyro.m_0x28 < 0) {
 
-                func_8001BDB0(
+                VecCopy(
                     &stack.callbackPosition,
                     &g_Spyro.m_Position);
 
@@ -4456,11 +4456,11 @@ void func_800351D8(int state) {
 
                 g_Spyro.m_Vector_0x94.x =
                     (stack.input.fields.horizontalInput *
-                     func_8001B61C(g_Spyro.m_Vector_0x64.z)) >> 12;
+                     Sin(g_Spyro.m_Vector_0x64.z)) >> 12;
 
                 g_Spyro.m_Vector_0x94.y =
                     (-stack.input.fields.horizontalInput *
-                     func_8001B664(g_Spyro.m_Vector_0x64.z)) >> 12;
+                     Cos(g_Spyro.m_Vector_0x64.z)) >> 12;
 
                 {
                     int adjustedVerticalInput =
@@ -4476,16 +4476,16 @@ void func_800351D8(int state) {
                     g_Spyro.m_Vector_0x94.z = 0xDC0;
                 }
 
-                g_Spyro.m_0xB8 = func_8001BA20(
+                g_Spyro.m_0xB8 = VecMagnitude(
                     &g_Spyro.m_Vector_0x94, 0);
             } else {
                 g_Spyro.m_0x58 = 2;
 
-                func_8001BDB0(
+                VecCopy(
                     &g_Spyro.m_Vector_0x94,
                     &g_Spyro.m_Vector_0xA0);
 
-                g_Spyro.m_0xB8 = func_8001BA20(
+                g_Spyro.m_0xB8 = VecMagnitude(
                     &g_Spyro.m_Vector_0xA0, 0);
 
                 g_Spyro.m_Vector_0x94.z = 0xDC0;
@@ -4517,7 +4517,7 @@ void func_800351D8(int state) {
 
             g_Spyro.m_0x58 = 3;
 
-            g_Spyro.m_0xB8 = func_8001BA20(
+            g_Spyro.m_0xB8 = VecMagnitude(
                 &g_Spyro.m_Vector_0xA0, 0);
 
             g_Spyro.m_0x1BC = 0;
@@ -4541,7 +4541,7 @@ void func_800351D8(int state) {
             g_Spyro.m_0x58 = 4;
             g_Spyro.m_0x54 = 0;
 
-            g_Spyro.m_0xB8 = func_8001BA20(
+            g_Spyro.m_0xB8 = VecMagnitude(
                 &g_Spyro.m_Vector_0xA0, 0);
 
             g_Spyro.m_0xB4 = 0x1E80;
@@ -4568,17 +4568,17 @@ void func_800351D8(int state) {
             g_Spyro.m_0x58 = 1;
             g_Spyro.m_0x54 = 0;
 
-            func_8001BDA0(&stack.input.fields.referenceVector);
+            VecNull(&stack.input.fields.referenceVector);
 
-            func_8001BE00(
+            VecSub(
                 &g_Spyro.m_Vector_0x94,
                 &stack.input.fields.referenceVector,
                 &g_Spyro.m_Vector_0x88);
 
-            func_8001BD48(
+            VecShiftRight(
                 &g_Spyro.m_Vector_0x94, 2);
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Spyro.m_Vector_0x88,
                 &g_Spyro.m_Vector_0x94);
 
@@ -4618,10 +4618,10 @@ void func_800351D8(int state) {
 
                 g_Spyro.m_Vector_0x94.z = 0;
             } else {
-                func_8001BDA0(&g_Spyro.m_Vector_0x94);
+                VecNull(&g_Spyro.m_Vector_0x94);
             }
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Spyro.m_Vector_0x88,
                 &g_Spyro.m_Vector_0x94);
 
@@ -4662,7 +4662,7 @@ void func_800351D8(int state) {
                 g_Spyro.m_0x58 = 5;
                 g_Spyro.m_0x54 = 0;
 
-                func_8001BDB0(
+                VecCopy(
                     &g_Spyro.m_Vector_0x94,
                     &g_Spyro.m_Vector_0xA0);
 
@@ -4670,7 +4670,7 @@ void func_800351D8(int state) {
                     g_Spyro.m_Vector_0x94.z = 0;
                 }
 
-                g_Spyro.m_0xB8 = func_8001BA20(
+                g_Spyro.m_0xB8 = VecMagnitude(
                     &g_Spyro.m_Vector_0xA0, 0);
 
                 if (g_Spyro.m_0xB8 < 0x780) {
@@ -4698,11 +4698,11 @@ void func_800351D8(int state) {
             g_Spyro.m_0x58 = 2;
             g_Spyro.m_0x54 = 0;
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Spyro.m_Vector_0x94,
                 &g_Spyro.m_Vector_0xA0);
 
-            g_Spyro.m_0xB8 = func_8001BA20(
+            g_Spyro.m_0xB8 = VecMagnitude(
                 &g_Spyro.m_Vector_0xA0, 0);
 
             g_Spyro.m_Vector_0x94.z = 0xC00;
@@ -4725,7 +4725,7 @@ void func_800351D8(int state) {
                         0,
                         0);
 
-                    func_8001BDB0(
+                    VecCopy(
                         &stack.collisionPosition,
                         &g_Spyro.m_Position);
 
@@ -4761,7 +4761,7 @@ void func_800351D8(int state) {
                 g_Spyro.m_0x58 = 4;
                 g_Spyro.m_0x138 = 0x20000;
 
-                g_Spyro.m_0xB8 = func_8001BA20(
+                g_Spyro.m_0xB8 = VecMagnitude(
                     &g_Spyro.m_Vector_0xA0, 0);
 
                 if (g_Spyro.m_0xB8 < 0x800) {
@@ -4774,7 +4774,7 @@ void func_800351D8(int state) {
                     sineValue = D_80061BD8[g_Spyro.m_Rotation_0x0C.yaw];
                     g_Spyro.m_Vector_0x94.y = (short)sineValue >> 1;
                 } else {
-                    func_8001BDB0(
+                    VecCopy(
                         &g_Spyro.m_Vector_0x94,
                         &g_Spyro.m_Vector_0xA0);
                 }
@@ -4810,7 +4810,7 @@ void func_800351D8(int state) {
             g_Spyro.m_0x58 = 0xF;
             g_Spyro.m_0x54 = 0;
 
-            func_8001BDA0(&g_Spyro.m_Vector_0x94);
+            VecNull(&g_Spyro.m_Vector_0x94);
 
             g_Spyro.m_Vector_0x94.z = 0x800;
             g_Spyro.m_0x1BC = 0;
@@ -5007,7 +5007,7 @@ void func_80035D38(void) {
             break;
         }
 
-        if (func_8001BEBC(
+        if (AngleDistance12Bit(
                 g_Spyro.m_0xAC,
                 g_Spyro.m_Vector_0x64.z) >= 0x501) {
 
@@ -5058,7 +5058,7 @@ void func_80035D38(void) {
 
         if (g_Spyro.m_0xB4 != 0) {
             if (g_Spyro.m_0x5C < 0x12) {
-                if (func_8001BEBC(
+                if (AngleDistance12Bit(
                         g_Spyro.m_0xAC,
                         g_Spyro.m_Vector_0x64.z) >= 0x501) {
 

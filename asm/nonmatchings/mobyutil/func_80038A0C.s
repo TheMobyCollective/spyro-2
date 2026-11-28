@@ -26,7 +26,7 @@ glabel func_80038A0C
     /* 29258 80038A58 0C001124 */  addiu      $s1, $zero, 0xC
   .L80038A5C:
     /* 2925C 80038A5C 2120A002 */  addu       $a0, $s5, $zero
-    /* 29260 80038A60 DB6F000C */  jal        func_8001BF6C
+    /* 29260 80038A60 DB6F000C */  jal        OctDistance
     /* 29264 80038A64 21285102 */   addu      $a1, $s2, $s1
     /* 29268 80038A68 21184000 */  addu       $v1, $v0, $zero
     /* 2926C 80038A6C 2A107400 */  slt        $v0, $v1, $s4

@@ -121,7 +121,7 @@ glabel func_level_41_8006E60C
     /* 2BB9C94 8006E6F8 44A020AC */  sw         $zero, %lo((g_Spyro + 0x54))($at)
     /* 2BB9C98 8006E6FC 0780013C */  lui        $at, %hi((g_Spyro + 0x1BC))
     /* 2BB9C9C 8006E700 ACA120A0 */  sb         $zero, %lo((g_Spyro + 0x1BC))($at)
-    /* 2BB9CA0 8006E704 686F000C */  jal        func_8001BDA0
+    /* 2BB9CA0 8006E704 686F000C */  jal        VecNull
     /* 2BB9CA4 8006E708 3C006424 */   addiu     $a0, $v1, 0x3C
     /* 2BB9CA8 8006E70C 0780053C */  lui        $a1, %hi((g_Spyro + 0x218))
     /* 2BB9CAC 8006E710 08A2A58C */  lw         $a1, %lo((g_Spyro + 0x218))($a1)
@@ -271,17 +271,17 @@ glabel func_level_41_8006E60C
     /* 2BB9ED4 8006E938 00000000 */   nop
   .Llevel_41_8006E93C:
     /* 2BB9ED8 8006E93C D0FFA424 */  addiu      $a0, $a1, -0x30
-    /* 2BB9EDC 8006E940 6C6F000C */  jal        func_8001BDB0
+    /* 2BB9EDC 8006E940 6C6F000C */  jal        VecCopy
     /* 2BB9EE0 8006E944 E8FFA524 */   addiu     $a1, $a1, -0x18
     /* 2BB9EE4 8006E948 56BA0108 */  j          .Llevel_41_8006E958
     /* 2BB9EE8 8006E94C 00000000 */   nop
   .Llevel_41_8006E950:
-    /* 2BB9EEC 8006E950 686F000C */  jal        func_8001BDA0
+    /* 2BB9EEC 8006E950 686F000C */  jal        VecNull
     /* 2BB9EF0 8006E954 D0FFA424 */   addiu     $a0, $a1, -0x30
   .Llevel_41_8006E958:
     /* 2BB9EF4 8006E958 0780043C */  lui        $a0, %hi((g_Spyro + 0x94))
     /* 2BB9EF8 8006E95C 84A08424 */  addiu      $a0, $a0, %lo((g_Spyro + 0x94))
-    /* 2BB9EFC 8006E960 6C6F000C */  jal        func_8001BDB0
+    /* 2BB9EFC 8006E960 6C6F000C */  jal        VecCopy
     /* 2BB9F00 8006E964 F4FF8524 */   addiu     $a1, $a0, -0xC
     /* 2BB9F04 8006E968 11000224 */  addiu      $v0, $zero, 0x11
     /* 2BB9F08 8006E96C 0780013C */  lui        $at, %hi((g_Spyro + 0x58))
@@ -298,7 +298,7 @@ glabel func_level_41_8006E60C
     /* 2BB9F34 8006E998 ACA120A0 */  sb         $zero, %lo((g_Spyro + 0x1BC))($at)
     /* 2BB9F38 8006E99C 0780013C */  lui        $at, %hi((g_Spyro + 0x14C))
     /* 2BB9F3C 8006E9A0 3CA120AC */  sw         $zero, %lo((g_Spyro + 0x14C))($at)
-    /* 2BB9F40 8006E9A4 2E6D000C */  jal        func_8001B4B8
+    /* 2BB9F40 8006E9A4 2E6D000C */  jal        Atan2
     /* 2BB9F44 8006E9A8 01000624 */   addiu     $a2, $zero, 0x1
     /* 2BB9F48 8006E9AC 0780013C */  lui        $at, %hi((g_Spyro + 0x150))
     /* 2BB9F4C 8006E9B0 40A122AC */  sw         $v0, %lo((g_Spyro + 0x150))($at)

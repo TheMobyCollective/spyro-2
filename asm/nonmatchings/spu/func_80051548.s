@@ -25,10 +25,10 @@ glabel func_80051548
     /* 41D8C 8005158C 0780063C */  lui        $a2, %hi(g_Spyro)
     /* 41D90 80051590 F09FC624 */  addiu      $a2, $a2, %lo(g_Spyro)
   .L80051594:
-    /* 41D94 80051594 806F000C */  jal        func_8001BE00
+    /* 41D94 80051594 806F000C */  jal        VecSub
     /* 41D98 80051598 00000000 */   nop
     /* 41D9C 8005159C 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 41DA0 800515A0 886E000C */  jal        func_8001BA20
+    /* 41DA0 800515A0 886E000C */  jal        VecMagnitude
     /* 41DA4 800515A4 01000524 */   addiu     $a1, $zero, 0x1
     /* 41DA8 800515A8 83400200 */  sra        $t0, $v0, 2
     /* 41DAC 800515AC 00200229 */  slti       $v0, $t0, 0x2000

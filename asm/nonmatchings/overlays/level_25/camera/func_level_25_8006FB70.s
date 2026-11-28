@@ -82,7 +82,7 @@ glabel func_level_25_8006FB70
     /* 1BC821C 8006FC80 E47E1026 */  addiu      $s0, $s0, %lo((g_Camera + 0x60))
     /* 1BC8220 8006FC84 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 1BC8224 8006FC88 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 1BC8228 8006FC8C 6C6F000C */  jal        func_8001BDB0
+    /* 1BC8228 8006FC8C 6C6F000C */  jal        VecCopy
     /* 1BC822C 8006FC90 21200002 */   addu      $a0, $s0, $zero
     /* 1BC8230 8006FC94 80000426 */  addiu      $a0, $s0, 0x80
     /* 1BC8234 8006FC98 80101100 */  sll        $v0, $s1, 2

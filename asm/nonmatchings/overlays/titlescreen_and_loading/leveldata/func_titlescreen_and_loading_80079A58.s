@@ -30,10 +30,10 @@ glabel func_titlescreen_and_loading_80079A58
     /* 2F850 80079AB4 01005226 */  addiu      $s2, $s2, 0x1
     /* 2F854 80079AB8 43901200 */  sra        $s2, $s2, 1
     /* 2F858 80079ABC 21B0B200 */  addu       $s6, $a1, $s2
-    /* 2F85C 80079AC0 876D000C */  jal        func_8001B61C
+    /* 2F85C 80079AC0 876D000C */  jal        Sin
     /* 2F860 80079AC4 2120A002 */   addu      $a0, $s5, $zero
     /* 2F864 80079AC8 2120A002 */  addu       $a0, $s5, $zero
-    /* 2F868 80079ACC 996D000C */  jal        func_8001B664
+    /* 2F868 80079ACC 996D000C */  jal        Cos
     /* 2F86C 80079AD0 21A84000 */   addu      $s5, $v0, $zero
     /* 2F870 80079AD4 18002202 */  mult       $s1, $v0
     /* 2F874 80079AD8 12380000 */  mflo       $a3

@@ -15,7 +15,7 @@ glabel func_8001E2E4
     /* EB04 8001E304 E47E1026 */  addiu      $s0, $s0, %lo((g_Camera + 0x60))
     /* EB08 8001E308 0780053C */  lui        $a1, %hi(g_Spyro)
     /* EB0C 8001E30C F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* EB10 8001E310 6C6F000C */  jal        func_8001BDB0
+    /* EB10 8001E310 6C6F000C */  jal        VecCopy
     /* EB14 8001E314 21200002 */   addu      $a0, $s0, $zero
     /* EB18 8001E318 30001126 */  addiu      $s1, $s0, 0x30
     /* EB1C 8001E31C 21202002 */  addu       $a0, $s1, $zero
@@ -43,7 +43,7 @@ glabel func_8001E2E4
     /* EB74 8001E374 21300002 */   addu      $a2, $s0, $zero
     /* EB78 8001E378 C8FF1226 */  addiu      $s2, $s0, -0x38
     /* EB7C 8001E37C 21204002 */  addu       $a0, $s2, $zero
-    /* EB80 8001E380 6C6F000C */  jal        func_8001BDB0
+    /* EB80 8001E380 6C6F000C */  jal        VecCopy
     /* EB84 8001E384 21282002 */   addu      $a1, $s1, $zero
     /* EB88 8001E388 9C78000C */  jal        func_8001E270
     /* EB8C 8001E38C 00000000 */   nop
@@ -68,7 +68,7 @@ glabel func_8001E2E4
     /* EBD8 8001E3D8 0200422C */  sltiu      $v0, $v0, 0x2
     /* EBDC 8001E3DC 10004010 */  beqz       $v0, .L8001E420
     /* EBE0 8001E3E0 1000A427 */   addiu     $a0, $sp, 0x10
-    /* EBE4 8001E3E4 6C6F000C */  jal        func_8001BDB0
+    /* EBE4 8001E3E4 6C6F000C */  jal        VecCopy
     /* EBE8 8001E3E8 21284002 */   addu      $a1, $s2, $zero
     /* EBEC 8001E3EC 21204002 */  addu       $a0, $s2, $zero
     /* EBF0 8001E3F0 1000A527 */  addiu      $a1, $sp, 0x10
