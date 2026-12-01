@@ -251,7 +251,7 @@ glabel func_level_21_8006EC40
     /* 1566C98 8006EEFC 08A2A58C */  lw         $a1, %lo((g_Spyro + 0x218))($a1)
     /* 1566C9C 8006EF00 0780043C */  lui        $a0, %hi(g_Spyro)
     /* 1566CA0 8006EF04 F09F8424 */  addiu      $a0, $a0, %lo(g_Spyro)
-    /* 1566CA4 8006EF08 DB6F000C */  jal        func_8001BF6C
+    /* 1566CA4 8006EF08 DB6F000C */  jal        OctDistance
     /* 1566CA8 8006EF0C 0C00A524 */   addiu     $a1, $a1, 0xC
     /* 1566CAC 8006EF10 0780033C */  lui        $v1, %hi((g_Spyro + 0x160))
     /* 1566CB0 8006EF14 50A1638C */  lw         $v1, %lo((g_Spyro + 0x160))($v1)

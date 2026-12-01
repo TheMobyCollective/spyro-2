@@ -10,7 +10,7 @@ glabel func_80032AB4
     /* 232C0 80032AC0 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
     /* 232C4 80032AC4 3000BFAF */  sw         $ra, 0x30($sp)
     /* 232C8 80032AC8 2C00B1AF */  sw         $s1, 0x2C($sp)
-    /* 232CC 80032ACC 6C6F000C */  jal        func_8001BDB0
+    /* 232CC 80032ACC 6C6F000C */  jal        VecCopy
     /* 232D0 80032AD0 2800B0AF */   sw        $s0, 0x28($sp)
     /* 232D4 80032AD4 1800A427 */  addiu      $a0, $sp, 0x18
     /* 232D8 80032AD8 80000524 */  addiu      $a1, $zero, 0x80

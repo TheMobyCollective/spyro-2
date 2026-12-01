@@ -170,10 +170,10 @@ glabel func_level_31_8006E5CC
     /* 2136D08 8006E76C 48A022AC */  sw         $v0, %lo((g_Spyro + 0x58))($at)
     /* 2136D0C 8006E770 0780013C */  lui        $at, %hi((g_Spyro + 0x54))
     /* 2136D10 8006E774 44A020AC */  sw         $zero, %lo((g_Spyro + 0x54))($at)
-    /* 2136D14 8006E778 6C6F000C */  jal        func_8001BDB0
+    /* 2136D14 8006E778 6C6F000C */  jal        VecCopy
     /* 2136D18 8006E77C 000066AC */   sw        $a2, 0x0($v1)
     /* 2136D1C 8006E780 21200002 */  addu       $a0, $s0, $zero
-    /* 2136D20 8006E784 886E000C */  jal        func_8001BA20
+    /* 2136D20 8006E784 886E000C */  jal        VecMagnitude
     /* 2136D24 8006E788 21280000 */   addu      $a1, $zero, $zero
     /* 2136D28 8006E78C 0680033C */  lui        $v1, %hi(D_800670FC)
     /* 2136D2C 8006E790 FC70638C */  lw         $v1, %lo(D_800670FC)($v1)

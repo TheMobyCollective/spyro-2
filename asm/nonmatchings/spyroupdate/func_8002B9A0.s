@@ -15,15 +15,15 @@ glabel func_8002B9A0
     /* 1C1C0 8002B9C0 2C00B3AF */  sw         $s3, 0x2C($sp)
     /* 1C1C4 8002B9C4 2000B0AF */  sw         $s0, 0x20($sp)
     /* 1C1C8 8002B9C8 0000448E */  lw         $a0, 0x0($s2)
-    /* 1C1CC 8002B9CC 996D000C */  jal        func_8001B664
+    /* 1C1CC 8002B9CC 996D000C */  jal        Cos
     /* 1C1D0 8002B9D0 00000000 */   nop
     /* 1C1D4 8002B9D4 0000448E */  lw         $a0, 0x0($s2)
-    /* 1C1D8 8002B9D8 876D000C */  jal        func_8001B61C
+    /* 1C1D8 8002B9D8 876D000C */  jal        Sin
     /* 1C1DC 8002B9DC 21984000 */   addu      $s3, $v0, $zero
     /* 1C1E0 8002B9E0 0400448E */  lw         $a0, 0x4($s2)
     /* 1C1E4 8002B9E4 21A04000 */  addu       $s4, $v0, $zero
     /* 1C1E8 8002B9E8 23200400 */  negu       $a0, $a0
-    /* 1C1EC 8002B9EC 996D000C */  jal        func_8001B664
+    /* 1C1EC 8002B9EC 996D000C */  jal        Cos
     /* 1C1F0 8002B9F0 FF0F8430 */   andi      $a0, $a0, 0xFFF
     /* 1C1F4 8002B9F4 21804000 */  addu       $s0, $v0, $zero
     /* 1C1F8 8002B9F8 02000016 */  bnez       $s0, .L8002BA04
@@ -33,7 +33,7 @@ glabel func_8002B9A0
     /* 1C204 8002BA04 0400448E */  lw         $a0, 0x4($s2)
     /* 1C208 8002BA08 00000000 */  nop
     /* 1C20C 8002BA0C 23200400 */  negu       $a0, $a0
-    /* 1C210 8002BA10 876D000C */  jal        func_8001B61C
+    /* 1C210 8002BA10 876D000C */  jal        Sin
     /* 1C214 8002BA14 FF0F8430 */   andi      $a0, $a0, 0xFFF
     /* 1C218 8002BA18 18002202 */  mult       $s1, $v0
     /* 1C21C 8002BA1C 12100000 */  mflo       $v0

@@ -364,7 +364,7 @@ glabel func_level_35_8006EF3C
     /* 29D4944 8006F3A8 DF014014 */  bnez       $v0, .Llevel_35_8006FB28
     /* 29D4948 8006F3AC 11000424 */   addiu     $a0, $zero, 0x11
     /* 29D494C 8006F3B0 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* 29D4950 8006F3B4 886E000C */  jal        func_8001BA20
+    /* 29D4950 8006F3B4 886E000C */  jal        VecMagnitude
     /* 29D4954 8006F3B8 01000524 */   addiu     $a1, $zero, 0x1
     /* 29D4958 8006F3BC 00044228 */  slti       $v0, $v0, 0x400
     /* 29D495C 8006F3C0 D9014014 */  bnez       $v0, .Llevel_35_8006FB28
@@ -459,7 +459,7 @@ glabel func_level_35_8006EF3C
     /* 29D4AAC 8006F510 85014014 */  bnez       $v0, .Llevel_35_8006FB28
     /* 29D4AB0 8006F514 11000424 */   addiu     $a0, $zero, 0x11
     /* 29D4AB4 8006F518 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* 29D4AB8 8006F51C 886E000C */  jal        func_8001BA20
+    /* 29D4AB8 8006F51C 886E000C */  jal        VecMagnitude
     /* 29D4ABC 8006F520 01000524 */   addiu     $a1, $zero, 0x1
     /* 29D4AC0 8006F524 00044228 */  slti       $v0, $v0, 0x400
     /* 29D4AC4 8006F528 7F014014 */  bnez       $v0, .Llevel_35_8006FB28
@@ -552,7 +552,7 @@ glabel func_level_35_8006EF3C
     /* 29D4C0C 8006F670 2D014014 */  bnez       $v0, .Llevel_35_8006FB28
     /* 29D4C10 8006F674 11000424 */   addiu     $a0, $zero, 0x11
     /* 29D4C14 8006F678 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* 29D4C18 8006F67C 886E000C */  jal        func_8001BA20
+    /* 29D4C18 8006F67C 886E000C */  jal        VecMagnitude
     /* 29D4C1C 8006F680 01000524 */   addiu     $a1, $zero, 0x1
     /* 29D4C20 8006F684 00044228 */  slti       $v0, $v0, 0x400
     /* 29D4C24 8006F688 27014014 */  bnez       $v0, .Llevel_35_8006FB28

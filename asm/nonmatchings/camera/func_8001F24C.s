@@ -25,7 +25,7 @@ glabel func_8001F24C
     /* FA90 8001F290 38010426 */  addiu      $a0, $s0, 0x138
     /* FA94 8001F294 0680013C */  lui        $at, %hi((g_Camera + 0x168))
     /* FA98 8001F298 EC7F32AC */  sw         $s2, %lo((g_Camera + 0x168))($at)
-    /* FA9C 8001F29C 6C6F000C */  jal        func_8001BDB0
+    /* FA9C 8001F29C 6C6F000C */  jal        VecCopy
     /* FAA0 8001F2A0 21282002 */   addu      $a1, $s1, $zero
     /* FAA4 8001F2A4 24010426 */  addiu      $a0, $s0, 0x124
     /* FAA8 8001F2A8 21286002 */  addu       $a1, $s3, $zero

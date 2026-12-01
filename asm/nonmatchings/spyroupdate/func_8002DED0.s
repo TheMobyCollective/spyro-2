@@ -9,12 +9,12 @@ glabel func_8002DED0
     /* 1E6D8 8002DED8 21808000 */  addu       $s0, $a0, $zero
     /* 1E6DC 8002DEDC 21280000 */  addu       $a1, $zero, $zero
     /* 1E6E0 8002DEE0 2400BFAF */  sw         $ra, 0x24($sp)
-    /* 1E6E4 8002DEE4 886E000C */  jal        func_8001BA20
+    /* 1E6E4 8002DEE4 886E000C */  jal        VecMagnitude
     /* 1E6E8 8002DEE8 1000A0AF */   sw        $zero, 0x10($sp)
     /* 1E6EC 8002DEEC 21204000 */  addu       $a0, $v0, $zero
     /* 1E6F0 8002DEF0 1800A4AF */  sw         $a0, 0x18($sp)
     /* 1E6F4 8002DEF4 0800058E */  lw         $a1, 0x8($s0)
-    /* 1E6F8 8002DEF8 2E6D000C */  jal        func_8001B4B8
+    /* 1E6F8 8002DEF8 2E6D000C */  jal        Atan2
     /* 1E6FC 8002DEFC 01000624 */   addiu     $a2, $zero, 0x1
     /* 1E700 8002DF00 0780063C */  lui        $a2, %hi((g_Spyro + 0x64))
     /* 1E704 8002DF04 54A0C624 */  addiu      $a2, $a2, %lo((g_Spyro + 0x64))

@@ -69,12 +69,12 @@ glabel func_800502FC
     /* 40BDC 800503DC 00000000 */  nop
     /* 40BE0 800503E0 05004010 */  beqz       $v0, .L800503F8
     /* 40BE4 800503E4 21200002 */   addu      $a0, $s0, $zero
-    /* 40BE8 800503E8 7170000C */  jal        func_8001C1C4
+    /* 40BE8 800503E8 7170000C */  jal        ShortVecCopy
     /* 40BEC 800503EC 2128A002 */   addu      $a1, $s5, $zero
     /* 40BF0 800503F0 01410108 */  j          .L80050404
     /* 40BF4 800503F4 01003126 */   addiu     $s1, $s1, 0x1
   .L800503F8:
-    /* 40BF8 800503F8 4F70000C */  jal        func_8001C13C
+    /* 40BF8 800503F8 4F70000C */  jal        VecToShortVecScaled
     /* 40BFC 800503FC 2128A002 */   addu      $a1, $s5, $zero
     /* 40C00 80050400 01003126 */  addiu      $s1, $s1, 0x1
   .L80050404:

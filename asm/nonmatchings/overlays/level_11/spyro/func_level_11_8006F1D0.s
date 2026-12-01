@@ -210,7 +210,7 @@ glabel func_level_11_8006F1D0
     /* F2A9AC 8006F410 08A2A58C */  lw         $a1, %lo((g_Spyro + 0x218))($a1)
     /* F2A9B0 8006F414 0780043C */  lui        $a0, %hi(g_Spyro)
     /* F2A9B4 8006F418 F09F8424 */  addiu      $a0, $a0, %lo(g_Spyro)
-    /* F2A9B8 8006F41C DB6F000C */  jal        func_8001BF6C
+    /* F2A9B8 8006F41C DB6F000C */  jal        OctDistance
     /* F2A9BC 8006F420 0C00A524 */   addiu     $a1, $a1, 0xC
     /* F2A9C0 8006F424 0780033C */  lui        $v1, %hi((g_Spyro + 0x160))
     /* F2A9C4 8006F428 50A1638C */  lw         $v1, %lo((g_Spyro + 0x160))($v1)
@@ -354,7 +354,7 @@ glabel func_level_11_8006F1D0
     /* F2ABC4 8006F628 31014014 */  bnez       $v0, .Llevel_11_8006FAF0
     /* F2ABC8 8006F62C 11000424 */   addiu     $a0, $zero, 0x11
     /* F2ABCC 8006F630 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* F2ABD0 8006F634 886E000C */  jal        func_8001BA20
+    /* F2ABD0 8006F634 886E000C */  jal        VecMagnitude
     /* F2ABD4 8006F638 01000524 */   addiu     $a1, $zero, 0x1
     /* F2ABD8 8006F63C 00044228 */  slti       $v0, $v0, 0x400
     /* F2ABDC 8006F640 2B014014 */  bnez       $v0, .Llevel_11_8006FAF0
@@ -449,7 +449,7 @@ glabel func_level_11_8006F1D0
     /* F2AD2C 8006F790 D7004014 */  bnez       $v0, .Llevel_11_8006FAF0
     /* F2AD30 8006F794 11000424 */   addiu     $a0, $zero, 0x11
     /* F2AD34 8006F798 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* F2AD38 8006F79C 886E000C */  jal        func_8001BA20
+    /* F2AD38 8006F79C 886E000C */  jal        VecMagnitude
     /* F2AD3C 8006F7A0 01000524 */   addiu     $a1, $zero, 0x1
     /* F2AD40 8006F7A4 00044228 */  slti       $v0, $v0, 0x400
     /* F2AD44 8006F7A8 D1004014 */  bnez       $v0, .Llevel_11_8006FAF0
@@ -542,7 +542,7 @@ glabel func_level_11_8006F1D0
     /* F2AE8C 8006F8F0 7F004014 */  bnez       $v0, .Llevel_11_8006FAF0
     /* F2AE90 8006F8F4 11000424 */   addiu     $a0, $zero, 0x11
     /* F2AE94 8006F8F8 E0FF2426 */  addiu      $a0, $s1, -0x20
-    /* F2AE98 8006F8FC 886E000C */  jal        func_8001BA20
+    /* F2AE98 8006F8FC 886E000C */  jal        VecMagnitude
     /* F2AE9C 8006F900 01000524 */   addiu     $a1, $zero, 0x1
     /* F2AEA0 8006F904 00044228 */  slti       $v0, $v0, 0x400
     /* F2AEA4 8006F908 79004014 */  bnez       $v0, .Llevel_11_8006FAF0

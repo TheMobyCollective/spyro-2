@@ -19,7 +19,7 @@ glabel func_80037DA8
     /* 285D8 80037DD8 46002592 */  lbu        $a1, 0x46($s1)
     /* 285DC 80037DDC 4000B58F */  lw         $s5, 0x40($sp)
     /* 285E0 80037DE0 4400B38F */  lw         $s3, 0x44($sp)
-    /* 285E4 80037DE4 A76F000C */  jal        func_8001BE9C
+    /* 285E4 80037DE4 A76F000C */  jal        AngleDistance
     /* 285E8 80037DE8 21204002 */   addu      $a0, $s2, $zero
     /* 285EC 80037DEC 21184000 */  addu       $v1, $v0, $zero
     /* 285F0 80037DF0 0680043C */  lui        $a0, %hi(D_80067018)
@@ -54,12 +54,12 @@ glabel func_80037DA8
     /* 28650 80037E50 21300002 */  addu       $a2, $s0, $zero
     /* 28654 80037E54 43380600 */  sra        $a3, $a2, 1
     /* 28658 80037E58 46002592 */  lbu        $a1, 0x46($s1)
-    /* 2865C 80037E5C C96F000C */  jal        func_8001BF24
+    /* 2865C 80037E5C C96F000C */  jal        AngleStepTowardsTarget
     /* 28660 80037E60 0100E724 */   addiu     $a3, $a3, 0x1
   .L80037E64:
     /* 28664 80037E64 460022A2 */  sb         $v0, 0x46($s1)
     /* 28668 80037E68 46002592 */  lbu        $a1, 0x46($s1)
-    /* 2866C 80037E6C A76F000C */  jal        func_8001BE9C
+    /* 2866C 80037E6C A76F000C */  jal        AngleDistance
     /* 28670 80037E70 21204002 */   addu      $a0, $s2, $zero
     /* 28674 80037E74 2A108202 */  slt        $v0, $s4, $v0
     /* 28678 80037E78 B2DF0008 */  j          .L80037EC8
@@ -80,7 +80,7 @@ glabel func_80037DA8
     /* 286AC 80037EAC 21300002 */  addu       $a2, $s0, $zero
     /* 286B0 80037EB0 43380600 */  sra        $a3, $a2, 1
     /* 286B4 80037EB4 46002592 */  lbu        $a1, 0x46($s1)
-    /* 286B8 80037EB8 C96F000C */  jal        func_8001BF24
+    /* 286B8 80037EB8 C96F000C */  jal        AngleStepTowardsTarget
     /* 286BC 80037EBC 0100E724 */   addiu     $a3, $a3, 0x1
   .L80037EC0:
     /* 286C0 80037EC0 460022A2 */  sb         $v0, 0x46($s1)

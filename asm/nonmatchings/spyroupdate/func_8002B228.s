@@ -49,11 +49,11 @@ glabel func_8002B228
     /* 1BAC4 8002B2C4 24008210 */  beq        $a0, $v0, .L8002B358
     /* 1BAC8 8002B2C8 1000A427 */   addiu     $a0, $sp, 0x10
     /* 1BACC 8002B2CC 0C00A524 */  addiu      $a1, $a1, 0xC
-    /* 1BAD0 8002B2D0 806F000C */  jal        func_8001BE00
+    /* 1BAD0 8002B2D0 806F000C */  jal        VecSub
     /* 1BAD4 8002B2D4 A8FFC624 */   addiu     $a2, $a2, -0x58
     /* 1BAD8 8002B2D8 1000A48F */  lw         $a0, 0x10($sp)
     /* 1BADC 8002B2DC 1400A58F */  lw         $a1, 0x14($sp)
-    /* 1BAE0 8002B2E0 2E6D000C */  jal        func_8001B4B8
+    /* 1BAE0 8002B2E0 2E6D000C */  jal        Atan2
     /* 1BAE4 8002B2E4 01000624 */   addiu     $a2, $zero, 0x1
     /* 1BAE8 8002B2E8 0780033C */  lui        $v1, %hi((g_Spyro + 0x6C))
     /* 1BAEC 8002B2EC 5CA0638C */  lw         $v1, %lo((g_Spyro + 0x6C))($v1)

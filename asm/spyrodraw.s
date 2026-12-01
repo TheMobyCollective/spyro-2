@@ -270,7 +270,7 @@ glabel func_80041DBC
     /* 329AC 800421AC 2C00F88F */  lw         $t8, 0x2C($ra)
     /* 329B0 800421B0 0C00E423 */  addi       $a0, $ra, 0xC /* handwritten instruction */
     /* 329B4 800421B4 10002523 */  addi       $a1, $t9, 0x10 /* handwritten instruction */
-    /* 329B8 800421B8 B26D000C */  jal        func_8001B6C8
+    /* 329B8 800421B8 B26D000C */  jal        RotVec8ToMatrix
     /* 329BC 800421BC 0000C623 */   addi      $a2, $fp, 0x0 /* handwritten instruction */
     /* 329C0 800421C0 0780053C */  lui        $a1, %hi(D_800698B8)
     /* 329C4 800421C4 B898A524 */  addiu      $a1, $a1, %lo(D_800698B8)
@@ -328,7 +328,7 @@ glabel func_80041DBC
     /* 32A88 80042288 0E000013 */  beqz       $t8, .L800422C4
     /* 32A8C 8004228C 1000E423 */   addi      $a0, $ra, 0x10 /* handwritten instruction */
     /* 32A90 80042290 4C002523 */  addi       $a1, $t9, 0x4C /* handwritten instruction */
-    /* 32A94 80042294 B26D000C */  jal        func_8001B6C8
+    /* 32A94 80042294 B26D000C */  jal        RotVec8ToMatrix
     /* 32A98 80042298 10002623 */   addi      $a2, $t9, 0x10 /* handwritten instruction */
     /* 32A9C 8004229C 0780053C */  lui        $a1, %hi(D_800698B8)
     /* 32AA0 800422A0 B898A524 */  addiu      $a1, $a1, %lo(D_800698B8)

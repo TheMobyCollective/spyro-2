@@ -174,7 +174,7 @@ int func_80050B74(Moby* arg0, int arg1) {
 void func_80050BC8(int voiceIndex, Vector3D *src) {
     if (g_ActiveSounds[voiceIndex].unk28 != 0) {
         if (g_ActiveSounds[voiceIndex].unk0 - 1U < 2U) {
-            func_8001BDB0(&g_ActiveSounds[voiceIndex].unk1C, src);
+            VecCopy(&g_ActiveSounds[voiceIndex].unk1C, src);
             g_ActiveSounds[voiceIndex].unk2 |= 2;
         }
     }
@@ -412,9 +412,9 @@ void func_80051350(ActiveSound *sound, SpuVoiceAttr *voiceAttr) {
   }
 
   if (D_80066D50 != 0) {
-    func_8001BE00(&vec, &sound->unk28->position, &g_Camera.m_Position);
+    VecSub(&vec, &sound->unk28->position, &g_Camera.m_Position);
 
-    angle = func_8001B4B8(vec.x, vec.y, 1);
+    angle = Atan2(vec.x, vec.y, 1);
 
     angleDelta = ((angle - g_Camera.m_Rotation.z) >> 4) & 0xFF;
 
@@ -480,13 +480,13 @@ int func_80051548(int soundId, Vector3D *position) {
 
   // Camera modes 9 and 10 use the camera's position.
   if (((unsigned int)g_Camera.m_CameraMode - 9u) < 2u) {
-    func_8001BE00(&vec, position, &g_Camera.m_Position);
+    VecSub(&vec, position, &g_Camera.m_Position);
   } else {
-    func_8001BE00(&vec, position, &g_Spyro);
+    VecSub(&vec, position, &g_Spyro);
   }
 
   // Calculate the shifted distance between the two positions.
-  distance = func_8001BA20(&vec, 1) >> 2;
+  distance = VecMagnitude(&vec, 1) >> 2;
 
   if (distance >= 0x2000) {
     // High-distance attenuation, with an explicit zero-volume path.
@@ -542,13 +542,13 @@ void func_80051704(ActiveSound *sound, SpuVoiceAttr *voiceAttr)
 
     voiceAttr->mask |= SPU_VOICE_PITCH;
 
-    func_8001BE00(
+    VecSub(
         &relativeVector,
         &g_Spyro.m_Position,
         &sound->unk28->position
     );
 
-    angle = func_8001B4B8(relativeVector.x, relativeVector.y, 0);
+    angle = Atan2(relativeVector.x, relativeVector.y, 0);
 
     /*
      * Calculate the angle-weighted distance attenuation.
@@ -556,13 +556,13 @@ void func_80051704(ActiveSound *sound, SpuVoiceAttr *voiceAttr)
      */
     if ((sound->unk2 & 2) != 0) {
         angleDelta =
-            (angle - func_8001B4B8(
+            (angle - Atan2(
                 sound->unk1C.x,
                 sound->unk1C.y,
                 0
             )) & 0xFF;
 
-        distance = func_8001BA20(&sound->unk1C, 0);
+        distance = VecMagnitude(&sound->unk1C, 0);
 
         distance =
             (distance * D_80061C58[angleDelta]) >> 12;
@@ -573,7 +573,7 @@ void func_80051704(ActiveSound *sound, SpuVoiceAttr *voiceAttr)
     angle += 0x80;
 
     angleDelta =
-        (angle - func_8001B4B8(
+        (angle - Atan2(
             g_Spyro.m_Vector_0xA0.x,
             g_Spyro.m_Vector_0xA0.y,
             0
@@ -583,7 +583,7 @@ void func_80051704(ActiveSound *sound, SpuVoiceAttr *voiceAttr)
      * Reuse pitchScale to hold the second distance temporarily,
      * then convert it into the pitch scaling factor.
      */
-    pitchScale = func_8001BA20(&g_Spyro.m_Vector_0xA0, 0);
+    pitchScale = VecMagnitude(&g_Spyro.m_Vector_0xA0, 0);
 
     pitchScale =
         (((pitchScale >> 7) * D_80061C58[angleDelta]) >> 12)

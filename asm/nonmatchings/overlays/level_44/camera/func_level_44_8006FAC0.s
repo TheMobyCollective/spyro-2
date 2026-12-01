@@ -55,17 +55,17 @@ glabel func_level_44_8006FAC0
   .Llevel_44_8006FB74:
     /* 31D7110 8006FB74 0780103C */  lui        $s0, %hi(g_Spyro)
     /* 31D7114 8006FB78 F09F1026 */  addiu      $s0, $s0, %lo(g_Spyro)
-    /* 31D7118 8006FB7C 6C6F000C */  jal        func_8001BDB0
+    /* 31D7118 8006FB7C 6C6F000C */  jal        VecCopy
     /* 31D711C 8006FB80 21280002 */   addu      $a1, $s0, $zero
     /* 31D7120 8006FB84 1000A427 */  addiu      $a0, $sp, 0x10
     /* 31D7124 8006FB88 0680053C */  lui        $a1, %hi((g_Camera + 0x16C))
     /* 31D7128 8006FB8C F07FA58C */  lw         $a1, %lo((g_Camera + 0x16C))($a1)
     /* 31D712C 8006FB90 21300002 */  addu       $a2, $s0, $zero
-    /* 31D7130 8006FB94 806F000C */  jal        func_8001BE00
+    /* 31D7130 8006FB94 806F000C */  jal        VecSub
     /* 31D7134 8006FB98 0C00A524 */   addiu     $a1, $a1, 0xC
     /* 31D7138 8006FB9C 1000A48F */  lw         $a0, 0x10($sp)
     /* 31D713C 8006FBA0 1400A58F */  lw         $a1, 0x14($sp)
-    /* 31D7140 8006FBA4 2E6D000C */  jal        func_8001B4B8
+    /* 31D7140 8006FBA4 2E6D000C */  jal        Atan2
     /* 31D7144 8006FBA8 01000624 */   addiu     $a2, $zero, 0x1
     /* 31D7148 8006FBAC A8FF2426 */  addiu      $a0, $s1, -0x58
     /* 31D714C 8006FBB0 80801200 */  sll        $s0, $s2, 2
@@ -143,7 +143,7 @@ glabel func_level_44_8006FAC0
     /* 31D7260 8006FCC4 E47E3126 */  addiu      $s1, $s1, %lo((g_Camera + 0x60))
     /* 31D7264 8006FCC8 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 31D7268 8006FCCC F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 31D726C 8006FCD0 6C6F000C */  jal        func_8001BDB0
+    /* 31D726C 8006FCD0 6C6F000C */  jal        VecCopy
     /* 31D7270 8006FCD4 21202002 */   addu      $a0, $s1, $zero
     /* 31D7274 8006FCD8 80002426 */  addiu      $a0, $s1, 0x80
     /* 31D7278 8006FCDC 80801200 */  sll        $s0, $s2, 2
@@ -229,7 +229,7 @@ glabel func_level_44_8006FAC0
     /* 31D73AC 8006FE10 E47E3126 */  addiu      $s1, $s1, %lo((g_Camera + 0x60))
     /* 31D73B0 8006FE14 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 31D73B4 8006FE18 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 31D73B8 8006FE1C 6C6F000C */  jal        func_8001BDB0
+    /* 31D73B8 8006FE1C 6C6F000C */  jal        VecCopy
     /* 31D73BC 8006FE20 21202002 */   addu      $a0, $s1, $zero
     /* 31D73C0 8006FE24 80002426 */  addiu      $a0, $s1, 0x80
     /* 31D73C4 8006FE28 80801200 */  sll        $s0, $s2, 2

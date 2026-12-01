@@ -14,7 +14,7 @@ glabel func_8001D8A4
     /* E0C0 8001D8C0 00000000 */  nop
     /* E0C4 8001D8C4 11004010 */  beqz       $v0, .L8001D90C
     /* E0C8 8001D8C8 E3FEA424 */   addiu     $a0, $a1, -0x11D
-    /* E0CC 8001D8CC 6C6F000C */  jal        func_8001BDB0
+    /* E0CC 8001D8CC 6C6F000C */  jal        VecCopy
     /* E0D0 8001D8D0 9B00A524 */   addiu     $a1, $a1, 0x9B
     /* E0D4 8001D8D4 0780023C */  lui        $v0, %hi((g_Camera + 0x1EC))
     /* E0D8 8001D8D8 70804294 */  lhu        $v0, %lo((g_Camera + 0x1EC))($v0)

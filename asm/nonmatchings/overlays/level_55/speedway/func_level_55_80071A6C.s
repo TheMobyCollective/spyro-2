@@ -59,11 +59,11 @@ glabel func_level_55_80071A6C
     /* 3D220D0 80071B34 1000A627 */  addiu      $a2, $sp, 0x10
     /* 3D220D4 80071B38 EC004224 */  addiu      $v0, $v0, 0xEC
     /* 3D220D8 80071B3C 2400A2AF */  sw         $v0, 0x24($sp)
-    /* 3D220DC 80071B40 806F000C */  jal        func_8001BE00
+    /* 3D220DC 80071B40 806F000C */  jal        VecSub
     /* 3D220E0 80071B44 2800A0AF */   sw        $zero, 0x28($sp)
     /* 3D220E4 80071B48 21200002 */  addu       $a0, $s0, $zero
     /* 3D220E8 80071B4C 40000524 */  addiu      $a1, $zero, 0x40
-    /* 3D220EC 80071B50 316F000C */  jal        func_8001BCC4
+    /* 3D220EC 80071B50 316F000C */  jal        VecScaleToLength
     /* 3D220F0 80071B54 21302002 */   addu      $a2, $s1, $zero
     /* 3D220F4 80071B58 40881100 */  sll        $s1, $s1, 1
     /* 3D220F8 80071B5C 8000222A */  slti       $v0, $s1, 0x80

@@ -289,7 +289,7 @@ glabel func_level_13_8006F3DC
     /* 133BCC4 8006F728 08A2A58C */  lw         $a1, %lo((g_Spyro + 0x218))($a1)
     /* 133BCC8 8006F72C 0780043C */  lui        $a0, %hi(g_Spyro)
     /* 133BCCC 8006F730 F09F8424 */  addiu      $a0, $a0, %lo(g_Spyro)
-    /* 133BCD0 8006F734 DB6F000C */  jal        func_8001BF6C
+    /* 133BCD0 8006F734 DB6F000C */  jal        OctDistance
     /* 133BCD4 8006F738 0C00A524 */   addiu     $a1, $a1, 0xC
     /* 133BCD8 8006F73C 0780033C */  lui        $v1, %hi((g_Spyro + 0x160))
     /* 133BCDC 8006F740 50A1638C */  lw         $v1, %lo((g_Spyro + 0x160))($v1)

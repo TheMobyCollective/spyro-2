@@ -13,10 +13,10 @@ glabel func_8001ED20
     /* F538 8001ED38 1C00B3AF */  sw         $s3, 0x1C($sp)
     /* F53C 8001ED3C 1400B1AF */  sw         $s1, 0x14($sp)
     /* F540 8001ED40 0400048E */  lw         $a0, 0x4($s0)
-    /* F544 8001ED44 996D000C */  jal        func_8001B664
+    /* F544 8001ED44 996D000C */  jal        Cos
     /* F548 8001ED48 2198C000 */   addu      $s3, $a2, $zero
     /* F54C 8001ED4C 0000048E */  lw         $a0, 0x0($s0)
-    /* F550 8001ED50 996D000C */  jal        func_8001B664
+    /* F550 8001ED50 996D000C */  jal        Cos
     /* F554 8001ED54 21884000 */   addu      $s1, $v0, $zero
     /* F558 8001ED58 0800038E */  lw         $v1, 0x8($s0)
     /* F55C 8001ED5C 00000000 */  nop
@@ -29,10 +29,10 @@ glabel func_8001ED20
     /* F578 8001ED78 03130700 */  sra        $v0, $a3, 12
     /* F57C 8001ED7C 000042AE */  sw         $v0, 0x0($s2)
     /* F580 8001ED80 0400048E */  lw         $a0, 0x4($s0)
-    /* F584 8001ED84 996D000C */  jal        func_8001B664
+    /* F584 8001ED84 996D000C */  jal        Cos
     /* F588 8001ED88 00000000 */   nop
     /* F58C 8001ED8C 0000048E */  lw         $a0, 0x0($s0)
-    /* F590 8001ED90 876D000C */  jal        func_8001B61C
+    /* F590 8001ED90 876D000C */  jal        Sin
     /* F594 8001ED94 21884000 */   addu      $s1, $v0, $zero
     /* F598 8001ED98 0800038E */  lw         $v1, 0x8($s0)
     /* F59C 8001ED9C 00000000 */  nop
@@ -45,7 +45,7 @@ glabel func_8001ED20
     /* F5B8 8001EDB8 03130700 */  sra        $v0, $a3, 12
     /* F5BC 8001EDBC 040042AE */  sw         $v0, 0x4($s2)
     /* F5C0 8001EDC0 0400048E */  lw         $a0, 0x4($s0)
-    /* F5C4 8001EDC4 876D000C */  jal        func_8001B61C
+    /* F5C4 8001EDC4 876D000C */  jal        Sin
     /* F5C8 8001EDC8 00000000 */   nop
     /* F5CC 8001EDCC 0800038E */  lw         $v1, 0x8($s0)
     /* F5D0 8001EDD0 00000000 */  nop
@@ -56,7 +56,7 @@ glabel func_8001ED20
     /* F5E4 8001EDE4 080042AE */   sw        $v0, 0x8($s2)
     /* F5E8 8001EDE8 21204002 */  addu       $a0, $s2, $zero
     /* F5EC 8001EDEC 21288000 */  addu       $a1, $a0, $zero
-    /* F5F0 8001EDF0 736F000C */  jal        func_8001BDCC
+    /* F5F0 8001EDF0 736F000C */  jal        VecAdd
     /* F5F4 8001EDF4 21306002 */   addu      $a2, $s3, $zero
   .L8001EDF8:
     /* F5F8 8001EDF8 2000BF8F */  lw         $ra, 0x20($sp)

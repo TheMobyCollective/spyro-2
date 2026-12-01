@@ -20,7 +20,7 @@ void func_8001D8A4(void) {
 
     func_8001FA58();
     if (g_Camera.m_0x145 != 0) {
-        func_8001BDB0(&g_Camera.m_Position, &g_Camera.m_MotionPosition);
+        VecCopy(&g_Camera.m_Position, &g_Camera.m_MotionPosition);
         g_Camera.m_Rotation.x = g_Camera.m_MotionAngleX;
         g_Camera.m_Rotation.y = g_Camera.m_MotionAngleY;
         g_Camera.m_Rotation.z = g_Camera.m_MotionAngleZ;
@@ -536,7 +536,7 @@ void func_8001E2E4(CameraPosition *arg0) {
     func_8001FA24();
 
     // Build the camera reference position from Spyro's data.
-    func_8001BDB0(&g_Camera.m_0x60, &g_Spyro);
+    VecCopy(&g_Camera.m_0x60, &g_Spyro);
 
     angleOffset = g_Spyro.m_Vector_0x64.z;
     g_Camera.m_0x6C = angleOffset;
@@ -571,7 +571,7 @@ void func_8001E2E4(CameraPosition *arg0) {
         &g_Camera.m_0x60
     );
 
-    func_8001BDB0(&g_Camera.m_Position, &g_Camera.m_0x70);
+    VecCopy(&g_Camera.m_Position, &g_Camera.m_0x70);
 
     // Update the reference angles.
     func_8001E270();
@@ -589,7 +589,7 @@ void func_8001E2E4(CameraPosition *arg0) {
     spyroState = g_Spyro.m_0x58;
 
     if ((unsigned int)(spyroState - 0xB) < 2) {
-        func_8001BDB0(&localPosition, &g_Camera.m_Position);
+        VecCopy(&localPosition, &g_Camera.m_Position);
 
         flagPtr = &D_8006ABA4;
         *flagPtr = 0;
@@ -630,19 +630,19 @@ int func_8001E454(void)
     g_Camera.m_CameraCollisionFlag = 0;
 
     if (g_Camera.m_UseDirectCameraPosition != 0) {
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_Position,
             &g_Camera.m_0x70
         );
     } else {
         /* Calculate the displacement and number of intermediate steps. */
-        func_8001BE00(
+        VecSub(
             &delta,
             &g_Camera.m_0x70,
             &g_Camera.m_Position
         );
 
-        steps = func_8001BA20(&delta, 1);
+        steps = VecMagnitude(&delta, 1);
         steps = steps / 240 + 1;
 
         if (steps >= 2) {
@@ -651,19 +651,19 @@ int func_8001E454(void)
             delta.z /= steps;
         }
 
-        func_8001BDB0(
+        VecCopy(
             &position,
             &g_Camera.m_Position
         );
 
         for (step = 0; step < steps; step++) {
-            func_8001BDCC(
+            VecAdd(
                 &position,
                 &position,
                 &delta
             );
 
-            func_8001BDB0(
+            VecCopy(
                 &previousPosition,
                 &position
             );
@@ -688,7 +688,7 @@ int func_8001E454(void)
                     if ((object->m_0x53 & 0x80) != 0) {
                         object = nullptr;
                     } else {
-                        func_8001BDB0(
+                        VecCopy(
                             &position,
                             &D_8006AB7C
                         );
@@ -702,7 +702,7 @@ int func_8001E454(void)
                         break;
                     }
                 } else {
-                    func_8001BDB0(
+                    VecCopy(
                         &position,
                         &D_8006AB7C
                     );
@@ -718,7 +718,7 @@ int func_8001E454(void)
             }
 
             if (j >= 6 && found != 0) {
-                func_8001BDB0(
+                VecCopy(
                     &position,
                     &previousPosition
                 );
@@ -728,7 +728,7 @@ int func_8001E454(void)
                         break;
                     }
 
-                    func_8001BDB0(
+                    VecCopy(
                         &position,
                         &D_8006AB7C
                     );
@@ -738,14 +738,14 @@ int func_8001E454(void)
             }
         }
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_Position,
             &position
         );
     }
 
     /* Test the resulting camera position against the collision geometry. */
-    func_8001BDB0(
+    VecCopy(
         &testPosition,
         &g_Camera.m_Position
     );
@@ -793,7 +793,7 @@ int func_8001E808(void) {
         return;
     }
 
-    func_8001BDB0(&target, &g_Spyro.m_Position);
+    VecCopy(&target, &g_Spyro.m_Position);
     target.z -= 0x124;
 
     if (func_8001F618(&g_Camera.m_Position, &target, 1) == 0) {
@@ -978,11 +978,11 @@ void func_8001ECCC(CameraPosition* arg0, CameraPosition* arg1, int arg2) {
 
 int func_8001ED20(Vector3D* arg0, SphericalCoordinates* arg1, Vector3D* arg2) {
 
-    arg0->x = (((int) (arg1->radius * func_8001B664(arg1->elevation)) >> 0xC) * func_8001B664(arg1->azimuth)) >> 0xC;
-    arg0->y = (((int) (arg1->radius * func_8001B664(arg1->elevation)) >> 0xC) * func_8001B61C(arg1->azimuth)) >> 0xC;
-    arg0->z = (int) (arg1->radius * func_8001B61C(arg1->elevation)) >> 0xC;
+    arg0->x = (((int) (arg1->radius * Cos(arg1->elevation)) >> 0xC) * Cos(arg1->azimuth)) >> 0xC;
+    arg0->y = (((int) (arg1->radius * Cos(arg1->elevation)) >> 0xC) * Sin(arg1->azimuth)) >> 0xC;
+    arg0->z = (int) (arg1->radius * Sin(arg1->elevation)) >> 0xC;
     if (arg2 != 0) {
-        func_8001BDCC(arg0, arg0, arg2);
+        VecAdd(arg0, arg0, arg2);
     }
 }
 
@@ -1000,17 +1000,17 @@ int func_8001EE18(SphericalCoordinates* arg0, Vector3D* arg1, void* arg2) {
 
     // Calculate the offset using the appropriate coordinate transform.
     if (arg2 != 0) {
-        func_8001BE00(&offset, arg1, arg2);
+        VecSub(&offset, arg1, arg2);
     } else {
-        func_8001BDB0(&offset, arg1);
+        VecCopy(&offset, arg1);
     }
 
     // Calculate elevation from the offset.
-    planarDistance = func_8001BA20(&offset, 0);
-    arg0->elevation = func_8001B4B8(planarDistance, offset.z, 1);
+    planarDistance = VecMagnitude(&offset, 0);
+    arg0->elevation = Atan2(planarDistance, offset.z, 1);
 
     // Calculate the new azimuth.
-    angle = func_8001B4B8(offset.x, offset.y, 1);
+    angle = Atan2(offset.x, offset.y, 1);
 
     // Find the shortest signed angular difference.
     angleDelta = (angle - arg0->azimuth) & 0xFFF;
@@ -1068,7 +1068,7 @@ int func_8001EE18(SphericalCoordinates* arg0, Vector3D* arg1, void* arg2) {
     }
 
     // Calculate the full distance.
-    arg0->radius = func_8001BA20(&offset, 1);
+    arg0->radius = VecMagnitude(&offset, 1);
 
     return flipped;
 }
@@ -1182,7 +1182,7 @@ void func_8001F24C(Vector3D* arg0, int* arg1) {
         func_8001ECCC(&g_Camera.m_0x190, &g_Camera.m_CameraPositions, 0);
     }
     g_Camera.m_RequestedCameraMode = 9;
-    func_8001BDB0(&g_Camera.m_0x184, arg1);
+    VecCopy(&g_Camera.m_0x184, arg1);
     func_8001EE18(&g_Camera.m_0x170, arg0, arg1);
     g_Camera.m_0x170.yaw = 0;
     g_Camera.m_0x170.pitch = 0;
@@ -1198,7 +1198,7 @@ void func_8001F2E4(int arg0) {
 
     if (mode == 9) {
         if (arg0 != 0) {
-            func_8001BDB0(
+            VecCopy(
                 &g_Camera.m_0x184,
                 &g_Spyro.m_Position
             );
@@ -1217,7 +1217,7 @@ void func_8001F2E4(int arg0) {
         /* Initialise the camera for mode 9. */
         g_Camera.m_RequestedCameraMode = 0;
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -1265,7 +1265,7 @@ void func_8001F2E4(int arg0) {
         /* Initialise the camera for mode 10. Keep this block duplicated. */
         g_Camera.m_RequestedCameraMode = 0;
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -1331,15 +1331,15 @@ void func_8001F524(int arg0, int arg1, int arg2, int arg3) {
 
     if (g_Spyro.m_timer_0x258 >= 0) {
         var_s3 = 0;
-        func_8001BDB0(&g_Spyro.m_Vector_0x22C, arg0);
+        VecCopy(&g_Spyro.m_Vector_0x22C, arg0);
         temp_a0 = &g_Camera.m_RequestedCameraMode;
         g_Spyro.m_0x238 = (int) (arg1 * 0x10);
         g_Camera.m_RequestedCameraMode = 0xB;
         g_Spyro.m_0x23C = arg3;
         if (arg2 != 0) {
-            func_8001BDB0(temp_a0 + 0x1C, arg2);
+            VecCopy(temp_a0 + 0x1C, arg2);
         } else {
-            func_8001BDA0(temp_a0 + 0x1C);
+            VecNull(temp_a0 + 0x1C);
         }
         if ((g_Camera.m_CameraMode == 9) && (D_80066F68 >= 0x80)) {
             var_s3 = 0x10;
@@ -1364,10 +1364,10 @@ int func_8001F618(Vector3D *start, Vector3D *end, int flags) {
     D_8006ABA4 = 0;
 
     // Calculate the vector from the start point to the end point.
-    func_8001BE00(&delta, end, start);
+    VecSub(&delta, end, start);
 
     // Derive the number of ray segments from the vector's magnitude.
-    raySegments = func_8001BA20(&delta, 1);
+    raySegments = VecMagnitude(&delta, 1);
     raySegmentsMinusOne = raySegments >> 10;
     raySegments = raySegmentsMinusOne + 1;
 
@@ -1379,11 +1379,11 @@ int func_8001F618(Vector3D *start, Vector3D *end, int flags) {
     }
 
     // Start tracing from the initial point.
-    func_8001BDB0(&rayStart, start);
+    VecCopy(&rayStart, start);
 
     for (i = 0; i < raySegments; i++) {
         // Calculate the endpoint of the current ray segment.
-        func_8001BDCC(&rayEnd, &rayStart, &delta);
+        VecAdd(&rayEnd, &rayStart, &delta);
 
         // Check for collisions along this segment.
         if (func_8003CE38(&rayStart, &rayEnd, 2, 0, 0) != 0) {
@@ -1408,7 +1408,7 @@ int func_8001F618(Vector3D *start, Vector3D *end, int flags) {
         }
 
         // Advance to the endpoint before tracing the next segment.
-        func_8001BDB0(&rayStart, &rayEnd);
+        VecCopy(&rayStart, &rayEnd);
     }
 
     return 1;
@@ -1424,7 +1424,7 @@ void func_8001F814(void) {
     case 1:
         setting = &D_80061560;
 
-        if (func_8001BEBC(
+        if (AngleDistance12Bit(
                 g_Spyro.m_Vector_0x64.z,
                 g_Camera.m_CameraPositions[0].pos.azimuth) < 0x280) {
             setting = &D_80061574;
@@ -1579,7 +1579,7 @@ int func_8001FA58(void)
             g_Camera.m_CameraAzimuthOverride = 0;
         }
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -1627,7 +1627,7 @@ int func_8001FA58(void)
 
         if (g_Camera.m_0x134 == 0) {
             if (g_Camera.unk_0x5C == 0 &&
-                func_8001BEBC(
+                AngleDistance12Bit(
                     g_Spyro.m_Vector_0x64.z,
                     g_Camera.m_CameraPositions[0].pos.azimuth
                 ) < 0x280 &&
@@ -1648,27 +1648,27 @@ int func_8001FA58(void)
                 );
             }
 
-            func_8001BDB0(
+            VecCopy(
                 &targetVector,
                 &g_Spyro.m_Vector_0x94
             );
 
-            func_8001BD48(&targetVector, 2);
+            VecShiftRight(&targetVector, 2);
 
-            func_8001BDCC(
+            VecAdd(
                 &targetVector,
                 &g_Spyro.m_Position,
                 &targetVector
             );
 
-            func_8001BE00(
+            VecSub(
                 &targetVector,
                 &targetVector,
                 &g_Camera.m_Position
             );
 
             pitchAdjustment = (
-                func_8001B4B8(targetVector.x, targetVector.y, 1) -
+                Atan2(targetVector.x, targetVector.y, 1) -
                 g_Camera.m_Rotation.z
             ) & 0xFFF;
 
@@ -1695,7 +1695,7 @@ int func_8001FA58(void)
             func_8001F020(0x400);
         }
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -1743,7 +1743,7 @@ int func_8001FA58(void)
             );
         }
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -1793,7 +1793,7 @@ int func_8001FA58(void)
             g_Camera.m_CameraAzimuthOverride = 0;
         }
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -2051,7 +2051,7 @@ int func_8001FA58(void)
             break;
         }
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -2095,7 +2095,7 @@ int func_8001FA58(void)
 
         g_Camera.m_CameraAzimuthOverride = 0;
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -2151,7 +2151,7 @@ int func_8001FA58(void)
                 0
             );
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Camera.m_0x60,
                 &g_Camera.m_0x184
             );
@@ -2251,7 +2251,7 @@ int func_8001FA58(void)
                 0
             );
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Camera.m_0x60,
                 &g_Camera.m_0x184
             );
@@ -2280,7 +2280,7 @@ int func_8001FA58(void)
                 &g_Camera.m_0x60
             );
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Camera.m_Position,
                 &g_Camera.m_0x70
             );
@@ -2397,7 +2397,7 @@ int func_8001FA58(void)
                     angleDiff.y = (short)motionSample[6];
                     angleDiff.z = (short)motionSample[7];
 
-                    func_8001BE00(
+                    VecSub(
                         &position,
                         &position,
                         &g_Camera.m_MotionPositionOrigin
@@ -2424,19 +2424,19 @@ int func_8001FA58(void)
                         angleDiff.z -= 0x1000;
                     }
 
-                    func_8001BCC4(
+                    VecScaleToLength(
                         &position,
                         0x40,
                         g_Camera.m_CameraModeTimer
                     );
 
-                    func_8001BCC4(
+                    VecScaleToLength(
                         &angleDiff,
                         0x40,
                         g_Camera.m_CameraModeTimer
                     );
 
-                    func_8001BDCC(
+                    VecAdd(
                         &g_Camera.m_MotionPosition,
                         &position,
                         &g_Camera.m_MotionPositionOrigin
@@ -2570,7 +2570,7 @@ int func_8001FA58(void)
 
                 g_Camera.m_CameraSubstate = 0x81;
 
-                func_8001BDB0(
+                VecCopy(
                     &g_Camera.m_0x60,
                     &g_Spyro.m_Position
                 );
@@ -2627,7 +2627,7 @@ int func_8001FA58(void)
                 break;
             }
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Camera.m_0x60,
                 &g_Spyro.m_Position
             );
@@ -2696,12 +2696,12 @@ int func_8001FA58(void)
             }
 
             if (g_Spyro.m_0x23C == 0x29) {
-                func_8001BDB0(
+                VecCopy(
                     &g_Spyro.m_Position,
                     &g_Spyro.m_Vector_0x22C
                 );
             } else {
-                func_8001BDB0(
+                VecCopy(
                     &adjustedPosition,
                     &g_Spyro.m_Vector_0x22C
                 );
@@ -2709,7 +2709,7 @@ int func_8001FA58(void)
                 adjustedPosition.z += 0x200;
                 adjustedPosition.z = func_8003EE84(&adjustedPosition, 0x800);
 
-                func_8001BDB0(
+                VecCopy(
                     &g_Spyro.m_Position,
                     &adjustedPosition
                 );
@@ -2729,11 +2729,11 @@ int func_8001FA58(void)
                 g_Camera.m_0x40 = 0;
             }
 
-            func_8001BDA0(&g_Spyro.m_Vector_0x21C);
+            VecNull(&g_Spyro.m_Vector_0x21C);
 
             cameraPosition = &g_Camera.m_0x60;
 
-            func_8001BDB0(
+            VecCopy(
                 cameraPosition,
                 &g_Spyro.m_Position
             );
@@ -2806,7 +2806,7 @@ int func_8001FA58(void)
                 &g_Camera.m_0x60
             );
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Camera.m_Position,
                 &g_Camera.m_0x70
             );
@@ -2831,7 +2831,7 @@ int func_8001FA58(void)
             );
         }
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -3016,7 +3016,7 @@ void func_800216D8(int mode)
         g_Camera.m_0x142 = 0;
         g_Camera.m_0x145 = 0;
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -3049,7 +3049,7 @@ void func_800216D8(int mode)
         g_Camera.m_0x142 = 1;
         g_Camera.m_0x145 = 0;
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -3084,7 +3084,7 @@ void func_800216D8(int mode)
         g_Camera.m_0x145 = 0;
         g_Camera.unk_0x5C = 0;
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -3123,7 +3123,7 @@ void func_800216D8(int mode)
         g_Camera.m_0x145 = 0;
         g_Camera.unk_0x5C = 0;
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );
@@ -3163,7 +3163,7 @@ void func_800216D8(int mode)
         if ((g_Camera.m_MotionFlags & 0x2) != 0) {
             g_Camera.m_CameraSubstate = 3;
 
-            func_8001BDB0(
+            VecCopy(
                 &g_Camera.m_MotionPositionOrigin,
                 &g_Camera.m_Position
             );
@@ -3197,7 +3197,7 @@ void func_800216D8(int mode)
             (D_80061BD8[D_80066F78[0x46]] * 13) >> 5;
         pathOffset.z = 0x164;
 
-        func_8001BDCC(
+        VecAdd(
             &pathOffset,
             &pathOffset,
             (Vector3D *)(D_80066F78 + 0xC)
@@ -3213,13 +3213,13 @@ void func_800216D8(int mode)
         if (collisionResult != 0) {
             pathOffset.z += 0x164;
         } else {
-            func_8001BDB0(
+            VecCopy(
                 &pathOffset,
                 &g_Spyro.m_Position
             );
         }
 
-        func_8001BDB0(
+        VecCopy(
             &playerPosition,
             &g_Spyro.m_Position
         );
@@ -3283,7 +3283,7 @@ void func_800216D8(int mode)
 
         D_80066F5C = direction;
 
-        func_8001BDB0(
+        VecCopy(
             &g_Camera.m_0x60,
             &g_Spyro.m_Position
         );

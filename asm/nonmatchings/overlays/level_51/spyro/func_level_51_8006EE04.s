@@ -174,7 +174,7 @@ glabel func_level_51_8006EE04
     /* 38D4544 8006EFA8 00000000 */   nop
     /* 38D4548 8006EFAC 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 38D454C 8006EFB0 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 38D4550 8006EFB4 6C6F000C */  jal        func_8001BDB0
+    /* 38D4550 8006EFB4 6C6F000C */  jal        VecCopy
     /* 38D4554 8006EFB8 1000A427 */   addiu     $a0, $sp, 0x10
     /* 38D4558 8006EFBC 1000A427 */  addiu      $a0, $sp, 0x10
     /* 38D455C 8006EFC0 1800A28F */  lw         $v0, 0x18($sp)

@@ -17,16 +17,16 @@ glabel func_8003CBF0
   .L8003CC18:
     /* 2D418 8003CC18 0680063C */  lui        $a2, %hi((g_Camera + 0x28))
     /* 2D41C 8003CC1C AC7EC624 */  addiu      $a2, $a2, %lo((g_Camera + 0x28))
-    /* 2D420 8003CC20 806F000C */  jal        func_8001BE00
+    /* 2D420 8003CC20 806F000C */  jal        VecSub
     /* 2D424 8003CC24 0C000526 */   addiu     $a1, $s0, 0xC
     /* 2D428 8003CC28 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 2D42C 8003CC2C 886E000C */  jal        func_8001BA20
+    /* 2D42C 8003CC2C 886E000C */  jal        VecMagnitude
     /* 2D430 8003CC30 01000524 */   addiu     $a1, $zero, 0x1
     /* 2D434 8003CC34 21304000 */  addu       $a2, $v0, $zero
     /* 2D438 8003CC38 0140C228 */  slti       $v0, $a2, 0x4001
     /* 2D43C 8003CC3C 06004014 */  bnez       $v0, .L8003CC58
     /* 2D440 8003CC40 00000000 */   nop
-    /* 2D444 8003CC44 AB6D000C */  jal        func_8001B6AC
+    /* 2D444 8003CC44 AB6D000C */  jal        GetLeadingBitCount
     /* 2D448 8003CC48 2120C000 */   addu      $a0, $a2, $zero
     /* 2D44C 8003CC4C F1FF4624 */  addiu      $a2, $v0, -0xF
     /* 2D450 8003CC50 0300C104 */  bgez       $a2, .L8003CC60

@@ -193,9 +193,9 @@ glabel func_8001B460
 endlabel func_8001B460
 
 /* Handwritten function */
-nonmatching func_8001B4B8, 0x164
+nonmatching Atan2, 0x164
 
-glabel func_8001B4B8
+glabel Atan2
     /* BCB8 8001B4B8 02008104 */  bgez       $a0, .L8001B4C4
     /* BCBC 8001B4BC 00008120 */   addi      $at, $a0, 0x0 /* handwritten instruction */
     /* BCC0 8001B4C0 22080100 */  neg        $at, $at /* handwritten instruction */
@@ -301,12 +301,12 @@ glabel func_8001B4B8
     /* BE10 8001B610 82090100 */  srl        $at, $at, 6
     /* BE14 8001B614 0800E003 */  jr         $ra
     /* BE18 8001B618 FF002230 */   andi      $v0, $at, 0xFF
-endlabel func_8001B4B8
+endlabel Atan2
 
 /* Handwritten function */
-nonmatching func_8001B61C, 0x48
+nonmatching Sin, 0x48
 
-glabel func_8001B61C
+glabel Sin
     /* BE1C 8001B61C FF0F8430 */  andi       $a0, $a0, 0xFFF
     /* BE20 8001B620 0680013C */  lui        $at, %hi(D_80061BD8)
     /* BE24 8001B624 D81B2124 */  addiu      $at, $at, %lo(D_80061BD8)
@@ -326,12 +326,12 @@ glabel func_8001B61C
   .L8001B65C:
     /* BE5C 8001B65C 0800E003 */  jr         $ra
     /* BE60 8001B660 00002220 */   addi      $v0, $at, 0x0 /* handwritten instruction */
-endlabel func_8001B61C
+endlabel Sin
 
 /* Handwritten function */
-nonmatching func_8001B664, 0x48
+nonmatching Cos, 0x48
 
-glabel func_8001B664
+glabel Cos
     /* BE64 8001B664 FF0F8430 */  andi       $a0, $a0, 0xFFF
     /* BE68 8001B668 0680013C */  lui        $at, %hi(D_80061C58)
     /* BE6C 8001B66C 581C2124 */  addiu      $at, $at, %lo(D_80061C58)
@@ -351,12 +351,12 @@ glabel func_8001B664
   .L8001B6A4:
     /* BEA4 8001B6A4 0800E003 */  jr         $ra
     /* BEA8 8001B6A8 00002220 */   addi      $v0, $at, 0x0 /* handwritten instruction */
-endlabel func_8001B664
+endlabel Cos
 
 /* Handwritten function */
-nonmatching func_8001B6AC, 0x1C
+nonmatching GetLeadingBitCount, 0x1C
 
-glabel func_8001B6AC
+glabel GetLeadingBitCount
     /* BEAC 8001B6AC 00F08448 */  mtc2       $a0, $30 /* handwritten instruction */
     /* BEB0 8001B6B0 02008010 */  beqz       $a0, .L8001B6BC
     /* BEB4 8001B6B4 1F000420 */   addi      $a0, $zero, 0x1F /* handwritten instruction */
@@ -365,12 +365,12 @@ glabel func_8001B6AC
     /* BEBC 8001B6BC 1F000220 */  addi       $v0, $zero, 0x1F /* handwritten instruction */
     /* BEC0 8001B6C0 0800E003 */  jr         $ra
     /* BEC4 8001B6C4 22104400 */   sub       $v0, $v0, $a0 /* handwritten instruction */
-endlabel func_8001B6AC
+endlabel GetLeadingBitCount
 
 /* Handwritten function */
-nonmatching func_8001B6C8, 0x264
+nonmatching RotVec8ToMatrix, 0x264
 
-glabel func_8001B6C8
+glabel RotVec8ToMatrix
     /* BEC8 8001B6C8 0000818C */  lw         $at, 0x0($a0)
     /* BECC 8001B6CC 0680023C */  lui        $v0, %hi(D_80061BD8)
     /* BED0 8001B6D0 D81B4224 */  addiu      $v0, $v0, %lo(D_80061BD8)
@@ -529,11 +529,11 @@ glabel func_8001B6C8
     /* C120 8001B920 0C00EDAD */  sw         $t5, 0xC($t7)
     /* C124 8001B924 0800E003 */  jr         $ra
     /* C128 8001B928 1000EEAD */   sw        $t6, 0x10($t7)
-endlabel func_8001B6C8
+endlabel RotVec8ToMatrix
 
-nonmatching func_8001B92C, 0x78
+nonmatching TransposeMatrix, 0x78
 
-glabel func_8001B92C
+glabel TransposeMatrix
     /* C12C 8001B92C 0000A68C */  lw         $a2, 0x0($a1)
     /* C130 8001B930 0400A78C */  lw         $a3, 0x4($a1)
     /* C134 8001B934 0800A88C */  lw         $t0, 0x8($a1)
@@ -564,12 +564,12 @@ glabel func_8001B92C
     /* C198 8001B998 0C0089AC */  sw         $t1, 0xC($a0)
     /* C19C 8001B99C 0800E003 */  jr         $ra
     /* C1A0 8001B9A0 10008AAC */   sw        $t2, 0x10($a0)
-endlabel func_8001B92C
+endlabel TransposeMatrix
 
 /* Handwritten function */
-nonmatching func_8001B9A4, 0x7C
+nonmatching VecRotateByMatrix, 0x7C
 
-glabel func_8001B9A4
+glabel VecRotateByMatrix
     /* C1A4 8001B9A4 0000A18C */  lw         $at, 0x0($a1)
     /* C1A8 8001B9A8 0400A28C */  lw         $v0, 0x4($a1)
     /* C1AC 8001B9AC 0800A38C */  lw         $v1, 0x8($a1)
@@ -602,12 +602,12 @@ glabel func_8001B9A4
     /* C214 8001BA14 0400C2AC */  sw         $v0, 0x4($a2)
     /* C218 8001BA18 0800E003 */  jr         $ra
     /* C21C 8001BA1C 0800C3AC */   sw        $v1, 0x8($a2)
-endlabel func_8001B9A4
+endlabel VecRotateByMatrix
 
 /* Handwritten function */
-nonmatching func_8001BA20, 0x11C
+nonmatching VecMagnitude, 0x11C
 
-glabel func_8001BA20
+glabel VecMagnitude
     /* C220 8001BA20 0000818C */  lw         $at, 0x0($a0)
     /* C224 8001BA24 0400828C */  lw         $v0, 0x4($a0)
     /* C228 8001BA28 0200A010 */  beqz       $a1, .L8001BA34
@@ -686,16 +686,16 @@ glabel func_8001BA20
   .L8001BB34:
     /* C334 8001BB34 0800E003 */  jr         $ra
     /* C338 8001BB38 0410A200 */   sllv      $v0, $v0, $a1
-endlabel func_8001BA20
+endlabel VecMagnitude
 
 /* Handwritten function */
-nonmatching func_8001BB3C, 0x70
+nonmatching VecNormalizeToSize, 0x70
 
-glabel func_8001BB3C
+glabel VecNormalizeToSize
     /* C33C 8001BB3C 0000EF23 */  addi       $t7, $ra, 0x0 /* handwritten instruction */
     /* C340 8001BB40 00009820 */  addi       $t8, $a0, 0x0 /* handwritten instruction */
     /* C344 8001BB44 0000B920 */  addi       $t9, $a1, 0x0 /* handwritten instruction */
-    /* C348 8001BB48 886E000C */  jal        func_8001BA20
+    /* C348 8001BB48 886E000C */  jal        VecMagnitude
     /* C34C 8001BB4C 01000520 */   addi      $a1, $zero, 0x1 /* handwritten instruction */
     /* C350 8001BB50 14004010 */  beqz       $v0, .L8001BBA4
     /* C354 8001BB54 C00B1900 */   sll       $at, $t9, 15
@@ -721,11 +721,11 @@ glabel func_8001BB3C
   .L8001BBA4:
     /* C3A4 8001BBA4 0800E001 */  jr         $t7
     /* C3A8 8001BBA8 00000000 */   nop
-endlabel func_8001BB3C
+endlabel VecNormalizeToSize
 
-nonmatching func_8001BBAC, 0x118
+nonmatching VecReflect, 0x118
 
-glabel func_8001BBAC
+glabel VecReflect
     /* C3AC 8001BBAC 0000A18C */  lw         $at, 0x0($a1)
     /* C3B0 8001BBB0 0400A28C */  lw         $v0, 0x4($a1)
     /* C3B4 8001BBB4 0800A38C */  lw         $v1, 0x8($a1)
@@ -797,11 +797,11 @@ glabel func_8001BBAC
     /* C4B8 8001BCB8 0800C3AC */  sw         $v1, 0x8($a2)
     /* C4BC 8001BCBC 0800E003 */  jr         $ra
     /* C4C0 8001BCC0 01000220 */   addi      $v0, $zero, 0x1 /* handwritten instruction */
-endlabel func_8001BBAC
+endlabel VecReflect
 
-nonmatching func_8001BCC4, 0x5C
+nonmatching VecScaleToLength, 0x5C
 
-glabel func_8001BCC4
+glabel VecScaleToLength
     /* C4C4 8001BCC4 1400A010 */  beqz       $a1, .L8001BD18
     /* C4C8 8001BCC8 C0330600 */   sll       $a2, $a2, 15
     /* C4CC 8001BCCC 1A00C500 */  div        $zero, $a2, $a1
@@ -826,11 +826,11 @@ glabel func_8001BCC4
   .L8001BD18:
     /* C518 8001BD18 0800E003 */  jr         $ra
     /* C51C 8001BD1C 00000000 */   nop
-endlabel func_8001BCC4
+endlabel VecScaleToLength
 
-nonmatching func_8001BD20, 0x28
+nonmatching VecShiftLeft, 0x28
 
-glabel func_8001BD20
+glabel VecShiftLeft
     /* C520 8001BD20 0000818C */  lw         $at, 0x0($a0)
     /* C524 8001BD24 0400828C */  lw         $v0, 0x4($a0)
     /* C528 8001BD28 0800838C */  lw         $v1, 0x8($a0)
@@ -841,12 +841,12 @@ glabel func_8001BD20
     /* C53C 8001BD3C 040082AC */  sw         $v0, 0x4($a0)
     /* C540 8001BD40 0800E003 */  jr         $ra
     /* C544 8001BD44 080083AC */   sw        $v1, 0x8($a0)
-endlabel func_8001BD20
+endlabel VecShiftLeft
 
 /* Handwritten function */
-nonmatching func_8001BD48, 0x58
+nonmatching VecShiftRight, 0x58
 
-glabel func_8001BD48
+glabel VecShiftRight
     /* C548 8001BD48 0000818C */  lw         $at, 0x0($a0)
     /* C54C 8001BD4C 0400828C */  lw         $v0, 0x4($a0)
     /* C550 8001BD50 0800838C */  lw         $v1, 0x8($a0)
@@ -872,20 +872,20 @@ glabel func_8001BD48
     /* C594 8001BD94 040087AC */  sw         $a3, 0x4($a0)
     /* C598 8001BD98 0800E003 */  jr         $ra
     /* C59C 8001BD9C 080088AC */   sw        $t0, 0x8($a0)
-endlabel func_8001BD48
+endlabel VecShiftRight
 
-nonmatching func_8001BDA0, 0x10
+nonmatching VecNull, 0x10
 
-glabel func_8001BDA0
+glabel VecNull
     /* C5A0 8001BDA0 000080AC */  sw         $zero, 0x0($a0)
     /* C5A4 8001BDA4 040080AC */  sw         $zero, 0x4($a0)
     /* C5A8 8001BDA8 0800E003 */  jr         $ra
     /* C5AC 8001BDAC 080080AC */   sw        $zero, 0x8($a0)
-endlabel func_8001BDA0
+endlabel VecNull
 
-nonmatching func_8001BDB0, 0x1C
+nonmatching VecCopy, 0x1C
 
-glabel func_8001BDB0
+glabel VecCopy
     /* C5B0 8001BDB0 0000A18C */  lw         $at, 0x0($a1)
     /* C5B4 8001BDB4 0400A28C */  lw         $v0, 0x4($a1)
     /* C5B8 8001BDB8 0800A38C */  lw         $v1, 0x8($a1)
@@ -893,12 +893,12 @@ glabel func_8001BDB0
     /* C5C0 8001BDC0 040082AC */  sw         $v0, 0x4($a0)
     /* C5C4 8001BDC4 0800E003 */  jr         $ra
     /* C5C8 8001BDC8 080083AC */   sw        $v1, 0x8($a0)
-endlabel func_8001BDB0
+endlabel VecCopy
 
 /* Handwritten function */
-nonmatching func_8001BDCC, 0x34
+nonmatching VecAdd, 0x34
 
-glabel func_8001BDCC
+glabel VecAdd
     /* C5CC 8001BDCC 0000A18C */  lw         $at, 0x0($a1)
     /* C5D0 8001BDD0 0400A28C */  lw         $v0, 0x4($a1)
     /* C5D4 8001BDD4 0800A38C */  lw         $v1, 0x8($a1)
@@ -912,12 +912,12 @@ glabel func_8001BDCC
     /* C5F4 8001BDF4 040082AC */  sw         $v0, 0x4($a0)
     /* C5F8 8001BDF8 0800E003 */  jr         $ra
     /* C5FC 8001BDFC 080083AC */   sw        $v1, 0x8($a0)
-endlabel func_8001BDCC
+endlabel VecAdd
 
 /* Handwritten function */
-nonmatching func_8001BE00, 0x34
+nonmatching VecSub, 0x34
 
-glabel func_8001BE00
+glabel VecSub
     /* C600 8001BE00 0000A18C */  lw         $at, 0x0($a1)
     /* C604 8001BE04 0400A28C */  lw         $v0, 0x4($a1)
     /* C608 8001BE08 0800A38C */  lw         $v1, 0x8($a1)
@@ -931,12 +931,12 @@ glabel func_8001BE00
     /* C628 8001BE28 040082AC */  sw         $v0, 0x4($a0)
     /* C62C 8001BE2C 0800E003 */  jr         $ra
     /* C630 8001BE30 080083AC */   sw        $v1, 0x8($a0)
-endlabel func_8001BE00
+endlabel VecSub
 
 /* Handwritten function */
-nonmatching func_8001BE34, 0x2C
+nonmatching VecMult, 0x2C
 
-glabel func_8001BE34
+glabel VecMult
     /* C634 8001BE34 0000A9C8 */  lwc2       $9, 0x0($a1)
     /* C638 8001BE38 0400AAC8 */  lwc2       $10, 0x4($a1)
     /* C63C 8001BE3C 0800ABC8 */  lwc2       $11, 0x8($a1)
@@ -948,11 +948,11 @@ glabel func_8001BE34
     /* C654 8001BE54 04009AE8 */  swc2       $26, 0x4($a0) /* handwritten instruction */
     /* C658 8001BE58 0800E003 */  jr         $ra
     /* C65C 8001BE5C 08009BE8 */   swc2      $27, 0x8($a0) /* handwritten instruction */
-endlabel func_8001BE34
+endlabel VecMult
 
-nonmatching func_8001BE60, 0x3C
+nonmatching VecDivide, 0x3C
 
-glabel func_8001BE60
+glabel VecDivide
     /* C660 8001BE60 0000A18C */  lw         $at, 0x0($a1)
     /* C664 8001BE64 0400A28C */  lw         $v0, 0x4($a1)
     /* C668 8001BE68 0800A38C */  lw         $v1, 0x8($a1)
@@ -968,12 +968,12 @@ glabel func_8001BE60
     /* C690 8001BE90 12180000 */  mflo       $v1
     /* C694 8001BE94 0800E003 */  jr         $ra
     /* C698 8001BE98 080083AC */   sw        $v1, 0x8($a0)
-endlabel func_8001BE60
+endlabel VecDivide
 
 /* Handwritten function */
-nonmatching func_8001BE9C, 0x20
+nonmatching AngleDistance, 0x20
 
-glabel func_8001BE9C
+glabel AngleDistance
     /* C69C 8001BE9C 22208500 */  sub        $a0, $a0, $a1 /* handwritten instruction */
     /* C6A0 8001BEA0 FF008430 */  andi       $a0, $a0, 0xFF
     /* C6A4 8001BEA4 80FF8520 */  addi       $a1, $a0, -0x80 /* handwritten instruction */
@@ -983,12 +983,12 @@ glabel func_8001BE9C
   .L8001BEB4:
     /* C6B4 8001BEB4 0800E003 */  jr         $ra
     /* C6B8 8001BEB8 00008220 */   addi      $v0, $a0, 0x0 /* handwritten instruction */
-endlabel func_8001BE9C
+endlabel AngleDistance
 
 /* Handwritten function */
-nonmatching func_8001BEBC, 0x20
+nonmatching AngleDistance12Bit, 0x20
 
-glabel func_8001BEBC
+glabel AngleDistance12Bit
     /* C6BC 8001BEBC 22208500 */  sub        $a0, $a0, $a1 /* handwritten instruction */
     /* C6C0 8001BEC0 FF0F8430 */  andi       $a0, $a0, 0xFFF
     /* C6C4 8001BEC4 00F88520 */  addi       $a1, $a0, -0x800 /* handwritten instruction */
@@ -998,12 +998,12 @@ glabel func_8001BEBC
   .L8001BED4:
     /* C6D4 8001BED4 0800E003 */  jr         $ra
     /* C6D8 8001BED8 00008220 */   addi      $v0, $a0, 0x0 /* handwritten instruction */
-endlabel func_8001BEBC
+endlabel AngleDistance12Bit
 
 /* Handwritten function */
-nonmatching func_8001BEDC, 0x24
+nonmatching AngleDifference, 0x24
 
-glabel func_8001BEDC
+glabel AngleDifference
     /* C6DC 8001BEDC 22208500 */  sub        $a0, $a0, $a1 /* handwritten instruction */
     /* C6E0 8001BEE0 FF008430 */  andi       $a0, $a0, 0xFF
     /* C6E4 8001BEE4 80FF8520 */  addi       $a1, $a0, -0x80 /* handwritten instruction */
@@ -1014,12 +1014,12 @@ glabel func_8001BEDC
   .L8001BEF8:
     /* C6F8 8001BEF8 0800E003 */  jr         $ra
     /* C6FC 8001BEFC 00008220 */   addi      $v0, $a0, 0x0 /* handwritten instruction */
-endlabel func_8001BEDC
+endlabel AngleDifference
 
 /* Handwritten function */
-nonmatching func_8001BF00, 0x24
+nonmatching AngleDifference12Bit, 0x24
 
-glabel func_8001BF00
+glabel AngleDifference12Bit
     /* C700 8001BF00 22208500 */  sub        $a0, $a0, $a1 /* handwritten instruction */
     /* C704 8001BF04 FF0F8430 */  andi       $a0, $a0, 0xFFF
     /* C708 8001BF08 00F88520 */  addi       $a1, $a0, -0x800 /* handwritten instruction */
@@ -1030,12 +1030,12 @@ glabel func_8001BF00
   .L8001BF1C:
     /* C71C 8001BF1C 0800E003 */  jr         $ra
     /* C720 8001BF20 00008220 */   addi      $v0, $a0, 0x0 /* handwritten instruction */
-endlabel func_8001BF00
+endlabel AngleDifference12Bit
 
 /* Handwritten function */
-nonmatching func_8001BF24, 0x48
+nonmatching AngleStepTowardsTarget, 0x48
 
-glabel func_8001BF24
+glabel AngleStepTowardsTarget
     /* C724 8001BF24 22088500 */  sub        $at, $a0, $a1 /* handwritten instruction */
     /* C728 8001BF28 FF002130 */  andi       $at, $at, 0xFF
     /* C72C 8001BF2C 80FF2220 */  addi       $v0, $at, -0x80 /* handwritten instruction */
@@ -1056,12 +1056,12 @@ glabel func_8001BF24
   .L8001BF64:
     /* C764 8001BF64 0800E003 */  jr         $ra
     /* C768 8001BF68 FF00A230 */   andi      $v0, $a1, 0xFF
-endlabel func_8001BF24
+endlabel AngleStepTowardsTarget
 
 /* Handwritten function */
-nonmatching func_8001BF6C, 0x54
+nonmatching OctDistance, 0x54
 
-glabel func_8001BF6C
+glabel OctDistance
     /* C76C 8001BF6C 0000818C */  lw         $at, 0x0($a0)
     /* C770 8001BF70 0400828C */  lw         $v0, 0x4($a0)
     /* C774 8001BF74 0000A38C */  lw         $v1, 0x0($a1)
@@ -1086,12 +1086,12 @@ glabel func_8001BF6C
     /* C7B4 8001BFB4 C2100200 */  srl        $v0, $v0, 3
     /* C7B8 8001BFB8 0800E003 */  jr         $ra
     /* C7BC 8001BFBC 20102200 */   add       $v0, $at, $v0 /* handwritten instruction */
-endlabel func_8001BF6C
+endlabel OctDistance
 
 /* Handwritten function */
-nonmatching func_8001BFC0, 0x80
+nonmatching SquareRoot0, 0x80
 
-glabel func_8001BFC0
+glabel SquareRoot0
     /* C7C0 8001BFC0 00F08448 */  mtc2       $a0, $30 /* handwritten instruction */
     /* C7C4 8001BFC4 1C008010 */  beqz       $a0, .L8001C038
     /* C7C8 8001BFC8 00000220 */   addi      $v0, $zero, 0x0 /* handwritten instruction */
@@ -1126,7 +1126,7 @@ glabel func_8001BFC0
   .L8001C038:
     /* C838 8001C038 0800E003 */  jr         $ra
     /* C83C 8001C03C 00000000 */   nop
-endlabel func_8001BFC0
+endlabel SquareRoot0
 
 /* Handwritten function */
 nonmatching func_8001C040, 0xB4
@@ -1208,9 +1208,9 @@ glabel func_8001C0F4
     /* C938 8001C138 00000000 */   nop
 endlabel func_8001C0F4
 
-nonmatching func_8001C13C, 0x28
+nonmatching VecToShortVecScaled, 0x28
 
-glabel func_8001C13C
+glabel VecToShortVecScaled
     /* C93C 8001C13C 0000A18C */  lw         $at, 0x0($a1)
     /* C940 8001C140 0400A28C */  lw         $v0, 0x4($a1)
     /* C944 8001C144 0800A38C */  lw         $v1, 0x8($a1)
@@ -1221,11 +1221,11 @@ glabel func_8001C13C
     /* C958 8001C158 020082A4 */  sh         $v0, 0x2($a0)
     /* C95C 8001C15C 0800E003 */  jr         $ra
     /* C960 8001C160 040083A4 */   sh        $v1, 0x4($a0)
-endlabel func_8001C13C
+endlabel VecToShortVecScaled
 
-nonmatching func_8001C164, 0x28
+nonmatching ShortVecToVecScaled, 0x28
 
-glabel func_8001C164
+glabel ShortVecToVecScaled
     /* C964 8001C164 0000A194 */  lhu        $at, 0x0($a1)
     /* C968 8001C168 0200A294 */  lhu        $v0, 0x2($a1)
     /* C96C 8001C16C 0400A394 */  lhu        $v1, 0x4($a1)
@@ -1236,11 +1236,11 @@ glabel func_8001C164
     /* C980 8001C180 040082AC */  sw         $v0, 0x4($a0)
     /* C984 8001C184 0800E003 */  jr         $ra
     /* C988 8001C188 080083AC */   sw        $v1, 0x8($a0)
-endlabel func_8001C164
+endlabel ShortVecToVecScaled
 
-nonmatching func_8001C18C, 0x1C
+nonmatching ShortVecToVec, 0x1C
 
-glabel func_8001C18C
+glabel ShortVecToVec
     /* C98C 8001C18C 0000A184 */  lh         $at, 0x0($a1)
     /* C990 8001C190 0200A284 */  lh         $v0, 0x2($a1)
     /* C994 8001C194 0400A384 */  lh         $v1, 0x4($a1)
@@ -1248,11 +1248,11 @@ glabel func_8001C18C
     /* C99C 8001C19C 040082AC */  sw         $v0, 0x4($a0)
     /* C9A0 8001C1A0 0800E003 */  jr         $ra
     /* C9A4 8001C1A4 080083AC */   sw        $v1, 0x8($a0)
-endlabel func_8001C18C
+endlabel ShortVecToVec
 
-nonmatching func_8001C1A8, 0x1C
+nonmatching VecToShortVec, 0x1C
 
-glabel func_8001C1A8
+glabel VecToShortVec
     /* C9A8 8001C1A8 0000A18C */  lw         $at, 0x0($a1)
     /* C9AC 8001C1AC 0400A28C */  lw         $v0, 0x4($a1)
     /* C9B0 8001C1B0 0800A38C */  lw         $v1, 0x8($a1)
@@ -1260,11 +1260,11 @@ glabel func_8001C1A8
     /* C9B8 8001C1B8 020082A4 */  sh         $v0, 0x2($a0)
     /* C9BC 8001C1BC 0800E003 */  jr         $ra
     /* C9C0 8001C1C0 040083A4 */   sh        $v1, 0x4($a0)
-endlabel func_8001C1A8
+endlabel VecToShortVec
 
-nonmatching func_8001C1C4, 0x1C
+nonmatching ShortVecCopy, 0x1C
 
-glabel func_8001C1C4
+glabel ShortVecCopy
     /* C9C4 8001C1C4 0000A184 */  lh         $at, 0x0($a1)
     /* C9C8 8001C1C8 0200A284 */  lh         $v0, 0x2($a1)
     /* C9CC 8001C1CC 0400A384 */  lh         $v1, 0x4($a1)
@@ -1272,12 +1272,12 @@ glabel func_8001C1C4
     /* C9D4 8001C1D4 020082A4 */  sh         $v0, 0x2($a0)
     /* C9D8 8001C1D8 0800E003 */  jr         $ra
     /* C9DC 8001C1DC 040083A4 */   sh        $v1, 0x4($a0)
-endlabel func_8001C1C4
+endlabel ShortVecCopy
 
 /* Handwritten function */
-nonmatching func_8001C1E0, 0x34
+nonmatching ShortVecAdd, 0x34
 
-glabel func_8001C1E0
+glabel ShortVecAdd
     /* C9E0 8001C1E0 0000A184 */  lh         $at, 0x0($a1)
     /* C9E4 8001C1E4 0200A284 */  lh         $v0, 0x2($a1)
     /* C9E8 8001C1E8 0400A384 */  lh         $v1, 0x4($a1)
@@ -1291,7 +1291,7 @@ glabel func_8001C1E0
     /* CA08 8001C208 020082A4 */  sh         $v0, 0x2($a0)
     /* CA0C 8001C20C 0800E003 */  jr         $ra
     /* CA10 8001C210 040083A4 */   sh        $v1, 0x4($a0)
-endlabel func_8001C1E0
+endlabel ShortVecAdd
 
 /* Handwritten function */
 nonmatching func_8001C214, 0xC4
@@ -1386,31 +1386,31 @@ glabel func_8001C2F8
     /* CB28 8001C328 0400EC85 */  lh         $t4, 0x4($t7)
     /* CB2C 8001C32C 00100D34 */  ori        $t5, $zero, 0x1000
     /* CB30 8001C330 801F0E3C */  lui        $t6, (0x1F800000 >> 16)
-    /* CB34 8001C334 996D000C */  jal        func_8001B664
+    /* CB34 8001C334 996D000C */  jal        Cos
     /* CB38 8001C338 00006421 */   addi      $a0, $t3, 0x0 /* handwritten instruction */
     /* CB3C 8001C33C 0800C2A5 */  sh         $v0, 0x8($t6)
     /* CB40 8001C340 1000C2A5 */  sh         $v0, 0x10($t6)
-    /* CB44 8001C344 876D000C */  jal        func_8001B61C
+    /* CB44 8001C344 876D000C */  jal        Sin
     /* CB48 8001C348 00006421 */   addi      $a0, $t3, 0x0 /* handwritten instruction */
     /* CB4C 8001C34C 0E00C2A5 */  sh         $v0, 0xE($t6)
     /* CB50 8001C350 22100200 */  neg        $v0, $v0 /* handwritten instruction */
     /* CB54 8001C354 0A00C2A5 */  sh         $v0, 0xA($t6)
     /* CB58 8001C358 0000CDA5 */  sh         $t5, 0x0($t6)
-    /* CB5C 8001C35C 996D000C */  jal        func_8001B664
+    /* CB5C 8001C35C 996D000C */  jal        Cos
     /* CB60 8001C360 00008421 */   addi      $a0, $t4, 0x0 /* handwritten instruction */
     /* CB64 8001C364 1400C2A5 */  sh         $v0, 0x14($t6)
     /* CB68 8001C368 2400C2A5 */  sh         $v0, 0x24($t6)
-    /* CB6C 8001C36C 876D000C */  jal        func_8001B61C
+    /* CB6C 8001C36C 876D000C */  jal        Sin
     /* CB70 8001C370 00008421 */   addi      $a0, $t4, 0x0 /* handwritten instruction */
     /* CB74 8001C374 1800C2A5 */  sh         $v0, 0x18($t6)
     /* CB78 8001C378 22100200 */  neg        $v0, $v0 /* handwritten instruction */
     /* CB7C 8001C37C 2000C2A5 */  sh         $v0, 0x20($t6)
     /* CB80 8001C380 1C00CDA5 */  sh         $t5, 0x1C($t6)
-    /* CB84 8001C384 996D000C */  jal        func_8001B664
+    /* CB84 8001C384 996D000C */  jal        Cos
     /* CB88 8001C388 00004421 */   addi      $a0, $t2, 0x0 /* handwritten instruction */
     /* CB8C 8001C38C 2800C2A5 */  sh         $v0, 0x28($t6)
     /* CB90 8001C390 3000C2A5 */  sh         $v0, 0x30($t6)
-    /* CB94 8001C394 876D000C */  jal        func_8001B61C
+    /* CB94 8001C394 876D000C */  jal        Sin
     /* CB98 8001C398 00004421 */   addi      $a0, $t2, 0x0 /* handwritten instruction */
     /* CB9C 8001C39C 2A00C2A5 */  sh         $v0, 0x2A($t6)
     /* CBA0 8001C3A0 22100200 */  neg        $v0, $v0 /* handwritten instruction */

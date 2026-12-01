@@ -23,11 +23,11 @@ glabel func_80037C88
     /* 284C8 80037CC8 F49F428C */  lw         $v0, %lo((g_Spyro + 0x4))($v0)
     /* 284CC 80037CCC 1000258E */  lw         $a1, 0x10($s1)
     /* 284D0 80037CD0 23206400 */  subu       $a0, $v1, $a0
-    /* 284D4 80037CD4 2E6D000C */  jal        func_8001B4B8
+    /* 284D4 80037CD4 2E6D000C */  jal        Atan2
     /* 284D8 80037CD8 23284500 */   subu      $a1, $v0, $a1
     /* 284DC 80037CDC 21904000 */  addu       $s2, $v0, $zero
     /* 284E0 80037CE0 46002592 */  lbu        $a1, 0x46($s1)
-    /* 284E4 80037CE4 A76F000C */  jal        func_8001BE9C
+    /* 284E4 80037CE4 A76F000C */  jal        AngleDistance
     /* 284E8 80037CE8 21204002 */   addu      $a0, $s2, $zero
     /* 284EC 80037CEC 21204000 */  addu       $a0, $v0, $zero
     /* 284F0 80037CF0 0680033C */  lui        $v1, %hi(D_80067018)
@@ -50,7 +50,7 @@ glabel func_80037C88
     /* 28528 80037D28 21808000 */  addu       $s0, $a0, $zero
   .L80037D2C:
     /* 2852C 80037D2C 46002592 */  lbu        $a1, 0x46($s1)
-    /* 28530 80037D30 A76F000C */  jal        func_8001BE9C
+    /* 28530 80037D30 A76F000C */  jal        AngleDistance
     /* 28534 80037D34 21204002 */   addu      $a0, $s2, $zero
     /* 28538 80037D38 2A106202 */  slt        $v0, $s3, $v0
     /* 2853C 80037D3C 09004010 */  beqz       $v0, .L80037D64
@@ -58,7 +58,7 @@ glabel func_80037C88
     /* 28544 80037D44 21300002 */  addu       $a2, $s0, $zero
     /* 28548 80037D48 43380600 */  sra        $a3, $a2, 1
     /* 2854C 80037D4C 46002592 */  lbu        $a1, 0x46($s1)
-    /* 28550 80037D50 C96F000C */  jal        func_8001BF24
+    /* 28550 80037D50 C96F000C */  jal        AngleStepTowardsTarget
     /* 28554 80037D54 0100E724 */   addiu     $a3, $a3, 0x1
     /* 28558 80037D58 460022A2 */  sb         $v0, 0x46($s1)
     /* 2855C 80037D5C 61DF0008 */  j          .L80037D84
@@ -68,7 +68,7 @@ glabel func_80037C88
     /* 28568 80037D68 21300002 */   addu      $a2, $s0, $zero
     /* 2856C 80037D6C 43380600 */  sra        $a3, $a2, 1
     /* 28570 80037D70 46002592 */  lbu        $a1, 0x46($s1)
-    /* 28574 80037D74 C96F000C */  jal        func_8001BF24
+    /* 28574 80037D74 C96F000C */  jal        AngleStepTowardsTarget
     /* 28578 80037D78 0100E724 */   addiu     $a3, $a3, 0x1
     /* 2857C 80037D7C 460022A2 */  sb         $v0, 0x46($s1)
   .L80037D80:

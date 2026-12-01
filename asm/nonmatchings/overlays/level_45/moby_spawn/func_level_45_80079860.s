@@ -172,13 +172,13 @@ glabel func_level_45_80079860
     /* 3404054 80079AB8 21204002 */   addu      $a0, $s2, $zero
     /* 3404058 80079ABC 0C005026 */  addiu      $s0, $s2, 0xC
     /* 340405C 80079AC0 21200002 */  addu       $a0, $s0, $zero
-    /* 3404060 80079AC4 6C6F000C */  jal        func_8001BDB0
+    /* 3404060 80079AC4 6C6F000C */  jal        VecCopy
     /* 3404064 80079AC8 0C006526 */   addiu     $a1, $s3, 0xC
     /* 3404068 80079ACC 21202002 */  addu       $a0, $s1, $zero
     /* 340406C 80079AD0 1400428E */  lw         $v0, 0x14($s2)
     /* 3404070 80079AD4 21280002 */  addu       $a1, $s0, $zero
     /* 3404074 80079AD8 00024224 */  addiu      $v0, $v0, 0x200
-    /* 3404078 80079ADC 6C6F000C */  jal        func_8001BDB0
+    /* 3404078 80079ADC 6C6F000C */  jal        VecCopy
     /* 340407C 80079AE0 140042AE */   sw        $v0, 0x14($s2)
     /* 3404080 80079AE4 FFFF0224 */  addiu      $v0, $zero, -0x1
     /* 3404084 80079AE8 1C0042AE */  sw         $v0, 0x1C($s2)
@@ -193,7 +193,7 @@ glabel func_level_45_80079860
     /* 34040A8 80079B0C 120022A2 */   sb        $v0, 0x12($s1)
   .Llevel_45_80079B10:
     /* 34040AC 80079B10 0000508E */  lw         $s0, 0x0($s2)
-    /* 34040B0 80079B14 6C6F000C */  jal        func_8001BDB0
+    /* 34040B0 80079B14 6C6F000C */  jal        VecCopy
     /* 34040B4 80079B18 0C006526 */   addiu     $a1, $s3, 0xC
     /* 34040B8 80079B1C 0E05010C */  jal        func_80041438
     /* 34040BC 80079B20 21204002 */   addu      $a0, $s2, $zero
@@ -220,7 +220,7 @@ glabel func_level_45_80079860
     /* 340410C 80079B70 06006012 */  beqz       $s3, .Llevel_45_80079B8C
     /* 3404110 80079B74 140000AE */   sw        $zero, 0x14($s0)
     /* 3404114 80079B78 0C004426 */  addiu      $a0, $s2, 0xC
-    /* 3404118 80079B7C 6C6F000C */  jal        func_8001BDB0
+    /* 3404118 80079B7C 6C6F000C */  jal        VecCopy
     /* 340411C 80079B80 0C006526 */   addiu     $a1, $s3, 0xC
     /* 3404120 80079B84 02E70108 */  j          .Llevel_45_80079C08
     /* 3404124 80079B88 FF000224 */   addiu     $v0, $zero, 0xFF
@@ -253,14 +253,14 @@ glabel func_level_45_80079860
     /* 340418C 80079BF0 80100200 */  sll        $v0, $v0, 2
     /* 3404190 80079BF4 21104300 */  addu       $v0, $v0, $v1
     /* 3404194 80079BF8 43120200 */  sra        $v0, $v0, 9
-    /* 3404198 80079BFC 736F000C */  jal        func_8001BDCC
+    /* 3404198 80079BFC 736F000C */  jal        VecAdd
     /* 340419C 80079C00 1400A2AF */   sw        $v0, 0x14($sp)
     /* 34041A0 80079C04 FF000224 */  addiu      $v0, $zero, 0xFF
   .Llevel_45_80079C08:
     /* 34041A4 80079C08 7BE90108 */  j          .Llevel_45_8007A5EC
     /* 34041A8 80079C0C 020002A2 */   sb        $v0, 0x2($s0)
   .Llevel_45_80079C10:
-    /* 34041AC 80079C10 6C6F000C */  jal        func_8001BDB0
+    /* 34041AC 80079C10 6C6F000C */  jal        VecCopy
     /* 34041B0 80079C14 0C006526 */   addiu     $a1, $s3, 0xC
     /* 34041B4 80079C18 0E05010C */  jal        func_80041438
     /* 34041B8 80079C1C 21204002 */   addu      $a0, $s2, $zero
@@ -285,7 +285,7 @@ glabel func_level_45_80079860
     /* 3404200 80079C64 0C004426 */  addiu      $a0, $s2, 0xC
     /* 3404204 80079C68 0000428E */  lw         $v0, 0x0($s2)
     /* 3404208 80079C6C 0C006526 */  addiu      $a1, $s3, 0xC
-    /* 340420C 80079C70 6C6F000C */  jal        func_8001BDB0
+    /* 340420C 80079C70 6C6F000C */  jal        VecCopy
     /* 3404210 80079C74 000053AC */   sw        $s3, 0x0($v0)
     /* 3404214 80079C78 0A000224 */  addiu      $v0, $zero, 0xA
     /* 3404218 80079C7C 4A0042A2 */  sb         $v0, 0x4A($s2)
@@ -302,7 +302,7 @@ glabel func_level_45_80079860
   .Llevel_45_80079CA4:
     /* 3404240 80079CA4 0C004426 */  addiu      $a0, $s2, 0xC
     /* 3404244 80079CA8 0000508E */  lw         $s0, 0x0($s2)
-    /* 3404248 80079CAC 6C6F000C */  jal        func_8001BDB0
+    /* 3404248 80079CAC 6C6F000C */  jal        VecCopy
     /* 340424C 80079CB0 0C006526 */   addiu     $a1, $s3, 0xC
     /* 3404250 80079CB4 0E05010C */  jal        func_80041438
     /* 3404254 80079CB8 21204002 */   addu      $a0, $s2, $zero
@@ -350,14 +350,14 @@ glabel func_level_45_80079860
     /* 34042E8 80079D4C AC7E1026 */  addiu      $s0, $s0, %lo((g_Camera + 0x28))
     /* 34042EC 80079D50 21280002 */  addu       $a1, $s0, $zero
     /* 34042F0 80079D54 FE000224 */  addiu      $v0, $zero, 0xFE
-    /* 34042F4 80079D58 DB6F000C */  jal        func_8001BF6C
+    /* 34042F4 80079D58 DB6F000C */  jal        OctDistance
     /* 34042F8 80079D5C 470042A2 */   sb        $v0, 0x47($s2)
     /* 34042FC 80079D60 21204000 */  addu       $a0, $v0, $zero
     /* 3404300 80079D64 0680023C */  lui        $v0, %hi((g_Camera + 0x30))
     /* 3404304 80079D68 B47E428C */  lw         $v0, %lo((g_Camera + 0x30))($v0)
     /* 3404308 80079D6C 1400458E */  lw         $a1, 0x14($s2)
     /* 340430C 80079D70 21300000 */  addu       $a2, $zero, $zero
-    /* 3404310 80079D74 2E6D000C */  jal        func_8001B4B8
+    /* 3404310 80079D74 2E6D000C */  jal        Atan2
     /* 3404314 80079D78 23284500 */   subu      $a1, $v0, $a1
     /* 3404318 80079D7C 21300000 */  addu       $a2, $zero, $zero
     /* 340431C 80079D80 C0FF4224 */  addiu      $v0, $v0, -0x40
@@ -368,7 +368,7 @@ glabel func_level_45_80079860
     /* 3404330 80079D94 B07E428C */  lw         $v0, %lo((g_Camera + 0x2C))($v0)
     /* 3404334 80079D98 1000458E */  lw         $a1, 0x10($s2)
     /* 3404338 80079D9C 23206400 */  subu       $a0, $v1, $a0
-    /* 340433C 80079DA0 2E6D000C */  jal        func_8001B4B8
+    /* 340433C 80079DA0 2E6D000C */  jal        Atan2
     /* 3404340 80079DA4 23284500 */   subu      $a1, $v0, $a1
     /* 3404344 80079DA8 7BE90108 */  j          .Llevel_45_8007A5EC
     /* 3404348 80079DAC 460042A2 */   sb        $v0, 0x46($s2)
@@ -379,7 +379,7 @@ glabel func_level_45_80079860
     /* 3404358 80079DBC 20000224 */  addiu      $v0, $zero, 0x20
     /* 340435C 80079DC0 4C0042A2 */  sb         $v0, 0x4C($s2)
     /* 3404360 80079DC4 03000224 */  addiu      $v0, $zero, 0x3
-    /* 3404364 80079DC8 6C6F000C */  jal        func_8001BDB0
+    /* 3404364 80079DC8 6C6F000C */  jal        VecCopy
     /* 3404368 80079DCC 490042A2 */   sb        $v0, 0x49($s2)
     /* 340436C 80079DD0 0E05010C */  jal        func_80041438
     /* 3404370 80079DD4 21204002 */   addu      $a0, $s2, $zero
@@ -409,7 +409,7 @@ glabel func_level_45_80079860
     /* 34043D0 80079E34 0C0003AE */   sw        $v1, 0xC($s0)
   .Llevel_45_80079E38:
     /* 34043D4 80079E38 0000508E */  lw         $s0, 0x0($s2)
-    /* 34043D8 80079E3C 6C6F000C */  jal        func_8001BDB0
+    /* 34043D8 80079E3C 6C6F000C */  jal        VecCopy
     /* 34043DC 80079E40 0C006526 */   addiu     $a1, $s3, 0xC
     /* 34043E0 80079E44 0E05010C */  jal        func_80041438
     /* 34043E4 80079E48 21204002 */   addu      $a0, $s2, $zero
@@ -451,7 +451,7 @@ glabel func_level_45_80079860
     /* 3404470 80079ED4 0C004426 */   addiu     $a0, $s2, 0xC
     /* 3404474 80079ED8 0C005026 */  addiu      $s0, $s2, 0xC
     /* 3404478 80079EDC 21200002 */  addu       $a0, $s0, $zero
-    /* 340447C 80079EE0 6C6F000C */  jal        func_8001BDB0
+    /* 340447C 80079EE0 6C6F000C */  jal        VecCopy
     /* 3404480 80079EE4 DCFFA524 */   addiu     $a1, $a1, -0x24
     /* 3404484 80079EE8 4000A427 */  addiu      $a0, $sp, 0x40
     /* 3404488 80079EEC 2000B127 */  addiu      $s1, $sp, 0x20
@@ -467,26 +467,26 @@ glabel func_level_45_80079860
     /* 34044B0 80079F14 03150200 */  sra        $v0, $v0, 20
     /* 34044B4 80079F18 23100200 */  negu       $v0, $v0
     /* 34044B8 80079F1C 4100A2A3 */  sb         $v0, 0x41($sp)
-    /* 34044BC 80079F20 B26D000C */  jal        func_8001B6C8
+    /* 34044BC 80079F20 B26D000C */  jal        RotVec8ToMatrix
     /* 34044C0 80079F24 4200A3A3 */   sb        $v1, 0x42($sp)
     /* 34044C4 80079F28 21202002 */  addu       $a0, $s1, $zero
     /* 34044C8 80079F2C 1000A527 */  addiu      $a1, $sp, 0x10
-    /* 34044CC 80079F30 696E000C */  jal        func_8001B9A4
+    /* 34044CC 80079F30 696E000C */  jal        VecRotateByMatrix
     /* 34044D0 80079F34 2130A000 */   addu      $a2, $a1, $zero
     /* 34044D4 80079F38 21200002 */  addu       $a0, $s0, $zero
     /* 34044D8 80079F3C 21280002 */  addu       $a1, $s0, $zero
-    /* 34044DC 80079F40 736F000C */  jal        func_8001BDCC
+    /* 34044DC 80079F40 736F000C */  jal        VecAdd
     /* 34044E0 80079F44 1000A627 */   addiu     $a2, $sp, 0x10
     /* 34044E4 80079F48 21200002 */  addu       $a0, $s0, $zero
     /* 34044E8 80079F4C 21280002 */  addu       $a1, $s0, $zero
-    /* 34044EC 80079F50 736F000C */  jal        func_8001BDCC
+    /* 34044EC 80079F50 736F000C */  jal        VecAdd
     /* 34044F0 80079F54 1000A627 */   addiu     $a2, $sp, 0x10
     /* 34044F4 80079F58 21200002 */  addu       $a0, $s0, $zero
     /* 34044F8 80079F5C 21288000 */  addu       $a1, $a0, $zero
     /* 34044FC 80079F60 02E80108 */  j          .Llevel_45_8007A008
     /* 3404500 80079F64 1000A627 */   addiu     $a2, $sp, 0x10
   .Llevel_45_80079F68:
-    /* 3404504 80079F68 6C6F000C */  jal        func_8001BDB0
+    /* 3404504 80079F68 6C6F000C */  jal        VecCopy
     /* 3404508 80079F6C DCFFA524 */   addiu     $a1, $a1, -0x24
     /* 340450C 80079F70 0780033C */  lui        $v1, %hi((g_Spyro + 0xD))
     /* 3404510 80079F74 FD9F6390 */  lbu        $v1, %lo((g_Spyro + 0xD))($v1)
@@ -510,11 +510,11 @@ glabel func_level_45_80079860
     /* 3404550 80079FB4 FE9F3126 */  addiu      $s1, $s1, %lo((g_Spyro + 0xE))
     /* 3404554 80079FB8 00002292 */  lbu        $v0, 0x0($s1)
     /* 3404558 80079FBC 21300000 */  addu       $a2, $zero, $zero
-    /* 340455C 80079FC0 B26D000C */  jal        func_8001B6C8
+    /* 340455C 80079FC0 B26D000C */  jal        RotVec8ToMatrix
     /* 3404560 80079FC4 6A00A2A3 */   sb        $v0, 0x6A($sp)
     /* 3404564 80079FC8 21200002 */  addu       $a0, $s0, $zero
     /* 3404568 80079FCC 1000A527 */  addiu      $a1, $sp, 0x10
-    /* 340456C 80079FD0 696E000C */  jal        func_8001B9A4
+    /* 340456C 80079FD0 696E000C */  jal        VecRotateByMatrix
     /* 3404570 80079FD4 2130A000 */   addu      $a2, $a1, $zero
     /* 3404574 80079FD8 21200002 */  addu       $a0, $s0, $zero
     /* 3404578 80079FDC 0C005026 */  addiu      $s0, $s2, 0xC
@@ -523,25 +523,25 @@ glabel func_level_45_80079860
     /* 3404584 80079FE8 F4010224 */  addiu      $v0, $zero, 0x1F4
     /* 3404588 80079FEC 0C0042AE */  sw         $v0, 0xC($s2)
     /* 340458C 80079FF0 100040AE */  sw         $zero, 0x10($s2)
-    /* 3404590 80079FF4 696E000C */  jal        func_8001B9A4
+    /* 3404590 80079FF4 696E000C */  jal        VecRotateByMatrix
     /* 3404594 80079FF8 140040AE */   sw        $zero, 0x14($s2)
     /* 3404598 80079FFC 21200002 */  addu       $a0, $s0, $zero
     /* 340459C 8007A000 21288000 */  addu       $a1, $a0, $zero
     /* 34045A0 8007A004 F2FF2626 */  addiu      $a2, $s1, -0xE
   .Llevel_45_8007A008:
-    /* 34045A4 8007A008 736F000C */  jal        func_8001BDCC
+    /* 34045A4 8007A008 736F000C */  jal        VecAdd
     /* 34045A8 8007A00C 00000000 */   nop
     /* 34045AC 8007A010 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 34045B0 8007A014 886E000C */  jal        func_8001BA20
+    /* 34045B0 8007A014 886E000C */  jal        VecMagnitude
     /* 34045B4 8007A018 21280000 */   addu      $a1, $zero, $zero
     /* 34045B8 8007A01C 21204000 */  addu       $a0, $v0, $zero
     /* 34045BC 8007A020 1800A58F */  lw         $a1, 0x18($sp)
-    /* 34045C0 8007A024 2E6D000C */  jal        func_8001B4B8
+    /* 34045C0 8007A024 2E6D000C */  jal        Atan2
     /* 34045C4 8007A028 21300000 */   addu      $a2, $zero, $zero
     /* 34045C8 8007A02C 450042A2 */  sb         $v0, 0x45($s2)
     /* 34045CC 8007A030 1000A48F */  lw         $a0, 0x10($sp)
     /* 34045D0 8007A034 1400A58F */  lw         $a1, 0x14($sp)
-    /* 34045D4 8007A038 2E6D000C */  jal        func_8001B4B8
+    /* 34045D4 8007A038 2E6D000C */  jal        Atan2
     /* 34045D8 8007A03C 21300000 */   addu      $a2, $zero, $zero
     /* 34045DC 8007A040 460042A2 */  sb         $v0, 0x46($s2)
     /* 34045E0 8007A044 1000A28F */  lw         $v0, 0x10($sp)
@@ -600,7 +600,7 @@ glabel func_level_45_80079860
     /* 34046A4 8007A108 070082A2 */   sb        $v0, 0x7($s4)
   .Llevel_45_8007A10C:
     /* 34046A8 8007A10C 0C004426 */  addiu      $a0, $s2, 0xC
-    /* 34046AC 8007A110 6C6F000C */  jal        func_8001BDB0
+    /* 34046AC 8007A110 6C6F000C */  jal        VecCopy
     /* 34046B0 8007A114 0C006526 */   addiu     $a1, $s3, 0xC
     /* 34046B4 8007A118 30000224 */  addiu      $v0, $zero, 0x30
     /* 34046B8 8007A11C 070082A2 */  sb         $v0, 0x7($s4)
@@ -620,7 +620,7 @@ glabel func_level_45_80079860
     /* 34046F0 8007A154 550043A2 */   sb        $v1, 0x55($s2)
   .Llevel_45_8007A158:
     /* 34046F4 8007A158 0000508E */  lw         $s0, 0x0($s2)
-    /* 34046F8 8007A15C 6C6F000C */  jal        func_8001BDB0
+    /* 34046F8 8007A15C 6C6F000C */  jal        VecCopy
     /* 34046FC 8007A160 0C006526 */   addiu     $a1, $s3, 0xC
     /* 3404700 8007A164 0E05010C */  jal        func_80041438
     /* 3404704 8007A168 21204002 */   addu      $a0, $s2, $zero
@@ -667,7 +667,7 @@ glabel func_level_45_80079860
     /* 34047A0 8007A204 0C006526 */  addiu      $a1, $s3, 0xC
     /* 34047A4 8007A208 0000508E */  lw         $s0, 0x0($s2)
     /* 34047A8 8007A20C FF000224 */  addiu      $v0, $zero, 0xFF
-    /* 34047AC 8007A210 6C6F000C */  jal        func_8001BDB0
+    /* 34047AC 8007A210 6C6F000C */  jal        VecCopy
     /* 34047B0 8007A214 4A0042A2 */   sb        $v0, 0x4A($s2)
     /* 34047B4 8007A218 44006292 */  lbu        $v0, 0x44($s3)
     /* 34047B8 8007A21C 51004392 */  lbu        $v1, 0x51($s2)
@@ -693,7 +693,7 @@ glabel func_level_45_80079860
     /* 3404808 8007A26C 0780053C */  lui        $a1, %hi((g_Spyro + 0x4))
     /* 340480C 8007A270 F49FA58C */  lw         $a1, %lo((g_Spyro + 0x4))($a1)
     /* 3404810 8007A274 23206400 */  subu       $a0, $v1, $a0
-    /* 3404814 8007A278 2E6D000C */  jal        func_8001B4B8
+    /* 3404814 8007A278 2E6D000C */  jal        Atan2
     /* 3404818 8007A27C 23284500 */   subu      $a1, $v0, $a1
     /* 340481C 8007A280 21204000 */  addu       $a0, $v0, $zero
     /* 3404820 8007A284 20000624 */  addiu      $a2, $zero, 0x20
@@ -747,7 +747,7 @@ glabel func_level_45_80079860
   .Llevel_45_8007A338:
     /* 34048D4 8007A338 21202002 */  addu       $a0, $s1, $zero
     /* 34048D8 8007A33C 0000508E */  lw         $s0, 0x0($s2)
-    /* 34048DC 8007A340 6C6F000C */  jal        func_8001BDB0
+    /* 34048DC 8007A340 6C6F000C */  jal        VecCopy
     /* 34048E0 8007A344 0C006526 */   addiu     $a1, $s3, 0xC
     /* 34048E4 8007A348 4B67010C */  jal        func_80059D2C
     /* 34048E8 8007A34C 00000000 */   nop
@@ -774,14 +774,14 @@ glabel func_level_45_80079860
     /* 340493C 8007A3A0 00080224 */  addiu      $v0, $zero, 0x800
     /* 3404940 8007A3A4 000002AE */  sw         $v0, 0x0($s0)
     /* 3404944 8007A3A8 040000AE */  sw         $zero, 0x4($s0)
-    /* 3404948 8007A3AC 696E000C */  jal        func_8001B9A4
+    /* 3404948 8007A3AC 696E000C */  jal        VecRotateByMatrix
     /* 340494C 8007A3B0 080000AE */   sw        $zero, 0x8($s0)
     /* 3404950 8007A3B4 21202002 */  addu       $a0, $s1, $zero
     /* 3404954 8007A3B8 21288000 */  addu       $a1, $a0, $zero
-    /* 3404958 8007A3BC 736F000C */  jal        func_8001BDCC
+    /* 3404958 8007A3BC 736F000C */  jal        VecAdd
     /* 340495C 8007A3C0 21300002 */   addu      $a2, $s0, $zero
     /* 3404960 8007A3C4 21200002 */  addu       $a0, $s0, $zero
-    /* 3404964 8007A3C8 526F000C */  jal        func_8001BD48
+    /* 3404964 8007A3C8 526F000C */  jal        VecShiftRight
     /* 3404968 8007A3CC 03000524 */   addiu     $a1, $zero, 0x3
     /* 340496C 8007A3D0 02000224 */  addiu      $v0, $zero, 0x2
     /* 3404970 8007A3D4 480042A2 */  sb         $v0, 0x48($s2)
@@ -800,7 +800,7 @@ glabel func_level_45_80079860
     /* 34049A0 8007A404 450042A2 */  sb         $v0, 0x45($s2)
     /* 34049A4 8007A408 46006292 */  lbu        $v0, 0x46($s3)
     /* 34049A8 8007A40C 0C006526 */  addiu      $a1, $s3, 0xC
-    /* 34049AC 8007A410 6C6F000C */  jal        func_8001BDB0
+    /* 34049AC 8007A410 6C6F000C */  jal        VecCopy
     /* 34049B0 8007A414 460042A2 */   sb        $v0, 0x46($s2)
     /* 34049B4 8007A418 46004292 */  lbu        $v0, 0x46($s2)
     /* 34049B8 8007A41C 00000000 */  nop
@@ -820,7 +820,7 @@ glabel func_level_45_80079860
     /* 34049F0 8007A454 2000A627 */  addiu      $a2, $sp, 0x20
     /* 34049F4 8007A458 2800A0AF */  sw         $zero, 0x28($sp)
     /* 34049F8 8007A45C 83100200 */  sra        $v0, $v0, 2
-    /* 34049FC 8007A460 806F000C */  jal        func_8001BE00
+    /* 34049FC 8007A460 806F000C */  jal        VecSub
     /* 3404A00 8007A464 2400A2AF */   sw        $v0, 0x24($sp)
     /* 3404A04 8007A468 0E05010C */  jal        func_80041438
     /* 3404A08 8007A46C 21204002 */   addu      $a0, $s2, $zero
@@ -859,7 +859,7 @@ glabel func_level_45_80079860
     /* 3404A8C 8007A4F0 BE70000C */  jal        func_8001C2F8
     /* 3404A90 8007A4F4 3400A2A7 */   sh        $v0, 0x34($sp)
     /* 3404A94 8007A4F8 21200002 */  addu       $a0, $s0, $zero
-    /* 3404A98 8007A4FC 4B6E000C */  jal        func_8001B92C
+    /* 3404A98 8007A4FC 4B6E000C */  jal        TransposeMatrix
     /* 3404A9C 8007A500 21288000 */   addu      $a1, $a0, $zero
     /* 3404AA0 8007A504 540040A2 */  sb         $zero, 0x54($s2)
     /* 3404AA4 8007A508 550040A2 */  sb         $zero, 0x55($s2)
@@ -871,7 +871,7 @@ glabel func_level_45_80079860
   .Llevel_45_8007A520:
     /* 3404ABC 8007A520 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 3404AC0 8007A524 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 3404AC4 8007A528 6C6F000C */  jal        func_8001BDB0
+    /* 3404AC4 8007A528 6C6F000C */  jal        VecCopy
     /* 3404AC8 8007A52C 0C004426 */   addiu     $a0, $s2, 0xC
     /* 3404ACC 8007A530 0780023C */  lui        $v0, %hi((g_Spyro + 0xC))
     /* 3404AD0 8007A534 FC9F4290 */  lbu        $v0, %lo((g_Spyro + 0xC))($v0)
@@ -892,7 +892,7 @@ glabel func_level_45_80079860
     /* 3404B08 8007A56C 0000508E */  lw         $s0, 0x0($s2)
     /* 3404B0C 8007A570 FF000224 */  addiu      $v0, $zero, 0xFF
     /* 3404B10 8007A574 4A0042A2 */  sb         $v0, 0x4A($s2)
-    /* 3404B14 8007A578 6C6F000C */  jal        func_8001BDB0
+    /* 3404B14 8007A578 6C6F000C */  jal        VecCopy
     /* 3404B18 8007A57C 4C0043A2 */   sb        $v1, 0x4C($s2)
     /* 3404B1C 8007A580 44006292 */  lbu        $v0, 0x44($s3)
     /* 3404B20 8007A584 00000000 */  nop
@@ -919,7 +919,7 @@ glabel func_level_45_80079860
     /* 3404B6C 8007A5D0 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 3404B70 8007A5D4 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
   .Llevel_45_8007A5D8:
-    /* 3404B74 8007A5D8 6C6F000C */  jal        func_8001BDB0
+    /* 3404B74 8007A5D8 6C6F000C */  jal        VecCopy
     /* 3404B78 8007A5DC 00000000 */   nop
     /* 3404B7C 8007A5E0 21204002 */  addu       $a0, $s2, $zero
   .Llevel_45_8007A5E4:

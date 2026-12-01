@@ -344,7 +344,7 @@ glabel func_80035D38
     /* 26960 80036160 9CA0848C */  lw         $a0, %lo((g_Spyro + 0xAC))($a0)
     /* 26964 80036164 0780053C */  lui        $a1, %hi((g_Spyro + 0x6C))
     /* 26968 80036168 5CA0A58C */  lw         $a1, %lo((g_Spyro + 0x6C))($a1)
-    /* 2696C 8003616C AF6F000C */  jal        func_8001BEBC
+    /* 2696C 8003616C AF6F000C */  jal        AngleDistance12Bit
     /* 26970 80036170 00000000 */   nop
     /* 26974 80036174 01054228 */  slti       $v0, $v0, 0x501
     /* 26978 80036178 48004010 */  beqz       $v0, .L8003629C
@@ -416,7 +416,7 @@ glabel func_80035D38
     /* 26A7C 8003627C 9CA0848C */  lw         $a0, %lo((g_Spyro + 0xAC))($a0)
     /* 26A80 80036280 0780053C */  lui        $a1, %hi((g_Spyro + 0x6C))
     /* 26A84 80036284 5CA0A58C */  lw         $a1, %lo((g_Spyro + 0x6C))($a1)
-    /* 26A88 80036288 AF6F000C */  jal        func_8001BEBC
+    /* 26A88 80036288 AF6F000C */  jal        AngleDistance12Bit
     /* 26A8C 8003628C 00000000 */   nop
     /* 26A90 80036290 01054228 */  slti       $v0, $v0, 0x501
     /* 26A94 80036294 05004014 */  bnez       $v0, .L800362AC

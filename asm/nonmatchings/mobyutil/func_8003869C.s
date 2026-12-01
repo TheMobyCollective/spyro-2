@@ -22,7 +22,7 @@ glabel func_8003869C
   .L800386D8:
     /* 28ED8 800386D8 0780043C */  lui        $a0, %hi(g_Spyro)
     /* 28EDC 800386DC F09F8424 */  addiu      $a0, $a0, %lo(g_Spyro)
-    /* 28EE0 800386E0 DB6F000C */  jal        func_8001BF6C
+    /* 28EE0 800386E0 DB6F000C */  jal        OctDistance
     /* 28EE4 800386E4 21285102 */   addu      $a1, $s2, $s1
     /* 28EE8 800386E8 21184000 */  addu       $v1, $v0, $zero
     /* 28EEC 800386EC 2A108302 */  slt        $v0, $s4, $v1

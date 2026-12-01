@@ -78,15 +78,15 @@ glabel func_8003B77C
     /* 2C094 8003B894 12180000 */  mflo       $v1
     /* 2C098 8003B898 831A0300 */  sra        $v1, $v1, 10
     /* 2C09C 8003B89C 23104300 */  subu       $v0, $v0, $v1
-    /* 2C0A0 8003B8A0 DB6F000C */  jal        func_8001BF6C
+    /* 2C0A0 8003B8A0 DB6F000C */  jal        OctDistance
     /* 2C0A4 8003B8A4 040062AE */   sw        $v0, 0x4($s3)
     /* 2C0A8 8003B8A8 0000048E */  lw         $a0, 0x0($s0)
     /* 2C0AC 8003B8AC 0400058E */  lw         $a1, 0x4($s0)
-    /* 2C0B0 8003B8B0 2E6D000C */  jal        func_8001B4B8
+    /* 2C0B0 8003B8B0 2E6D000C */  jal        Atan2
     /* 2C0B4 8003B8B4 21300000 */   addu      $a2, $zero, $zero
     /* 2C0B8 8003B8B8 21884000 */  addu       $s1, $v0, $zero
     /* 2C0BC 8003B8BC 7000A58F */  lw         $a1, 0x70($sp)
-    /* 2C0C0 8003B8C0 A76F000C */  jal        func_8001BE9C
+    /* 2C0C0 8003B8C0 A76F000C */  jal        AngleDistance
     /* 2C0C4 8003B8C4 21202002 */   addu      $a0, $s1, $zero
     /* 2C0C8 8003B8C8 41004228 */  slti       $v0, $v0, 0x41
     /* 2C0CC 8003B8CC 02004014 */  bnez       $v0, .L8003B8D8
@@ -138,7 +138,7 @@ glabel func_8003B77C
     /* 2C174 8003B974 00000000 */   nop
   .L8003B978:
     /* 2C178 8003B978 21206002 */  addu       $a0, $s3, $zero
-    /* 2C17C 8003B97C DB6F000C */  jal        func_8001BF6C
+    /* 2C17C 8003B97C DB6F000C */  jal        OctDistance
     /* 2C180 8003B980 21284002 */   addu      $a1, $s2, $zero
     /* 2C184 8003B984 7400A88F */  lw         $t0, 0x74($sp)
     /* 2C188 8003B988 00000000 */  nop
@@ -210,7 +210,7 @@ glabel func_8003B77C
     /* 2C26C 8003BA6C 1800A427 */   addiu     $a0, $sp, 0x18
     /* 2C270 8003BA70 1C00A6AF */  sw         $a2, 0x1C($sp)
   .L8003BA74:
-    /* 2C274 8003BA74 DB6F000C */  jal        func_8001BF6C
+    /* 2C274 8003BA74 DB6F000C */  jal        OctDistance
     /* 2C278 8003BA78 21284002 */   addu      $a1, $s2, $zero
     /* 2C27C 8003BA7C 7400A88F */  lw         $t0, 0x74($sp)
     /* 2C280 8003BA80 00000000 */  nop

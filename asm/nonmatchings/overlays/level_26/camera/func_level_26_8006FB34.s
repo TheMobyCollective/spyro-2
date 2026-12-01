@@ -34,7 +34,7 @@ glabel func_level_26_8006FB34
     /* 1DB2938 8006FB9C C97F20A0 */  sb         $zero, %lo((g_Camera + 0x145))($at)
     /* 1DB293C 8006FBA0 0680013C */  lui        $at, %hi((g_Camera + 0x5C))
     /* 1DB2940 8006FBA4 E07E20A0 */  sb         $zero, %lo((g_Camera + 0x5C))($at)
-    /* 1DB2944 8006FBA8 6C6F000C */  jal        func_8001BDB0
+    /* 1DB2944 8006FBA8 6C6F000C */  jal        VecCopy
     /* 1DB2948 8006FBAC 21284002 */   addu      $a1, $s2, $zero
     /* 1DB294C 8006FBB0 2C003026 */  addiu      $s0, $s1, 0x2C
     /* 1DB2950 8006FBB4 21200002 */  addu       $a0, $s0, $zero

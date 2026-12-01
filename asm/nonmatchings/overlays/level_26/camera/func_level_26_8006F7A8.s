@@ -34,17 +34,17 @@ glabel func_level_26_8006F7A8
     /* 1DB25A8 8006F80C 28FF4426 */  addiu      $a0, $s2, -0xD8
     /* 1DB25AC 8006F810 0780103C */  lui        $s0, %hi(g_Spyro)
     /* 1DB25B0 8006F814 F09F1026 */  addiu      $s0, $s0, %lo(g_Spyro)
-    /* 1DB25B4 8006F818 6C6F000C */  jal        func_8001BDB0
+    /* 1DB25B4 8006F818 6C6F000C */  jal        VecCopy
     /* 1DB25B8 8006F81C 21280002 */   addu      $a1, $s0, $zero
     /* 1DB25BC 8006F820 1000A427 */  addiu      $a0, $sp, 0x10
     /* 1DB25C0 8006F824 0680053C */  lui        $a1, %hi((g_Camera + 0x16C))
     /* 1DB25C4 8006F828 F07FA58C */  lw         $a1, %lo((g_Camera + 0x16C))($a1)
     /* 1DB25C8 8006F82C 21300002 */  addu       $a2, $s0, $zero
-    /* 1DB25CC 8006F830 806F000C */  jal        func_8001BE00
+    /* 1DB25CC 8006F830 806F000C */  jal        VecSub
     /* 1DB25D0 8006F834 0C00A524 */   addiu     $a1, $a1, 0xC
     /* 1DB25D4 8006F838 1000A48F */  lw         $a0, 0x10($sp)
     /* 1DB25D8 8006F83C 1400A58F */  lw         $a1, 0x14($sp)
-    /* 1DB25DC 8006F840 2E6D000C */  jal        func_8001B4B8
+    /* 1DB25DC 8006F840 2E6D000C */  jal        Atan2
     /* 1DB25E0 8006F844 01000624 */   addiu     $a2, $zero, 0x1
     /* 1DB25E4 8006F848 0680033C */  lui        $v1, %hi((g_Camera + 0x134))
     /* 1DB25E8 8006F84C B87F638C */  lw         $v1, %lo((g_Camera + 0x134))($v1)
@@ -74,7 +74,7 @@ glabel func_level_26_8006F7A8
     /* 1DB2648 8006F8AC 22006214 */  bne        $v1, $v0, .Llevel_26_8006F938
     /* 1DB264C 8006F8B0 00000000 */   nop
     /* 1DB2650 8006F8B4 1000A427 */  addiu      $a0, $sp, 0x10
-    /* 1DB2654 8006F8B8 886E000C */  jal        func_8001BA20
+    /* 1DB2654 8006F8B8 886E000C */  jal        VecMagnitude
     /* 1DB2658 8006F8BC 21280000 */   addu      $a1, $zero, $zero
     /* 1DB265C 8006F8C0 21284000 */  addu       $a1, $v0, $zero
     /* 1DB2660 8006F8C4 0048A228 */  slti       $v0, $a1, 0x4800
@@ -148,21 +148,21 @@ glabel func_level_26_8006F7A8
     /* 1DB2764 8006F9C8 21302002 */   addu      $a2, $s1, $zero
     /* 1DB2768 8006F9CC 21200002 */  addu       $a0, $s0, $zero
     /* 1DB276C 8006F9D0 21280002 */  addu       $a1, $s0, $zero
-    /* 1DB2770 8006F9D4 736F000C */  jal        func_8001BDCC
+    /* 1DB2770 8006F9D4 736F000C */  jal        VecAdd
     /* 1DB2774 8006F9D8 21302002 */   addu      $a2, $s1, $zero
     /* 1DB2778 8006F9DC 21200002 */  addu       $a0, $s0, $zero
-    /* 1DB277C 8006F9E0 526F000C */  jal        func_8001BD48
+    /* 1DB277C 8006F9E0 526F000C */  jal        VecShiftRight
     /* 1DB2780 8006F9E4 01000524 */   addiu     $a1, $zero, 0x1
     /* 1DB2784 8006F9E8 21200002 */  addu       $a0, $s0, $zero
     /* 1DB2788 8006F9EC 21280002 */  addu       $a1, $s0, $zero
-    /* 1DB278C 8006F9F0 806F000C */  jal        func_8001BE00
+    /* 1DB278C 8006F9F0 806F000C */  jal        VecSub
     /* 1DB2790 8006F9F4 F0FE4626 */   addiu     $a2, $s2, -0x110
     /* 1DB2794 8006F9F8 21200002 */  addu       $a0, $s0, $zero
-    /* 1DB2798 8006F9FC 886E000C */  jal        func_8001BA20
+    /* 1DB2798 8006F9FC 886E000C */  jal        VecMagnitude
     /* 1DB279C 8006FA00 21280000 */   addu      $a1, $zero, $zero
     /* 1DB27A0 8006FA04 21204000 */  addu       $a0, $v0, $zero
     /* 1DB27A4 8006FA08 2800A58F */  lw         $a1, 0x28($sp)
-    /* 1DB27A8 8006FA0C 2E6D000C */  jal        func_8001B4B8
+    /* 1DB27A8 8006FA0C 2E6D000C */  jal        Atan2
     /* 1DB27AC 8006FA10 01000624 */   addiu     $a2, $zero, 0x1
     /* 1DB27B0 8006FA14 0680033C */  lui        $v1, %hi((g_Camera + 0x94))
     /* 1DB27B4 8006FA18 187F638C */  lw         $v1, %lo((g_Camera + 0x94))($v1)
@@ -179,7 +179,7 @@ glabel func_level_26_8006F7A8
   .Llevel_26_8006FA44:
     /* 1DB27E0 8006FA44 2000A48F */  lw         $a0, 0x20($sp)
     /* 1DB27E4 8006FA48 2400A58F */  lw         $a1, 0x24($sp)
-    /* 1DB27E8 8006FA4C 2E6D000C */  jal        func_8001B4B8
+    /* 1DB27E8 8006FA4C 2E6D000C */  jal        Atan2
     /* 1DB27EC 8006FA50 01000624 */   addiu     $a2, $zero, 0x1
     /* 1DB27F0 8006FA54 0680033C */  lui        $v1, %hi((g_Camera + 0x90))
     /* 1DB27F4 8006FA58 147F638C */  lw         $v1, %lo((g_Camera + 0x90))($v1)

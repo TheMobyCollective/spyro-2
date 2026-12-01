@@ -85,7 +85,7 @@ glabel func_8001AC40
   .L8001AD70:
     /* B570 8001AD70 0780043C */  lui        $a0, %hi(g_Spyro)
     /* B574 8001AD74 F09F8424 */  addiu      $a0, $a0, %lo(g_Spyro)
-    /* B578 8001AD78 6C6F000C */  jal        func_8001BDB0
+    /* B578 8001AD78 6C6F000C */  jal        VecCopy
     /* B57C 8001AD7C 0C002526 */   addiu     $a1, $s1, 0xC
     /* B580 8001AD80 0780023C */  lui        $v0, %hi((g_Spyro + 0x8))
     /* B584 8001AD84 F89F428C */  lw         $v0, %lo((g_Spyro + 0x8))($v0)

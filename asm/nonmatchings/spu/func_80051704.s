@@ -21,11 +21,11 @@ glabel func_80051704
     /* 41F3C 8005173C 2800468E */  lw         $a2, 0x28($s2)
     /* 41F40 80051740 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 41F44 80051744 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 41F48 80051748 806F000C */  jal        func_8001BE00
+    /* 41F48 80051748 806F000C */  jal        VecSub
     /* 41F4C 8005174C 0C00C624 */   addiu     $a2, $a2, 0xC
     /* 41F50 80051750 1000A48F */  lw         $a0, 0x10($sp)
     /* 41F54 80051754 1400A58F */  lw         $a1, 0x14($sp)
-    /* 41F58 80051758 2E6D000C */  jal        func_8001B4B8
+    /* 41F58 80051758 2E6D000C */  jal        Atan2
     /* 41F5C 8005175C 21300000 */   addu      $a2, $zero, $zero
     /* 41F60 80051760 02004392 */  lbu        $v1, 0x2($s2)
     /* 41F64 80051764 00000000 */  nop
@@ -34,12 +34,12 @@ glabel func_80051704
     /* 41F70 80051770 21A04000 */   addu      $s4, $v0, $zero
     /* 41F74 80051774 1C00448E */  lw         $a0, 0x1C($s2)
     /* 41F78 80051778 2000458E */  lw         $a1, 0x20($s2)
-    /* 41F7C 8005177C 2E6D000C */  jal        func_8001B4B8
+    /* 41F7C 8005177C 2E6D000C */  jal        Atan2
     /* 41F80 80051780 21300000 */   addu      $a2, $zero, $zero
     /* 41F84 80051784 23108202 */  subu       $v0, $s4, $v0
     /* 41F88 80051788 FF005130 */  andi       $s1, $v0, 0xFF
     /* 41F8C 8005178C 1C004426 */  addiu      $a0, $s2, 0x1C
-    /* 41F90 80051790 886E000C */  jal        func_8001BA20
+    /* 41F90 80051790 886E000C */  jal        VecMagnitude
     /* 41F94 80051794 21280000 */   addu      $a1, $zero, $zero
     /* 41F98 80051798 40181100 */  sll        $v1, $s1, 1
     /* 41F9C 8005179C 0680013C */  lui        $at, %hi(D_80061C58)
@@ -59,12 +59,12 @@ glabel func_80051704
     /* 41FCC 800517CC 0000048E */  lw         $a0, 0x0($s0)
     /* 41FD0 800517D0 0780053C */  lui        $a1, %hi((g_Spyro + 0xA4))
     /* 41FD4 800517D4 94A0A58C */  lw         $a1, %lo((g_Spyro + 0xA4))($a1)
-    /* 41FD8 800517D8 2E6D000C */  jal        func_8001B4B8
+    /* 41FD8 800517D8 2E6D000C */  jal        Atan2
     /* 41FDC 800517DC 21300000 */   addu      $a2, $zero, $zero
     /* 41FE0 800517E0 23108202 */  subu       $v0, $s4, $v0
     /* 41FE4 800517E4 FF005130 */  andi       $s1, $v0, 0xFF
     /* 41FE8 800517E8 21200002 */  addu       $a0, $s0, $zero
-    /* 41FEC 800517EC 886E000C */  jal        func_8001BA20
+    /* 41FEC 800517EC 886E000C */  jal        VecMagnitude
     /* 41FF0 800517F0 21280000 */   addu      $a1, $zero, $zero
     /* 41FF4 800517F4 40181100 */  sll        $v1, $s1, 1
     /* 41FF8 800517F8 0680013C */  lui        $at, %hi(D_80061C58)

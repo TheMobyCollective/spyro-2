@@ -50,7 +50,7 @@ glabel func_level_61_8006FCC8
     /* 3EBAB08 8006FD6C E47E5226 */  addiu      $s2, $s2, %lo((g_Camera + 0x60))
     /* 3EBAB0C 8006FD70 0780053C */  lui        $a1, %hi(g_Spyro)
     /* 3EBAB10 8006FD74 F09FA524 */  addiu      $a1, $a1, %lo(g_Spyro)
-    /* 3EBAB14 8006FD78 6C6F000C */  jal        func_8001BDB0
+    /* 3EBAB14 8006FD78 6C6F000C */  jal        VecCopy
     /* 3EBAB18 8006FD7C 21204002 */   addu      $a0, $s2, $zero
     /* 3EBAB1C 8006FD80 80004426 */  addiu      $a0, $s2, 0x80
     /* 3EBAB20 8006FD84 80801100 */  sll        $s0, $s1, 2

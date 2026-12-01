@@ -344,12 +344,12 @@ glabel func_800347A4
     /* 253AC 80034BAC 00000000 */  nop
     /* 253B0 80034BB0 0C004014 */  bnez       $v0, .L80034BE4
     /* 253B4 80034BB4 08008424 */   addiu     $a0, $a0, 0x8
-    /* 253B8 80034BB8 886E000C */  jal        func_8001BA20
+    /* 253B8 80034BB8 886E000C */  jal        VecMagnitude
     /* 253BC 80034BBC 21280000 */   addu      $a1, $zero, $zero
     /* 253C0 80034BC0 21284000 */  addu       $a1, $v0, $zero
     /* 253C4 80034BC4 0780043C */  lui        $a0, %hi((g_Spyro + 0xD0))
     /* 253C8 80034BC8 C0A0848C */  lw         $a0, %lo((g_Spyro + 0xD0))($a0)
-    /* 253CC 80034BCC 2E6D000C */  jal        func_8001B4B8
+    /* 253CC 80034BCC 2E6D000C */  jal        Atan2
     /* 253D0 80034BD0 21300000 */   addu      $a2, $zero, $zero
     /* 253D4 80034BD4 00160200 */  sll        $v0, $v0, 24
     /* 253D8 80034BD8 03160200 */  sra        $v0, $v0, 24

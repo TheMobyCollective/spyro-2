@@ -21,7 +21,7 @@ glabel func_8001F524
     /* FD5C 8001F55C 2190E000 */   addu      $s2, $a3, $zero
     /* FD60 8001F560 21980000 */  addu       $s3, $zero, $zero
     /* FD64 8001F564 D4FF8424 */  addiu      $a0, $a0, -0x2C
-    /* FD68 8001F568 6C6F000C */  jal        func_8001BDB0
+    /* FD68 8001F568 6C6F000C */  jal        VecCopy
     /* FD6C 8001F56C 21286000 */   addu      $a1, $v1, $zero
     /* FD70 8001F570 00111000 */  sll        $v0, $s0, 4
     /* FD74 8001F574 0680043C */  lui        $a0, %hi((g_Camera + 0x168))
@@ -35,12 +35,12 @@ glabel func_8001F524
     /* FD94 8001F594 06002012 */  beqz       $s1, .L8001F5B0
     /* FD98 8001F598 00000000 */   nop
     /* FD9C 8001F59C 1C008424 */  addiu      $a0, $a0, 0x1C
-    /* FDA0 8001F5A0 6C6F000C */  jal        func_8001BDB0
+    /* FDA0 8001F5A0 6C6F000C */  jal        VecCopy
     /* FDA4 8001F5A4 21282002 */   addu      $a1, $s1, $zero
     /* FDA8 8001F5A8 6E7D0008 */  j          .L8001F5B8
     /* FDAC 8001F5AC 00000000 */   nop
   .L8001F5B0:
-    /* FDB0 8001F5B0 686F000C */  jal        func_8001BDA0
+    /* FDB0 8001F5B0 686F000C */  jal        VecNull
     /* FDB4 8001F5B4 1C008424 */   addiu     $a0, $a0, 0x1C
   .L8001F5B8:
     /* FDB8 8001F5B8 0680033C */  lui        $v1, %hi((g_Camera + 0x4C))
