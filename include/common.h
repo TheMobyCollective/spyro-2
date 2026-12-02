@@ -138,7 +138,7 @@ typedef struct {
     unsigned char m_0x22;              // 0x22
     unsigned char m_0x23;              // 0x23
 
-    int m_0x24;                        // 0x24–0x27; flag bits
+    int m_Flags_0x24;                        // 0x24–0x27; flag bits
     int m_0x28;                        // 0x28–0x2B
     int m_0x2C;                        // 0x2C–0x2F
     SHORTMATRIX m_RotationMatrix_0x30;  // 0x30–0x43 First rotation matrix
@@ -151,20 +151,20 @@ typedef struct {
     int m_0x60;                        // 0x60–0x63
     
     Vector3D m_Vector_0x64;            // 0x64–0x6F components shifted right 4 into 0x0C–0x0E
-    Vector3D m_Vector_0x70;            // 0x70–0x7B; smoothed movement vector
-    Vector3D m_Vector_0x7C;            // 0x7C–0x87; working movement vector
+    Vector3D m_SmoothedMovementVector;            // 0x70–0x7B; smoothed movement vector
+    Vector3D m_WorkingMovementVector;            // 0x7C–0x87; working movement vector
     Vector3D m_Vector_0x88;            // 0x88–0x93
     Vector3D m_Vector_0x94;            // 0x94–0x9F
     Vector3D m_Vector_0xA0;            // 0xA0–0xAB
 
-    int m_0xAC;                        // 0xAC; 12-bit camera-relative movement angle
+    int m_CameraRelativeMovementAngle;                        // 0xAC; 12-bit camera-relative movement angle
     int m_0xB0;                        // 0xB0; unknown
-    int m_0xB4;                        // 0xB4; scaled movement magnitude/speed
-    int m_0xB8;                        // 0xB8; current smoothed movement magnitude/speed
+    int m_MovementSpeed;                        // 0xB4; scaled movement magnitude/speed
+    int m_SmoothedMovementSpeed;                        // 0xB8; current smoothed movement magnitude/speed
 
-    int m_0xBC;                        // 0xBC; calculated vector magnitude
+    int m_MovementVectorMagnitude;                        // 0xBC; calculated vector magnitude
     int m_0xC0;                        // 0xC0; state/flag
-    int m_0xC4;                        // 0xC4; incremented each invocation
+    int m_UpdateCounter;                        // 0xC4; incremented each invocation
     Vector3D m_Vector_0xC8;            // 0xC8–0xD3
     Vector3D m_Vector_0xD4;            // 0xD4–0xDF
     Vector3D m_Vector_0xE0;            // 0xE0–0xEB
@@ -175,10 +175,10 @@ typedef struct {
     int m_0x100;                       // 0x100–0x103; loaded from D_800601B4
     unsigned char m_0x104;             // 0x104
     unsigned char m_0x105;             // 0x105
-    unsigned char m_0x106;             // 0x106; existing flag; set when vector magnitude thresholds are met
+    unsigned char m_MovementThresholdFlag;             // 0x106; existing flag; set when vector magnitude thresholds are met
     unsigned char m_0x107;             // 0x107
     unsigned char m_0x108;             // 0x108
-    unsigned char m_0x109;             // 0x109; angular-state flag
+    unsigned char m_AngularStateFlag;             // 0x109; angular-state flag
     char pad_0x10A[0x06];              // 0x10A–0x10F
 
     int m_0x110;                       // 0x110; initialised to -1
@@ -190,8 +190,8 @@ typedef struct {
     Vector3D m_Vector_0x12C;           // 0x12C–0x137
 
     int m_0x138;                       // 0x138
-    int m_0x13C;                       // 0x13C; cached angle
-    CollisionObject *m_CollisionObject_0x140; // 0x140; helper result
+    int m_CachedAngle;                       // 0x13C; cached angle
+    CollisionObject *m_CollisionObject; // 0x140; helper result
 
     int m_0x144;                       // 0x144
     Moby *m_0x148;                       // 0x148
@@ -200,7 +200,7 @@ typedef struct {
 
     char pad_0x154[0x18];              // 0x154–0x16B
 
-    int m_animationFrame_0x16C;        // 0x16C
+    int m_AnimationFrame;        // 0x16C
     char pad_0x170[0x04];              // 0x170–0x173
     int m_0x174;                       // 0x174
     int m_0x178;                       // 0x178
@@ -236,8 +236,8 @@ typedef struct {
     int m_0x1F4;                       // 0x1F4–0x1F7    
     int m_0x1F8;                       // 0x1F8–0x1FB
     
-    int m_0x1FC;                       // 0x1FC–0x1FF; animation transition index
-    int m_0x200;                       // 0x200–0x203; animation transition state
+    int m_AnimationTransitionIndex;                       // 0x1FC–0x1FF; animation transition index
+    int m_AnimationTransitionState;                       // 0x200–0x203; animation transition state
     char pad_0x204[0x08];              // 0x204–0x20B
     int m_0x20C;                       // 0x20C; flag bits are tested and set
     int m_0x210;                       // 0x210–0x213
@@ -255,10 +255,10 @@ typedef struct {
     int m_0x238;                       // 0x238; copied to Camera + 0x6C
     int m_0x23C;                       // 0x23C; tested against 0x29
     int m_0x240;                       // 0x240
-    int m_0x244;                       // 0x244–0x247; movement flags
+    int m_MovementFlags;                       // 0x244–0x247; movement flags
     Vector3D m_Vector_0x248;           // 0x248–0x253
-    int m_0x254;                       // 0x254–0x257; movement threshold
-    int m_timer_0x258;                 // 0x258; negative values are cleared
+    int m_MovementThreshold;                       // 0x254–0x257; movement threshold
+    int m_Timer;                 // 0x258; negative values are cleared
     int m_0x25C;                       // 0x25C–0x25F
     int m_0x260;                       // 0x260
     int m_0x264;                       // 0x264

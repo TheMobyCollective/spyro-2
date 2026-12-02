@@ -1329,7 +1329,7 @@ void func_8001F524(int arg0, int arg1, int arg2, int arg3) {
     int var_s3;
     void* temp_a0;
 
-    if (g_Spyro.m_timer_0x258 >= 0) {
+    if (g_Spyro.m_Timer >= 0) {
         var_s3 = 0;
         VecCopy(&g_Spyro.m_Vector_0x22C, arg0);
         temp_a0 = &g_Camera.m_RequestedCameraMode;
@@ -1990,7 +1990,7 @@ int func_8001FA58(void)
                     g_Spyro.m_Vector_0x184.y = 0x200;
                 }
 
-                if (g_Spyro.m_animationFrame_0x16C == 3 &&
+                if (g_Spyro.m_AnimationFrame == 3 &&
                     g_Camera.m_CameraSubstate != 3 &&
                     g_Camera.m_CameraSubstate != 4) {
                     azimuthDifference = (
@@ -2013,7 +2013,7 @@ int func_8001FA58(void)
 
                     if (ABS(azimuthDifference) < 0x80 &&
                         ABS(elevationDifference) < 0x80) {
-                        g_Camera.m_CameraSubstate = g_Spyro.m_animationFrame_0x16C;
+                        g_Camera.m_CameraSubstate = g_Spyro.m_AnimationFrame;
                     }
                 } else if (
                     (g_Spyro.m_0x1D8 != 0 ||
@@ -2738,8 +2738,8 @@ int func_8001FA58(void)
                 &g_Spyro.m_Position
             );
 
-            if (g_Spyro.m_timer_0x258 < 0) {
-                g_Spyro.m_timer_0x258 = 0;
+            if (g_Spyro.m_Timer < 0) {
+                g_Spyro.m_Timer = 0;
             }
 
             g_Camera.m_0x6C = g_Spyro.m_Vector_0x64.z;
@@ -3496,7 +3496,7 @@ void func_80021DC0(void) {
                 }
 
                 if (*substate == 4) {
-                    if (g_Spyro.m_animationFrame_0x16C == *substate) {
+                    if (g_Spyro.m_AnimationFrame == *substate) {
                         if (g_Camera.m_CameraModeTimer >= 0xE) {
                             g_Camera.m_CameraModeTimer = 0xD;
                         }
