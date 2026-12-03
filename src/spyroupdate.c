@@ -33,7 +33,7 @@ void func_80035D38();
 // https://decomp.me/scratch/ZlfJs
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002A07C);
 void func_8002A07C(void) {
-    VecNull(&g_Spyro.m_Vector_0x7C);
+    VecNull(&g_Spyro.m_WorkingMovementVector);
     func_80031EAC();
     func_80030C94();
     func_8002A164();
@@ -208,7 +208,7 @@ void func_8002A4C8(void) {
         func_8002AAFC(g_Spyro.m_0x118, 2);
 
         // Select the state-dependent effect when the vertical trigger is active.
-        if ((g_Spyro.m_0xFC != 0) && (g_Spyro.m_timer_0x258 >= 0)) {
+        if ((g_Spyro.m_0xFC != 0) && (g_Spyro.m_Timer >= 0)) {
             if (D_80069894 >= 0) {
                 if (g_Spyro.m_0x58 != 8) {
                     func_800351D8(0x37);
@@ -280,11 +280,11 @@ void func_8002A78C(void) {
     int magnitudeWithOffset;
 
     // Check whether movement adjustment is enabled.
-    if (g_Spyro.m_0x244 & 1) {
+    if (g_Spyro.m_MovementFlags & 1) {
         VecNull(&adjustmentVector);
 
         // Build a working vector from Spyro's current movement vector.
-        VecCopy(&movementVector, &g_Spyro.m_Vector_0x7C);
+        VecCopy(&movementVector, &g_Spyro.m_WorkingMovementVector);
         VecShiftRight(&movementVector, 6);
         VecAdd(
             &movementVector,
@@ -298,7 +298,7 @@ void func_8002A78C(void) {
         );
 
         // Calculate the magnitude, optionally including the Z component.
-        if (g_Spyro.m_0x244 & 4) {
+        if (g_Spyro.m_MovementFlags & 4) {
             movementMagnitude = VecMagnitude(&movementVector, 1);
         } else {
             movementMagnitude = VecMagnitude(&movementVector, 0);
@@ -306,22 +306,22 @@ void func_8002A78C(void) {
         }
 
         // Apply the directional projection adjustment.
-        if (g_Spyro.m_0x244 & 2) {
-            if (movementMagnitude >= g_Spyro.m_0x254) {
+        if (g_Spyro.m_MovementFlags & 2) {
+            if (movementMagnitude >= g_Spyro.m_MovementThreshold) {
                 VecShiftRight(&movementVector, 6);
                 VecNormalizeToSize(&movementVector, 0x1000);
 
                 // Calculate the movement vector's projection onto
                 // Spyro's current movement vector (12-bit fixed point).
                 movementProjection = (int) (
-                    (movementVector.x * g_Spyro.m_Vector_0x7C.x) +
-                    (movementVector.y * g_Spyro.m_Vector_0x7C.y) +
-                    (movementVector.z * g_Spyro.m_Vector_0x7C.z)
+                    (movementVector.x * g_Spyro.m_WorkingMovementVector.x) +
+                    (movementVector.y * g_Spyro.m_WorkingMovementVector.y) +
+                    (movementVector.z * g_Spyro.m_WorkingMovementVector.z)
                 ) >> 0xC;
 
                 if (movementProjection < 0) {
                     // Calculate the Y angular difference when enabled.
-                    if (g_Spyro.m_0x244 & 4) {
+                    if (g_Spyro.m_MovementFlags & 4) {
                         projectionAngleY = (Atan2(
                             VecMagnitude(&movementVector, 0),
                             movementVector.z,
@@ -363,16 +363,16 @@ void func_8002A78C(void) {
                     );
 
                     VecAdd(
-                        &g_Spyro.m_Vector_0x7C,
-                        &g_Spyro.m_Vector_0x7C,
+                        &g_Spyro.m_WorkingMovementVector,
+                        &g_Spyro.m_WorkingMovementVector,
                         &movementVector
                     );
                 }
             }
-        } else if ((g_Spyro.m_0x254 - 0x2000) < movementMagnitude) {
+        } else if ((g_Spyro.m_MovementThreshold - 0x2000) < movementMagnitude) {
             // Calculate the amount of movement adjustment required.
             magnitudeWithOffset = movementMagnitude + 0x2000;
-            adjustedMagnitude = magnitudeWithOffset - g_Spyro.m_0x254;
+            adjustedMagnitude = magnitudeWithOffset - g_Spyro.m_MovementThreshold;
 
             VecScaleToLength(
                 &movementVector,
@@ -381,13 +381,13 @@ void func_8002A78C(void) {
             );
 
             VecAdd(
-                &g_Spyro.m_Vector_0x7C,
-                &g_Spyro.m_Vector_0x7C,
+                &g_Spyro.m_WorkingMovementVector,
+                &g_Spyro.m_WorkingMovementVector,
                 &movementVector
             );
 
             // Calculate the Y angular difference when enabled.
-            if (g_Spyro.m_0x244 & 4) {
+            if (g_Spyro.m_MovementFlags & 4) {
                 thresholdAngleY = (Atan2(
                     VecMagnitude(&movementVector, 0),
                     movementVector.z,
@@ -475,9 +475,9 @@ int func_8002AAFC(int commandIndex, int mode) {
             g_Spyro.m_0x25C = 0x5A;
 
             if (commandData[0] != 0) {
-                g_Spyro.m_timer_0x258 = -1;
-            } else if (g_Spyro.m_timer_0x258 >= 0) {
-                g_Spyro.m_timer_0x258--;
+                g_Spyro.m_Timer = -1;
+            } else if (g_Spyro.m_Timer >= 0) {
+                g_Spyro.m_Timer--;
             }
 
             func_800351D8(0x1E);
@@ -619,7 +619,7 @@ int func_8002AAFC(int commandIndex, int mode) {
 
             g_Spyro.m_0x25C = 0x5A;
 
-            if (g_Spyro.m_timer_0x258 < 0 || --g_Spyro.m_timer_0x258 < 0) {
+            if (g_Spyro.m_Timer < 0 || --g_Spyro.m_Timer < 0) {
                 if (*(int *)((unsigned char *)D_80068C94 + 0x124) != 0) {
                     func_800351D8(0x3A);
                 } else {
@@ -669,10 +669,10 @@ int func_8002AAFC(int commandIndex, int mode) {
 
             g_Spyro.m_0x25C = 0x5A;
 
-            if (g_Spyro.m_timer_0x258 >= 0) {
-                g_Spyro.m_timer_0x258--;
+            if (g_Spyro.m_Timer >= 0) {
+                g_Spyro.m_Timer--;
 
-                if (g_Spyro.m_timer_0x258 >= 0) {
+                if (g_Spyro.m_Timer >= 0) {
                     func_800351D8(0x1C);
                     return 1;
                 }
@@ -763,14 +763,14 @@ int func_8002B0B8(void) {
         return 0;
     }
 
-    flags = g_Spyro.m_0x24;
+    flags = g_Spyro.m_Flags_0x24;
 
     if ((flags & 0x1F9) != 0) {
-        timer = g_Spyro.m_timer_0x258;
+        timer = g_Spyro.m_Timer;
         g_Spyro.m_0x25C = 0x5A;
 
         if (timer >= 0) {
-            g_Spyro.m_timer_0x258 = timer - 1;
+            g_Spyro.m_Timer = timer - 1;
         }
 
         if (flags & 0x1) {
@@ -789,7 +789,7 @@ int func_8002B0B8(void) {
         } else if (flags & 0x100) {
             event = 0x17;
         } else if (flags & 0x8) {
-            if (g_Spyro.m_timer_0x258 < 0) {
+            if (g_Spyro.m_Timer < 0) {
                 if (*(int *)((char *)D_80068C94 + 0x124) != 0) {
                     event = 0x3A;
                 } else {
@@ -799,7 +799,7 @@ int func_8002B0B8(void) {
                 event = 0x1C;
             }
         } else if (flags & 0x40) {
-            if (g_Spyro.m_timer_0x258 >= 0 ||
+            if (g_Spyro.m_Timer >= 0 ||
                 *(int *)((char *)D_80068C94 + 0x128) == 0) {
                 event = 0x38;
             } else {
@@ -827,7 +827,7 @@ int func_8002B228(void) {
     spyroState = g_Spyro.m_0x58;
 
     if (spyroState == 9) {
-        if ((g_Spyro.m_0x24 & 0x4000) == 0) {
+        if ((g_Spyro.m_Flags_0x24 & 0x4000) == 0) {
             return 0;
         }
 
@@ -835,9 +835,9 @@ int func_8002B228(void) {
         return 1;
     }
 
-    switch (g_Spyro.m_0x24 & 0x6) {
+    switch (g_Spyro.m_Flags_0x24 & 0x6) {
         case 2:
-            if (g_Spyro.m_CollisionObject_0x140 == nullptr) {
+            if (g_Spyro.m_CollisionObject == nullptr) {
                 return 0;
             }
 
@@ -847,7 +847,7 @@ int func_8002B228(void) {
 
             VecSub(
                 &relativeVector,
-                &g_Spyro.m_CollisionObject_0x140->m_Vector_0x0C,
+                &g_Spyro.m_CollisionObject->m_Vector_0x0C,
                 &g_Spyro.m_Position
             );
 
@@ -1067,7 +1067,7 @@ int func_8002BB24(int maxValue, int acceleration) {
     int angleDifference;
 
     // Calculate the shortest angular difference.
-    angleDifference = (g_Spyro.m_0xAC - g_Spyro.m_Vector_0x64.z) & 0xFFF;
+    angleDifference = (g_Spyro.m_CameraRelativeMovementAngle - g_Spyro.m_Vector_0x64.z) & 0xFFF;
 
     if (angleDifference >= 0x801) {
         angleDifference -= 0x1000;
@@ -1142,7 +1142,7 @@ int func_8002BC68(void) {
                 if (inputMagnitude < 0x60) {
                     // Calculate the shortest angular difference.
                     angleDifference =
-                        (g_Spyro.m_0xAC - g_Spyro.m_Vector_0x64.z) & 0xFFF;
+                        (g_Spyro.m_CameraRelativeMovementAngle - g_Spyro.m_Vector_0x64.z) & 0xFFF;
 
                     if (angleDifference >= 0x801) {
                         angleDifference -= 0x1000;
@@ -1156,7 +1156,7 @@ int func_8002BC68(void) {
                     }
 
                     // Apply magnitude-scaled angular correction.
-                    g_Spyro.m_0xAC =
+                    g_Spyro.m_CameraRelativeMovementAngle =
                         (g_Spyro.m_Vector_0x64.z +
                          ((inputMagnitude * angleDifference) >> 9)) & 0xFFF;
                 }
@@ -1170,18 +1170,18 @@ int func_8002BC68(void) {
 // https://decomp.me/scratch/ARvzX
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002BD70);
 void func_8002BD70(int increaseAmount, int decreaseAmount) {
-    if (g_Spyro.m_0xB4 > g_Spyro.m_0xB8) {
-        g_Spyro.m_0xB8 += increaseAmount;
+    if (g_Spyro.m_MovementSpeed > g_Spyro.m_SmoothedMovementSpeed) {
+        g_Spyro.m_SmoothedMovementSpeed += increaseAmount;
 
-        if (g_Spyro.m_0xB4 < g_Spyro.m_0xB8) {
-            g_Spyro.m_0xB8 = g_Spyro.m_0xB4;
+        if (g_Spyro.m_MovementSpeed < g_Spyro.m_SmoothedMovementSpeed) {
+            g_Spyro.m_SmoothedMovementSpeed = g_Spyro.m_MovementSpeed;
         }
     }
     else {
-        g_Spyro.m_0xB8 -= decreaseAmount;
+        g_Spyro.m_SmoothedMovementSpeed -= decreaseAmount;
 
-        if (g_Spyro.m_0xB8 < g_Spyro.m_0xB4) {
-            g_Spyro.m_0xB8 = g_Spyro.m_0xB4;
+        if (g_Spyro.m_SmoothedMovementSpeed < g_Spyro.m_MovementSpeed) {
+            g_Spyro.m_SmoothedMovementSpeed = g_Spyro.m_MovementSpeed;
         }
     }
 }
@@ -1189,7 +1189,7 @@ void func_8002BD70(int increaseAmount, int decreaseAmount) {
 // https://decomp.me/scratch/h7Esy
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002BDBC);
 void func_8002BDBC(void) {
-    g_Spyro.m_Vector_0x88.x = g_Spyro.m_0xB8;
+    g_Spyro.m_Vector_0x88.x = g_Spyro.m_SmoothedMovementSpeed;
     g_Spyro.m_Vector_0x88.y = 0;
     g_Spyro.m_Vector_0x88.z = 0;
 
@@ -1270,7 +1270,7 @@ void func_8002BE04(void) {
                 VecMagnitude(&D_8006AB88, 0),
                 0
             ) >= 0x17) {
-            g_Spyro.m_0x106 = 1;
+            g_Spyro.m_MovementThresholdFlag = 1;
 
             VecCopy(
                 &g_Spyro.m_Vector_0xE0,
@@ -1299,7 +1299,7 @@ void func_8002BFBC(void) {
 
             VecCopy(&g_Spyro.m_Vector_0xE0, &vectorDifference);
 
-            g_Spyro.m_0x106 = 1;
+            g_Spyro.m_MovementThresholdFlag = 1;
         }
     }
 }
@@ -1314,7 +1314,7 @@ void func_8002C038(void) {
         &g_Spyro.m_Vector_0x88
     );
 
-    if (g_Spyro.m_0x106 != 0) {
+    if (g_Spyro.m_MovementThresholdFlag != 0) {
         g_Spyro.m_Vector_0xE0.z = 0;
 
         VecNormalizeToSize(
@@ -1511,7 +1511,7 @@ void func_8002CC88(void) {
         if (g_Spyro.m_0x50 != 0xC &&
             g_Spyro.m_0x50 != 2 &&
             g_Spyro.m_0xC0 != 0 &&
-            g_Spyro.m_0xC4 == 0) {
+            g_Spyro.m_UpdateCounter == 0) {
 
             collisionScratch.firstCollisionOffset[0] = 0;
             collisionScratch.firstCollisionOffset[1] = 0;
@@ -1629,7 +1629,7 @@ void func_8002D0F8(void) {
         char pad_0x44[0x10];            // 0x44–0x53
     } collisionScratch;
 
-    angleModeFlag = &g_Spyro.m_0x106;
+    angleModeFlag = &g_Spyro.m_MovementThresholdFlag;
 
     if (*angleModeFlag != 0) {
         collisionScratch.angles[0] = 0;
@@ -1930,8 +1930,8 @@ int func_8002D9C4(void) {
         VecShiftLeft(&vectorScratch.accumulatedVector, 6);
 
         VecAdd(
-            &g_Spyro.m_Vector_0x7C,
-            &g_Spyro.m_Vector_0x7C,
+            &g_Spyro.m_WorkingMovementVector,
+            &g_Spyro.m_WorkingMovementVector,
             &vectorScratch.accumulatedVector
         );
 
@@ -2020,20 +2020,20 @@ void func_8002DB8C(Vector3D *inputVector) {
         g_Spyro.m_Vector_0x64.y
     );
 
-    angularVelocityX = g_Spyro.m_Vector_0x70.x;
+    angularVelocityX = g_Spyro.m_SmoothedMovementVector.x;
 
     angularVelocityX +=
         ((rotationScratch.angleAdjustment.x << 2) >> 4) -
         ((angularVelocityX << 4) >> 6);
 
-    g_Spyro.m_Vector_0x70.x = angularVelocityX;
+    g_Spyro.m_SmoothedMovementVector.x = angularVelocityX;
 
-    g_Spyro.m_Vector_0x70.y +=
+    g_Spyro.m_SmoothedMovementVector.y +=
         ((rotationScratch.angleAdjustment.y << 2) >> 4) -
-        ((g_Spyro.m_Vector_0x70.y << 4) >> 6);
+        ((g_Spyro.m_SmoothedMovementVector.y << 4) >> 6);
 
     rotationScratch.angleAdjustment.x = angularVelocityX >> 2;
-    rotationScratch.angleAdjustment.y = g_Spyro.m_Vector_0x70.y >> 2;
+    rotationScratch.angleAdjustment.y = g_Spyro.m_SmoothedMovementVector.y >> 2;
 
     ADD_ANGLE(
         g_Spyro.m_Vector_0x64.x,
@@ -2105,20 +2105,20 @@ void func_8002DED0(Vector3D *inputVector) {
         g_Spyro.m_Vector_0x64.y
     );
 
-    angularVelocityX = g_Spyro.m_Vector_0x70.x;
+    angularVelocityX = g_Spyro.m_SmoothedMovementVector.x;
 
     angularVelocityX +=
         ((angleAdjustment.x << 2) >> 4) -
         ((angularVelocityX << 4) >> 6);
 
-    g_Spyro.m_Vector_0x70.x = angularVelocityX;
+    g_Spyro.m_SmoothedMovementVector.x = angularVelocityX;
 
-    g_Spyro.m_Vector_0x70.y +=
+    g_Spyro.m_SmoothedMovementVector.y +=
         ((angleAdjustment.y << 2) >> 4) -
-        ((g_Spyro.m_Vector_0x70.y << 4) >> 6);
+        ((g_Spyro.m_SmoothedMovementVector.y << 4) >> 6);
 
     angleAdjustment.x = angularVelocityX >> 2;
-    angleAdjustment.y = g_Spyro.m_Vector_0x70.y >> 2;
+    angleAdjustment.y = g_Spyro.m_SmoothedMovementVector.y >> 2;
 
     ADD_ANGLE(
         g_Spyro.m_Vector_0x64.x,
@@ -2153,7 +2153,7 @@ void func_8002E00C(Vector3D *inputVector) {
 
     angleAdjustment.x = 0;
 
-    if (g_Spyro.m_0x106 != 0) {
+    if (g_Spyro.m_MovementThresholdFlag != 0) {
         angle = VecMagnitude(inputVector, 0);
 
         angleAdjustment.y = Atan2(inputVector->z, angle, 1);
@@ -2184,27 +2184,27 @@ void func_8002E00C(Vector3D *inputVector) {
     );
 
     angleValue = angleAdjustment.x;
-    angularVelocityX = g_Spyro.m_Vector_0x70.x;
+    angularVelocityX = g_Spyro.m_SmoothedMovementVector.x;
 
     angularVelocityX +=
         ((angleValue << 2) >> 4) -
         ((angularVelocityX << 4) >> 6);
 
-    g_Spyro.m_Vector_0x70.x = angularVelocityX;
+    g_Spyro.m_SmoothedMovementVector.x = angularVelocityX;
 
     angle = angleAdjustment.y;
 
-    g_Spyro.m_Vector_0x70.y +=
+    g_Spyro.m_SmoothedMovementVector.y +=
         ((angle << 2) >> 4) -
-        ((g_Spyro.m_Vector_0x70.y << 4) >> 6);
+        ((g_Spyro.m_SmoothedMovementVector.y << 4) >> 6);
 
-    g_Spyro.m_Vector_0x70.z +=
+    g_Spyro.m_SmoothedMovementVector.z +=
         ((angleAdjustment.z << 2) >> 4) -
-        ((g_Spyro.m_Vector_0x70.z << 4) >> 6);
+        ((g_Spyro.m_SmoothedMovementVector.z << 4) >> 6);
 
     angleAdjustment.x = angularVelocityX >> 2;
-    angleAdjustment.y = g_Spyro.m_Vector_0x70.y >> 2;
-    angleAdjustment.z = g_Spyro.m_Vector_0x70.z >> 2;
+    angleAdjustment.y = g_Spyro.m_SmoothedMovementVector.y >> 2;
+    angleAdjustment.z = g_Spyro.m_SmoothedMovementVector.z >> 2;
 
     ADD_ANGLE(
         g_Spyro.m_Vector_0x64.x,
@@ -2272,7 +2272,7 @@ void func_8002E2BC(void) {
     VecNull(&g_Spyro.m_Vector_0x88);
     VecNull(&g_Spyro.m_Vector_0x94);
 
-    g_Spyro.m_0xB8 = 0;
+    g_Spyro.m_SmoothedMovementSpeed = 0;
 }
 
 // https://decomp.me/scratch/O1eJr
@@ -2292,10 +2292,10 @@ void func_8002E304(void) {
                 func_8002E440();
             }
 
-            if (g_Spyro.m_animationFrame_0x16C == g_Spyro.m_0x1FC) {
-                if (g_Spyro.m_0x200 == 0) {
+            if (g_Spyro.m_AnimationFrame == g_Spyro.m_AnimationTransitionIndex) {
+                if (g_Spyro.m_AnimationTransitionState == 0) {
                     func_8002EB00();
-                } else if (g_Spyro.m_0x200 == 6) {
+                } else if (g_Spyro.m_AnimationTransitionState == 6) {
                     func_80030A14();
                 } else {
                     func_8002EBC8();
@@ -2585,7 +2585,7 @@ void func_80030A6C(void) {
         &g_Spyro.m_Vector_0x64
     );
 
-    timer = g_Spyro.m_timer_0x258;
+    timer = g_Spyro.m_Timer;
 
     func_8001B3C8(&g_Spyro, 0, 0x2C4);
 
@@ -2628,12 +2628,12 @@ void func_80030A6C(void) {
         &g_Spyro.m_RotationMatrix_0x19C
     );
 
-    g_Spyro.m_timer_0x258 = timer;
+    g_Spyro.m_Timer = timer;
 
     if (D_80069894 >= 0) {
         func_800351D8(0x21);
 
-        g_Spyro.m_0xB8 = 0x800;
+        g_Spyro.m_SmoothedMovementSpeed = 0x800;
         g_Spyro.m_0x100 = D_800601B4[D_80066F54];
 
         func_8002BDBC();
@@ -2654,7 +2654,7 @@ void func_80030A6C(void) {
     g_Spyro.m_0x1C = 0x10;
     g_Spyro.m_0x1D = 0x10;
 
-    g_Spyro.m_0x200 = 6;
+    g_Spyro.m_AnimationTransitionState = 6;
 }
 
 // https://decomp.me/scratch/UyO4f
@@ -2708,8 +2708,8 @@ void func_80030C94(void) {
             VecShiftLeft(&movementAdjustment, 6);
 
             VecAdd(
-                &g_Spyro.m_Vector_0x7C,
-                &g_Spyro.m_Vector_0x7C,
+                &g_Spyro.m_WorkingMovementVector,
+                &g_Spyro.m_WorkingMovementVector,
                 &movementAdjustment
             );
 
@@ -2742,7 +2742,7 @@ void func_80030C94(void) {
                 );
 
                 if (VecMagnitude(&movementDelta, 0) < 0x100 &&
-                    g_Spyro.m_0xBC < 0x640) {
+                    g_Spyro.m_MovementVectorMagnitude < 0x640) {
                     g_Spyro.m_0x214 = 1;
                 }
             }
@@ -2863,8 +2863,8 @@ void func_80030C94(void) {
                 }
 
                 VecAdd(
-                    &g_Spyro.m_Vector_0x7C,
-                    &g_Spyro.m_Vector_0x7C,
+                    &g_Spyro.m_WorkingMovementVector,
+                    &g_Spyro.m_WorkingMovementVector,
                     &targetDirection
                 );
             }
@@ -3185,7 +3185,7 @@ int func_80031B94(Vector3D *targetPosition) {
         return 0;
     } else {
         // Apply movement and advance Spyro towards the target.
-        g_Spyro.m_0xB8 = movementScale;
+        g_Spyro.m_SmoothedMovementSpeed = movementScale;
 
         func_8002BDBC();
 
@@ -3201,7 +3201,7 @@ int func_80031B94(Vector3D *targetPosition) {
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_80031E4C);
 void func_80031E4C(void) {
     g_Spyro.m_0x274 = -1;
-    g_Spyro.m_0x24 = 0;
+    g_Spyro.m_Flags_0x24 = 0;
 
     if (g_Spyro.m_0x58 != 7) {
         g_Spyro.m_0x25C -= D_80067018;
@@ -3251,7 +3251,7 @@ void func_80031EAC(void) {
 
     // On animation frame 6, keep these timers at 1 rather than allowing them to expire.
     if (g_Spyro.m_0x1D8 != 0 &&
-        g_Spyro.m_animationFrame_0x16C == 6) {
+        g_Spyro.m_AnimationFrame == 6) {
         g_Spyro.m_0x1D8 -= D_80067018;
         if (g_Spyro.m_0x1D8 <= 0) g_Spyro.m_0x1D8 = 1;
     } else {
@@ -3260,7 +3260,7 @@ void func_80031EAC(void) {
     }
 
     if (g_Spyro.m_0x1DC != 0 &&
-        g_Spyro.m_animationFrame_0x16C == 6) {
+        g_Spyro.m_AnimationFrame == 6) {
         g_Spyro.m_0x1DC -= D_80067018;
         if (g_Spyro.m_0x1DC <= 0) g_Spyro.m_0x1DC = 1;
     } else {
@@ -3269,7 +3269,7 @@ void func_80031EAC(void) {
     }
 
     if (g_Spyro.m_0x1E4 != 0 &&
-        g_Spyro.m_animationFrame_0x16C == 6) {
+        g_Spyro.m_AnimationFrame == 6) {
         g_Spyro.m_0x1E4 -= D_80067018;
         if (g_Spyro.m_0x1E4 <= 0) g_Spyro.m_0x1E4 = 1;
     } else {
@@ -3684,7 +3684,7 @@ void func_80032E74(void) {
     if (status < 0) {
         countdown = D_8006712C - 1;
 
-        g_Spyro.m_timer_0x258 = D_80061A8C;
+        g_Spyro.m_Timer = D_80061A8C;
         D_8006712C = countdown;
 
         if (countdown >= 0) {
@@ -3874,7 +3874,7 @@ void func_800347A4(void) {
         }
 
         func_8002C0F4();
-        g_Spyro.m_0xC4 = 0;
+        g_Spyro.m_UpdateCounter = 0;
         func_8002CC88();
         g_Spyro.m_0x28 = 0;
         break;
@@ -3887,8 +3887,8 @@ void func_800347A4(void) {
         func_8002BE04();
         func_8002DB08(0xC00);
 
-        if (g_Spyro.m_0xBC != 0) {
-            movementSpeed = (g_Spyro.m_0xBC * 21) >> 8;
+        if (g_Spyro.m_MovementVectorMagnitude != 0) {
+            movementSpeed = (g_Spyro.m_MovementVectorMagnitude * 21) >> 8;
         } else {
             movementSpeed = g_Spyro.m_0xB0 << 2;
         }
@@ -3989,7 +3989,7 @@ void func_800347A4(void) {
         func_8002C0F4();
         func_8002CC88();
 
-        if (g_Spyro.m_0xC0 != 0 && g_Spyro.m_0xC4 == 0) {
+        if (g_Spyro.m_0xC0 != 0 && g_Spyro.m_UpdateCounter == 0) {
             vectorMagnitude = VecMagnitude(&g_Spyro.m_Vector_0xC8, 0);
 
             g_Spyro.m_0xEC = (signed char)Atan2(
@@ -4373,12 +4373,12 @@ void func_800351D8(int state) {
             g_Spyro.m_0x58 = 1;
             g_Spyro.m_0x54 = 0;
 
-            g_Spyro.m_0xB8 = VecMagnitude(
+            g_Spyro.m_SmoothedMovementSpeed = VecMagnitude(
                 &g_Spyro.m_Vector_0xA0, 0);
 
             if (state == 3) {
-                if (g_Spyro.m_0xB8 >= 0x1401) {
-                    g_Spyro.m_0xB8 = 0x1400;
+                if (g_Spyro.m_SmoothedMovementSpeed >= 0x1401) {
+                    g_Spyro.m_SmoothedMovementSpeed = 0x1400;
                 }
 
                 if (g_Spyro.m_0x50 != 0x14) {
@@ -4476,7 +4476,7 @@ void func_800351D8(int state) {
                     g_Spyro.m_Vector_0x94.z = 0xDC0;
                 }
 
-                g_Spyro.m_0xB8 = VecMagnitude(
+                g_Spyro.m_SmoothedMovementSpeed = VecMagnitude(
                     &g_Spyro.m_Vector_0x94, 0);
             } else {
                 g_Spyro.m_0x58 = 2;
@@ -4485,7 +4485,7 @@ void func_800351D8(int state) {
                     &g_Spyro.m_Vector_0x94,
                     &g_Spyro.m_Vector_0xA0);
 
-                g_Spyro.m_0xB8 = VecMagnitude(
+                g_Spyro.m_SmoothedMovementSpeed = VecMagnitude(
                     &g_Spyro.m_Vector_0xA0, 0);
 
                 g_Spyro.m_Vector_0x94.z = 0xDC0;
@@ -4517,7 +4517,7 @@ void func_800351D8(int state) {
 
             g_Spyro.m_0x58 = 3;
 
-            g_Spyro.m_0xB8 = VecMagnitude(
+            g_Spyro.m_SmoothedMovementSpeed = VecMagnitude(
                 &g_Spyro.m_Vector_0xA0, 0);
 
             g_Spyro.m_0x1BC = 0;
@@ -4541,10 +4541,10 @@ void func_800351D8(int state) {
             g_Spyro.m_0x58 = 4;
             g_Spyro.m_0x54 = 0;
 
-            g_Spyro.m_0xB8 = VecMagnitude(
+            g_Spyro.m_SmoothedMovementSpeed = VecMagnitude(
                 &g_Spyro.m_Vector_0xA0, 0);
 
-            g_Spyro.m_0xB4 = 0x1E80;
+            g_Spyro.m_MovementSpeed = 0x1E80;
 
             func_8002DB08(0xC00);
 
@@ -4670,15 +4670,15 @@ void func_800351D8(int state) {
                     g_Spyro.m_Vector_0x94.z = 0;
                 }
 
-                g_Spyro.m_0xB8 = VecMagnitude(
+                g_Spyro.m_SmoothedMovementSpeed = VecMagnitude(
                     &g_Spyro.m_Vector_0xA0, 0);
 
-                if (g_Spyro.m_0xB8 < 0x780) {
-                    g_Spyro.m_0xB8 = 0x780;
+                if (g_Spyro.m_SmoothedMovementSpeed < 0x780) {
+                    g_Spyro.m_SmoothedMovementSpeed = 0x780;
                 }
 
-                if (g_Spyro.m_0xB8 > 0x1900) {
-                    g_Spyro.m_0xB8 = 0x1900;
+                if (g_Spyro.m_SmoothedMovementSpeed > 0x1900) {
+                    g_Spyro.m_SmoothedMovementSpeed = 0x1900;
                 }
 
                 g_Spyro.m_0x1BC = 0;
@@ -4702,7 +4702,7 @@ void func_800351D8(int state) {
                 &g_Spyro.m_Vector_0x94,
                 &g_Spyro.m_Vector_0xA0);
 
-            g_Spyro.m_0xB8 = VecMagnitude(
+            g_Spyro.m_SmoothedMovementSpeed = VecMagnitude(
                 &g_Spyro.m_Vector_0xA0, 0);
 
             g_Spyro.m_Vector_0x94.z = 0xC00;
@@ -4761,11 +4761,11 @@ void func_800351D8(int state) {
                 g_Spyro.m_0x58 = 4;
                 g_Spyro.m_0x138 = 0x20000;
 
-                g_Spyro.m_0xB8 = VecMagnitude(
+                g_Spyro.m_SmoothedMovementSpeed = VecMagnitude(
                     &g_Spyro.m_Vector_0xA0, 0);
 
-                if (g_Spyro.m_0xB8 < 0x800) {
-                    g_Spyro.m_0xB8 = 0x800;
+                if (g_Spyro.m_SmoothedMovementSpeed < 0x800) {
+                    g_Spyro.m_SmoothedMovementSpeed = 0x800;
 
                     // Preserve the signed 16-bit lookup value before halving it.
                     cosineValue = D_80061C58[g_Spyro.m_Rotation_0x0C.yaw];
@@ -4779,7 +4779,7 @@ void func_800351D8(int state) {
                         &g_Spyro.m_Vector_0xA0);
                 }
 
-                g_Spyro.m_0xB4 = 0x1800;
+                g_Spyro.m_MovementSpeed = 0x1800;
                 g_Spyro.m_0x1BC = 0;
                 g_Spyro.m_0x14C = 0;
 
@@ -4887,7 +4887,7 @@ void func_80035D38(void) {
 
         if (ABS(g_Spyro.m_0xB0) >= 0x11 ||
             ((g_Pad.state.held & 0xF) != 3 &&
-             g_Spyro.m_0xB4 != 0)) {
+             g_Spyro.m_MovementSpeed != 0)) {
 
             func_800351D8(1);
             break;
@@ -4953,7 +4953,7 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Pad.dpadPressed != 0 && g_Spyro.m_0xB8 == 0) {
+        if (g_Pad.dpadPressed != 0 && g_Spyro.m_SmoothedMovementSpeed == 0) {
             func_800351D8(0);
             break;
         }
@@ -4965,7 +4965,7 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Spyro.m_0xBC < 0x781) {
+        if (g_Spyro.m_MovementVectorMagnitude < 0x781) {
             break;
         }
 
@@ -5002,20 +5002,20 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Spyro.m_0xB4 == 0) {
+        if (g_Spyro.m_MovementSpeed == 0) {
             func_800351D8(3);
             break;
         }
 
         if (AngleDistance12Bit(
-                g_Spyro.m_0xAC,
+                g_Spyro.m_CameraRelativeMovementAngle,
                 g_Spyro.m_Vector_0x64.z) >= 0x501) {
 
             func_800351D8(4);
             break;
         }
 
-        if (g_Spyro.m_0xBC >= 0xC80) {
+        if (g_Spyro.m_MovementVectorMagnitude >= 0xC80) {
             break;
         }
 
@@ -5056,10 +5056,10 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Spyro.m_0xB4 != 0) {
+        if (g_Spyro.m_MovementSpeed != 0) {
             if (g_Spyro.m_0x5C < 0x12) {
                 if (AngleDistance12Bit(
-                        g_Spyro.m_0xAC,
+                        g_Spyro.m_CameraRelativeMovementAngle,
                         g_Spyro.m_Vector_0x64.z) >= 0x501) {
 
                     func_800351D8(4);
@@ -5068,16 +5068,16 @@ void func_80035D38(void) {
             }
 
             /* Select the next state using the B8 thresholds. */
-            if (g_Spyro.m_0xB8 >= 0xF01) {
+            if (g_Spyro.m_SmoothedMovementSpeed >= 0xF01) {
                 func_800351D8(2);
-            } else if (g_Spyro.m_0xB8 >= 0x781) {
+            } else if (g_Spyro.m_SmoothedMovementSpeed >= 0x781) {
                 func_800351D8(0x16);
             } else {
                 func_800351D8(1);
             }
 
         } else {
-            if (g_Spyro.m_0xB8 == 0) {
+            if (g_Spyro.m_SmoothedMovementSpeed == 0) {
                 func_800351D8(0);
             }
         }
@@ -5118,7 +5118,7 @@ void func_80035D38(void) {
 
         func_800351D8(1);
 
-        g_Spyro.m_0xB8 = 0x780;
+        g_Spyro.m_SmoothedMovementSpeed = 0x780;
         g_Spyro.m_0xB0 = 0;
         break;
     }
@@ -5184,16 +5184,16 @@ void func_80035D38(void) {
              g_Spyro.m_Vector_0xD4.y * g_Spyro.m_Vector_0x94.y +
              g_Spyro.m_Vector_0xD4.z * g_Spyro.m_Vector_0x94.z) < 0) {
 
-            if (g_Spyro.m_0xB4 != 0) {
-                if (g_Spyro.m_0xB8 >= 0xF01) {
+            if (g_Spyro.m_MovementSpeed != 0) {
+                if (g_Spyro.m_SmoothedMovementSpeed >= 0xF01) {
                     func_800351D8(2);
-                } else if (g_Spyro.m_0xB8 >= 0x781) {
+                } else if (g_Spyro.m_SmoothedMovementSpeed >= 0x781) {
                     func_800351D8(0x16);
                 } else {
                     func_800351D8(1);
                 }
 
-            } else if (g_Spyro.m_0xB8 >= 0x780) {
+            } else if (g_Spyro.m_SmoothedMovementSpeed >= 0x780) {
                 func_800351D8(3);
             } else {
                 func_800351D8(0);
@@ -5280,16 +5280,16 @@ void func_80035D38(void) {
         if (g_Spyro.m_0xC0 == 0 &&
             g_Spyro.m_0xEC < 0x17) {
 
-            if (g_Spyro.m_0xB4 != 0) {
-                if (g_Spyro.m_0xB8 >= 0xF01) {
+            if (g_Spyro.m_MovementSpeed != 0) {
+                if (g_Spyro.m_SmoothedMovementSpeed >= 0xF01) {
                     func_800351D8(2);
-                } else if (g_Spyro.m_0xB8 >= 0x781) {
+                } else if (g_Spyro.m_SmoothedMovementSpeed >= 0x781) {
                     func_800351D8(0x16);
                 } else {
                     func_800351D8(1);
                 }
 
-            } else if (g_Spyro.m_0xB8 >= 0x780) {
+            } else if (g_Spyro.m_SmoothedMovementSpeed >= 0x780) {
                 func_800351D8(3);
             } else {
                 func_800351D8(0);
@@ -5417,8 +5417,8 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Spyro.m_0xB8 >= 0xC81 &&
-            (g_Spyro.m_0xBC << 1) < g_Spyro.m_0xB8) {
+        if (g_Spyro.m_SmoothedMovementSpeed >= 0xC81 &&
+            (g_Spyro.m_MovementVectorMagnitude << 1) < g_Spyro.m_SmoothedMovementSpeed) {
 
             func_800351D8(0xD);
             break;
@@ -5502,7 +5502,7 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Spyro.m_timer_0x258 < 0) {
+        if (g_Spyro.m_Timer < 0) {
             func_800351D8(0x1F);
             break;
         }
@@ -5538,17 +5538,17 @@ void func_80035D38(void) {
                 break;
             }
 
-            if (g_Spyro.m_0xB4 > 0) {
+            if (g_Spyro.m_MovementSpeed > 0) {
                 /* Select the next state using the B8 thresholds. */
-                if (g_Spyro.m_0xB8 >= 0xF01) {
+                if (g_Spyro.m_SmoothedMovementSpeed >= 0xF01) {
                     func_800351D8(2);
-                } else if (g_Spyro.m_0xB8 >= 0x781) {
+                } else if (g_Spyro.m_SmoothedMovementSpeed >= 0x781) {
                     func_800351D8(0x16);
                 } else {
                     func_800351D8(1);
                 }
 
-            } else if (g_Spyro.m_0xB8 >= 0x780) {
+            } else if (g_Spyro.m_SmoothedMovementSpeed >= 0x780) {
                 func_800351D8(3);
                 break;
             } else {
@@ -5569,8 +5569,8 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Spyro.m_0xC4 == 0 ||
-            g_Spyro.m_0xBC < 0x400) {
+        if (g_Spyro.m_UpdateCounter == 0 ||
+            g_Spyro.m_MovementVectorMagnitude < 0x400) {
 
             func_800351D8(6);
             break;
@@ -5593,7 +5593,7 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Spyro.m_0xB8 >= 0xC80 ||
+        if (g_Spyro.m_SmoothedMovementSpeed >= 0xC80 ||
             g_Spyro.m_0x5C < 0x11) {
 
             break;
@@ -5617,8 +5617,8 @@ void func_80035D38(void) {
              g_Spyro.m_Vector_0xD4.y * g_Spyro.m_Vector_0x94.y +
              g_Spyro.m_Vector_0xD4.z * g_Spyro.m_Vector_0x94.z) < 0) {
 
-            if (g_Spyro.m_0xB4 == 0) {
-                if (g_Spyro.m_0xB8 >= 0x780) {
+            if (g_Spyro.m_MovementSpeed == 0) {
+                if (g_Spyro.m_SmoothedMovementSpeed >= 0x780) {
                     func_800351D8(3);
                     break;
                 } else {
@@ -5627,9 +5627,9 @@ void func_80035D38(void) {
                 }
 
             } else {
-                if (g_Spyro.m_0xB8 >= 0xF01) {
+                if (g_Spyro.m_SmoothedMovementSpeed >= 0xF01) {
                     func_800351D8(2);
-                } else if (g_Spyro.m_0xB8 >= 0x781) {
+                } else if (g_Spyro.m_SmoothedMovementSpeed >= 0x781) {
                     func_800351D8(0x16);
                 } else {
                     func_800351D8(1);
@@ -5683,8 +5683,8 @@ void func_80035D38(void) {
             }
 
             if (g_Spyro.m_0x54 != 3 &&
-                g_Spyro.m_0xB8 >= 0xC81 &&
-                (g_Spyro.m_0xBC << 1) < g_Spyro.m_0xB8) {
+                g_Spyro.m_SmoothedMovementSpeed >= 0xC81 &&
+                (g_Spyro.m_MovementVectorMagnitude << 1) < g_Spyro.m_SmoothedMovementSpeed) {
 
                 func_800351D8(0xD);
                 break;
@@ -5758,7 +5758,7 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Spyro.m_0xBC >= 0xF01 &&
+        if (g_Spyro.m_MovementVectorMagnitude >= 0xF01 &&
             g_Spyro.m_0x5C >= 0x10) {
 
             firstColumnIndex = g_Spyro.m_0x114 >> 6;
@@ -5773,7 +5773,7 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Spyro.m_0xBC < 0x640) {
+        if (g_Spyro.m_MovementVectorMagnitude < 0x640) {
             if (g_Spyro.m_0x5C >= 0x10) {
                 secondColumnIndex = g_Spyro.m_0x114 >> 6;
 
@@ -5802,16 +5802,16 @@ void func_80035D38(void) {
                 break;
             }
 
-            if (g_Spyro.m_0xB4 > 0) {
-                if (g_Spyro.m_0xB8 >= 0xF01) {
+            if (g_Spyro.m_MovementSpeed > 0) {
+                if (g_Spyro.m_SmoothedMovementSpeed >= 0xF01) {
                     func_800351D8(2);
-                } else if (g_Spyro.m_0xB8 >= 0x781) {
+                } else if (g_Spyro.m_SmoothedMovementSpeed >= 0x781) {
                     func_800351D8(0x16);
                 } else {
                     func_800351D8(0x1);
                 }
 
-            } else if (g_Spyro.m_0xB8 < 0x780) {
+            } else if (g_Spyro.m_SmoothedMovementSpeed < 0x780) {
                 func_800351D8(0);
             } else {
                 func_800351D8(3);
@@ -5830,8 +5830,8 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Spyro.m_0xC4 == 0 ||
-            g_Spyro.m_0xBC < 0x400) {
+        if (g_Spyro.m_UpdateCounter == 0 ||
+            g_Spyro.m_MovementVectorMagnitude < 0x400) {
 
             func_800351D8(6);
             break;
@@ -5854,7 +5854,7 @@ void func_80035D38(void) {
             break;
         }
 
-        if (g_Spyro.m_0xB8 >= 0xF01) {
+        if (g_Spyro.m_SmoothedMovementSpeed >= 0xF01) {
             func_800351D8(0x10);
         }
 
