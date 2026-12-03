@@ -218,7 +218,7 @@
 - [ ] func_800121B0
 - [x] func_80012488
 - [x] func_800125C8
-- [ ] func_8001271C
+- [x] func_8001271C
 - [x] func_80012AC0
 - [x] func_80012B1C
 - [x] func_80012B58
