@@ -65,8 +65,147 @@ void func_8001200C(unsigned char* arg0) {
     }
 }
 
-// https://decomp.me/scratch/aJF2u
-INCLUDE_ASM("asm/nonmatchings/pad", func_800121B0);
+// https://decomp.me/scratch/8h3vJ
+//INCLUDE_ASM("asm/nonmatchings/pad", func_800121B0);
+void func_800121B0(void) {
+    int historyCopyCount;
+    int remappedHeldButtons;
+
+    unsigned char previousControllerType;
+    unsigned char *controllerTypePtr;
+    unsigned char *stickControllerTypePtr;
+
+    PadState *historyBase;
+    PadState *historySource;
+    PadState *historyDestination;
+    PadState *padState;
+
+    // Remember the previous controller type.
+    controllerTypePtr = &g_Pad.controllerType;
+    previousControllerType = *controllerTypePtr;
+
+    // Determine the connected controller type.
+    if (g_PsyqPad.status != 0) {
+        *controllerTypePtr = CONTROLLER_TYPE_DISCONNECTED;
+        g_Pad.unk1c = 0;
+        g_Pad.unk1d = 0;
+        g_Pad.unk1b = 0;
+    } else {
+        switch (g_PsyqPad.size_type) {
+        case 0x41:
+            *controllerTypePtr = CONTROLLER_TYPE_DPAD;
+            break;
+
+        case 0x53:
+        case 0x73:
+            stickControllerTypePtr = &g_Pad.controllerType;
+
+            if (*stickControllerTypePtr != CONTROLLER_TYPE_STICK) {
+                func_80011F50(&g_PsyqPad.stick[0]);
+            }
+
+            *stickControllerTypePtr = CONTROLLER_TYPE_STICK;
+            break;
+
+        default:
+            g_Pad.controllerType = CONTROLLER_TYPE_INVALID;
+            break;
+        }
+
+        // Reset controller input state when the controller type changes.
+        if (g_Pad.controllerType != previousControllerType) {
+            g_Pad.unk2[0] = 1;
+            g_Pad.unk1d = 0;
+            g_Pad.unk1b = 0;
+        }
+    }
+
+    // Shift the previous three pad samples back by one position.
+    historyCopyCount = 3;
+    historyBase = &D_8006A9AC[0];
+    historySource = historyBase + 2;
+    historyDestination = historyBase + 3;
+
+    do {
+        func_8001B40C((int*)historyDestination, (int*)historySource, 0x10);
+        historySource--;
+        historyCopyCount -= 1;
+        historyDestination--;
+    } while (historyCopyCount > 0);
+
+    // Process input when a valid controller is connected.
+    if (g_Pad.controllerType >= CONTROLLER_TYPE_DPAD) {
+        padState = &D_8006A9AC[0];
+
+        // Convert the inverted two-byte controller button state.
+        padState->held =
+            (int)(~((g_PsyqPad.input[0] << 8) |
+                    g_PsyqPad.input[1]) & 0xFFFF);
+
+        if (g_Pad.controllerType == CONTROLLER_TYPE_STICK) {
+            D_8006A9B8 = *(int *)&g_PsyqPad.stick[0];
+
+            func_8001200C(&padState->stick[0]);
+
+            // Remap button bits for controller protocol 0x53.
+            if (g_PsyqPad.size_type == 0x53) {
+                remappedHeldButtons = padState->held & ~0x9E;
+
+                if (padState->held & 0x80) {
+                    remappedHeldButtons |= 2;
+                }
+
+                if (padState->held & 0x10) {
+                    remappedHeldButtons |= 8;
+                }
+
+                if (padState->held & 8) {
+                    remappedHeldButtons |= 0x10;
+                }
+
+                if (padState->held & 2) {
+                    remappedHeldButtons |= 4;
+                }
+
+                if (padState->held & 4) {
+                    remappedHeldButtons |= 0x80;
+                }
+
+                padState->held = remappedHeldButtons;
+            }
+
+            // Generate directional input from the analogue stick
+            // when no directional-pad input is already active.
+            if (!(padState->held & 0xF000)) {
+                if (padState->stick[2] >= 0xC1U) {
+                    padState->held |= 0x2000;
+                } else if (padState->stick[2] < 0x40U) {
+                    padState->held |= 0x8000;
+                }
+
+                if (padState->stick[3] >= 0xC1U) {
+                    padState->held =
+                        (int)(padState->held | 0x4000);
+                } else if (padState->stick[3] < 0x40U) {
+                    padState->held =
+                        (int)(padState->held | 0x1000);
+                }
+            }
+        } else {
+            D_8006A9B8 = 0x7F7F7F7F;
+        }
+
+        // Calculate newly pressed and released buttons by comparing
+        // the current sample with the previous sample.
+        padState->pressed =
+            (int)(~padState[1].held & padState->held);
+
+        padState->released =
+            (int)(padState[1].held & ~padState->held);
+    }
+
+    D_80067160 += 1;
+}
 
 // https://decomp.me/scratch/YjKA2 - 100%
 //INCLUDE_ASM("asm/nonmatchings/pad", func_80012488);
