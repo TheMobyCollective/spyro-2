@@ -134,7 +134,153 @@ void func_800125C8(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/pad", func_8001271C);
+// https://decomp.me/scratch/nrjq5
+//INCLUDE_ASM("asm/nonmatchings/pad", func_8001271C);
+void func_8001271C(void) {
+    int padSampleCount;
+    PadState *padSampleSourceEnd;
+    int calibrationSampleIndex;
+    int controllerType;
+    int padSampleIndex;
+    int calibrationTotal;
+    int calibrationCount;
+
+    if (D_80067024 != 0) {
+        func_80012488();
+    }
+
+    // Consume the number of newly collected pad samples.
+    padSampleCount = D_80067160;
+    D_80067160 = 0;
+
+    // Reset the per-update input states and classification flags.
+    g_Pad.state.pressed = 0;
+    g_Pad.state.released = 0;
+
+    g_Pad.buttonPressed = 1;
+    g_Pad.dpadPressed = 1;
+    g_Pad.unk4 = 0;
+
+    D_80067018 = padSampleCount;
+
+    // Calculate button transitions when at least four samples are available.
+    if (padSampleCount >= 4) {
+        g_Pad.state.pressed =
+            ~g_Pad.state.held & D_8006A9DC.held;
+
+        g_Pad.state.released =
+            g_Pad.state.held & ~D_8006A9DC.held;
+    }
+
+    // Process no more than four buffered samples.
+    if (padSampleCount >= 5) {
+        D_80067018 = 4;
+    }
+
+    // Copy buffered samples into the pad history, combining their input states.
+    for (padSampleIndex = 0;
+         padSampleIndex < D_80067018;
+         padSampleIndex++) {
+
+        // Establish the source end and traverse the samples backwards.
+        padSampleSourceEnd =
+            (PadState *)D_8006A99C + D_80067018;
+
+        func_8001B40C(
+            (int*)&g_Pad.store[padSampleIndex],
+            (int*)(padSampleSourceEnd - padSampleIndex),
+            sizeof(g_Pad.store[padSampleIndex])
+        );
+
+        // Accumulate pressed and released inputs across the buffered samples.
+        g_Pad.state.pressed |=
+            g_Pad.store[padSampleIndex].pressed;
+
+        g_Pad.state.released |=
+            g_Pad.store[padSampleIndex].released;
+
+        // Check whether the final stick pair contains non-neutral input.
+        if (g_Pad.store[padSampleIndex].stick[2] != 0x7F ||
+            g_Pad.store[padSampleIndex].stick[3] !=
+                g_Pad.store[padSampleIndex].stick[2]) {
+            g_Pad.unk4 = 1;
+            g_Pad.dpadPressed = 0;
+        } else if ((g_Pad.store[padSampleIndex].held & 0xF000) != 0) {
+            g_Pad.dpadPressed = 0;
+        }
+
+        // Clear the button classification when the sample contains input
+        // that does not satisfy the current button/d-pad conditions.
+        if (g_Pad.dpadPressed == 0 ||
+            (g_Pad.store[padSampleIndex].held & 0xF0FF) != 0) {
+            g_Pad.buttonPressed = 0;
+        }
+    }
+
+    // Refresh the current held-button and stick states from the latest sample.
+    g_Pad.state.held = D_8006A9AC[0].held;
+
+    *(int *)&g_Pad.state.stick[0] =
+        *(int *)&D_8006A9AC[0].stick[0];
+
+    // Maintain a minimum history count of two samples.
+    if (D_80067018 < 2) {
+        D_80067018 = 2;
+    }
+
+    // Handle controller-specific initialisation and calibration.
+    if (g_Pad.unk2[0] != 0) {
+        controllerType = func_80058448(0);
+
+        if (controllerType == 2) {
+            g_Pad.unk1b = 1;
+            g_Pad.unk2[0] = 0;
+        } else if (controllerType == 6) {
+            if (g_Pad.unk1c == 0 || g_Pad.unk1b == 0) {
+                g_Pad.unk1d = 0;
+
+                if (func_80058514(0, 4, 1) == 7) {
+                    // Retrieve the number of available calibration readings.
+                    calibrationCount = func_8005860C(0, -1, 0);
+
+                    if (calibrationCount == 2) {
+                        calibrationTotal = 0;
+
+                        // Accumulate the calibration readings.
+                        for (calibrationSampleIndex = 0;
+                             calibrationSampleIndex < calibrationCount;
+                             calibrationSampleIndex++) {
+                            calibrationTotal +=
+                                func_8005860C(0, calibrationSampleIndex, 4);
+                        }
+
+                        if (calibrationTotal < 0x3C) {
+                            if (g_Pad.unk1b == 0) {
+                                func_80058760(0, &D_8006710C, 2);
+
+                                if (func_800586E0(0, &D_80061BB0) != 0) {
+                                    g_Pad.unk1b = 1;
+                                }
+                            }
+
+                            g_Pad.unk1d = 1;
+
+                            if (func_80058718(0, 1, 0) != 0) {
+                                g_Pad.unk1c = 1;
+                            }
+                        } else {
+                            g_Pad.unk2[0] = 0;
+                        }
+                    } else {
+                        g_Pad.unk2[0] = 0;
+                    }
+                }
+            } else {
+                g_Pad.unk2[0] = 0;
+            }
+        }
+    }
+}
 
 // https://decomp.me/scratch/068hb - 100%
 //INCLUDE_ASM("asm/nonmatchings/pad", func_80012AC0);
@@ -161,7 +307,7 @@ void func_80012AC0(Pad* arg0) {
 //INCLUDE_ASM("asm/nonmatchings/pad", func_80012B1C);
 
 void func_80012B1C(Pad* arg0, Pad* arg1) {
-    func_8001B40C(arg1, arg0, 0x80);
+    func_8001B40C((int*)arg1, (int*)arg0, 0x80);
     func_80012AC0(arg0);
 }
 
