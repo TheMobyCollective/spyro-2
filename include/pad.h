@@ -106,6 +106,16 @@ extern int D_8006700C;
 extern char D_8006710C;
 extern char D_8006710D;
 
+extern int D_80067018;
+extern int D_80067160;
+
+extern unsigned char D_8006A99C[4];
+extern unsigned char D_80061BB0[];
+
+extern PadState D_8006A9AC[4];
+extern int D_8006A9B8;
+extern PadState D_8006A9DC;
+
 void func_800121B0();                                  /* extern */
 void func_80058EDC(int);                                 /* extern */
 // sdata
