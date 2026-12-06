@@ -47,9 +47,9 @@ glabel func_titlescreen_and_loading_80073E48
     /* 29C78 80073EDC 0000A28C */  lw         $v0, 0x0($a1)
     /* 29C7C 80073EE0 00000000 */  nop
     /* 29C80 80073EE4 C0180200 */  sll        $v1, $v0, 3
-    /* 29C84 80073EE8 0680013C */  lui        $at, %hi(D_800679DC)
+    /* 29C84 80073EE8 0680013C */  lui        $at, %hi(wadHeader + 0x304)
     /* 29C88 80073EEC 21082300 */  addu       $at, $at, $v1
-    /* 29C8C 80073EF0 DC79228C */  lw         $v0, %lo(D_800679DC)($at)
+    /* 29C8C 80073EF0 DC79228C */  lw         $v0, %lo(wadHeader + 0x304)($at)
     /* 29C90 80073EF4 00000000 */  nop
     /* 29C94 80073EF8 03004014 */  bnez       $v0, .Ltitlescreen_and_loading_80073F08
     /* 29C98 80073EFC 00080624 */   addiu     $a2, $zero, 0x800
@@ -60,9 +60,9 @@ glabel func_titlescreen_and_loading_80073E48
     /* 29CA8 80073F0C D882848C */  lw         $a0, %lo(D_800682D8)($a0)
     /* 29CAC 80073F10 0780103C */  lui        $s0, %hi(D_8006B290)
     /* 29CB0 80073F14 90B2108E */  lw         $s0, %lo(D_8006B290)($s0)
-    /* 29CB4 80073F18 0680013C */  lui        $at, %hi(D_800679D8)
+    /* 29CB4 80073F18 0680013C */  lui        $at, %hi(wadHeader + 0x300)
     /* 29CB8 80073F1C 21082300 */  addu       $at, $at, $v1
-    /* 29CBC 80073F20 D879278C */  lw         $a3, %lo(D_800679D8)($at)
+    /* 29CBC 80073F20 D879278C */  lw         $a3, %lo(wadHeader + 0x300)($at)
     /* 29CC0 80073F24 044E000C */  jal        func_80013810
     /* 29CC4 80073F28 21280002 */   addu      $a1, $s0, $zero
     /* 29CC8 80073F2C 0100043C */  lui        $a0, (0x1C000 >> 16)

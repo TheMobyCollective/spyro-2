@@ -1,6 +1,48 @@
 #ifndef __INIT_H
 #define __INIT_H
 
+/*** WAD definitions ***/
+
+typedef struct {
+    int offset;
+    int size;
+} DataHeader;
+
+typedef struct {
+    DataHeader lvl;
+    DataHeader ovl;
+    DataHeader mdls;
+} CutsceneWads;
+
+typedef struct {
+    DataHeader lvl;
+    DataHeader ovl;
+} LevelWads;
+
+typedef struct {
+    DataHeader spyroMdls;    //0x800676d8
+    DataHeader titleOvl;       //0x800676e0
+    DataHeader unk0;            //0x800676e8
+    DataHeader universalLogo;    //0x800676f0
+    DataHeader unk1;            //0x800676f8
+    DataHeader insomniacLogo;    //0x80067700
+    DataHeader titleLvl;        //0x80067708
+    DataHeader unk2;            //0x80067710
+    DataHeader titleMdls;        //0x80067718
+    CutsceneWads cutscene[1];    //0x80067720
+    int field_1;    //0x80067738
+    int field_2;    //0x8006773C
+    int field_3;    //0x80067740
+    int field_4;    //0x80067744
+    int field_5;    //0x80067748
+    int field_6;    //0x8006774C
+    LevelWads lvl[40];        //0x80067750
+    DataHeader gameOverImg;    //0x800679d0
+    int field_7;                //0x800679d8
+    DataHeader atlasOvl[89];        //0x800679dc
+    DataHeader optionsOvl[10];        ////0x800679b0
+} WadHeader;
+
 extern void func_800518EC(); //func_800518EC InitSound
 
 extern void func_80013810(int, int, int, int); //func_80013810 fLoadFromDisc
@@ -8,7 +50,6 @@ extern void func_8001B40C(int*, int*, int); //func_8001B40C fMemcpy
 extern int func_800582A4(void*); //func_800582A4 CdReadCallback
 extern int func_800582B8(); //func_800582B8 CdInit
 extern int D_80011110; //ptrOverlayStart
-extern unsigned int D_800676D8; //wadHeader
 extern int D_800682D8; //wadSector
 
 extern void func_8004C484();                                  /* extern */
@@ -62,5 +103,18 @@ extern int D_8006B2A4;
 extern int D_8006B2A8;
 extern int D_8006B2AC;
 extern int D_8006B2B0;
+
+void func_80011B1C();                                  /* extern */
+void func_80011B3C();                                  /* extern */
+void func_80011BBC();                                  /* extern */
+void func_80011D24();                                  /* extern */
+void func_80012B84();                                  /* extern */
+void func_8001AAA4();                                  /* extern */
+void func_800548A4();                                  /* extern */
+void func_titlescreen_and_loading_80077374(int);         /* extern */
+extern int D_800670C4;
+
+
+extern WadHeader wadHeader; //D_800676D8
 
 #endif

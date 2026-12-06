@@ -21,7 +21,7 @@ void func_80011B3C(void) { //InitCdAndWad
     func_800582A4(&func_8001379C); //CdReadCallback
     D_800682D8 = 0x1F4; //cdState.wadSector
     func_80013810(0x1F4, D_80011110, 0x800, 0); //CDLoadSync
-    func_8001B40C(&D_800676D8, D_80011110, 0x628); //fMemcpy
+    func_8001B40C(&wadHeader, D_80011110, 0x628); //fMemcpy
 }
 
 // Graphics init
@@ -114,7 +114,20 @@ void func_80011DD4(void) {
 }
 
 // https://decomp.me/scratch/1STBX Probably need to get the WadHeader properly set up first for a match. Supposed to be 0x628 in size
-INCLUDE_ASM("asm/nonmatchings/init", func_80011E9C);
+//INCLUDE_ASM("asm/nonmatchings/init", func_80011E9C);
+
+void func_80011E9C(void) {
+    func_800548A4(); //ResetCallback
+    func_80011BBC(); //InitScreen
+    func_80011B1C(); //InitSoundWrapper
+    func_80011B3C(); //ReadWadHeader
+    func_80012B84(); //InitCDAudio
+    func_80011D24(); //InitGeometry
+    func_80013810(D_800682D8, D_80011110, wadHeader.titleOvl.size, wadHeader.titleOvl.offset); //ReadCDSync
+    D_800670C4 = wadHeader.titleOvl.size; //DatainRamSize
+    func_titlescreen_and_loading_80077374(1); //TitleScreenandLoading
+    func_8001AAA4(); //InitMainMenu
+}
 
 // https://decomp.me/scratch/ByQF3
 //INCLUDE_ASM("asm/nonmatchings/init", func_80011F30);

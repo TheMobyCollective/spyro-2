@@ -427,9 +427,9 @@ glabel func_titlescreen_and_loading_800742F8
     /* 2A650 800748B4 21406800 */  addu       $t0, $v1, $t0
     /* 2A654 800748B8 C0100200 */  sll        $v0, $v0, 3
     /* 2A658 800748BC 21186600 */  addu       $v1, $v1, $a2
-    /* 2A65C 800748C0 0680013C */  lui        $at, %hi(D_800679D8)
+    /* 2A65C 800748C0 0680013C */  lui        $at, %hi(wadHeader + 0x300)
     /* 2A660 800748C4 21082200 */  addu       $at, $at, $v0
-    /* 2A664 800748C8 D879228C */  lw         $v0, %lo(D_800679D8)($at)
+    /* 2A664 800748C8 D879228C */  lw         $v0, %lo(wadHeader + 0x300)($at)
     /* 2A668 800748CC 0400678C */  lw         $a3, 0x4($v1)
     /* 2A66C 800748D0 0400068D */  lw         $a2, 0x4($t0)
     /* 2A670 800748D4 464E000C */  jal        func_80013918

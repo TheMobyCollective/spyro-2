@@ -64,8 +64,8 @@ glabel func_titlescreen_and_loading_80071BD4
     /* 27A44 80071CA8 2128A300 */  addu       $a1, $a1, $v1
     /* 27A48 80071CAC 80380200 */  sll        $a3, $v0, 2
     /* 27A4C 80071CB0 2138E200 */  addu       $a3, $a3, $v0
-    /* 27A50 80071CB4 0680023C */  lui        $v0, %hi(D_80067700)
-    /* 27A54 80071CB8 0077428C */  lw         $v0, %lo(D_80067700)($v0)
+    /* 27A50 80071CB4 0680023C */  lui        $v0, %hi(wadHeader + 0x28)
+    /* 27A54 80071CB8 0077428C */  lw         $v0, %lo(wadHeader + 0x28)($v0)
     /* 27A58 80071CBC 403B0700 */  sll        $a3, $a3, 13
     /* 27A5C 80071CC0 464E000C */  jal        func_80013918
     /* 27A60 80071CC4 21384700 */   addu      $a3, $v0, $a3

@@ -42,8 +42,8 @@ glabel func_8004DE1C
     /* 3E6A8 8004DEA8 2128B100 */  addu       $a1, $a1, $s1
     /* 3E6AC 8004DEAC 40100300 */  sll        $v0, $v1, 1
     /* 3E6B0 8004DEB0 21104300 */  addu       $v0, $v0, $v1
-    /* 3E6B4 8004DEB4 0680033C */  lui        $v1, %hi(D_800676F8)
-    /* 3E6B8 8004DEB8 F876638C */  lw         $v1, %lo(D_800676F8)($v1)
+    /* 3E6B4 8004DEB4 0680033C */  lui        $v1, %hi(wadHeader + 0x20)
+    /* 3E6B8 8004DEB8 F876638C */  lw         $v1, %lo(wadHeader + 0x20)($v1)
     /* 3E6BC 8004DEBC C0140200 */  sll        $v0, $v0, 19
     /* 3E6C0 8004DEC0 21186200 */  addu       $v1, $v1, $v0
     /* 3E6C4 8004DEC4 464E000C */  jal        func_80013918

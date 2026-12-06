@@ -2,6 +2,7 @@
 #include "camera.h"
 #include "update.h"
 #include "spu.h"
+#include "init.h"
 
 INCLUDE_ASM("asm/nonmatchings/update", func_800159C8);
 
@@ -159,7 +160,7 @@ void func_8001A910(void) {
     D_80067128 = 0;
     D_8006707C = 0;
     D_80066F34 = 0;
-    func_80013810(D_800682D8, D_80011110, D_80067714, D_80067710);
+    func_80013810(D_800682D8, D_80011110, wadHeader.unk2.size, wadHeader.unk2.offset);
     func_80050AAC();
 }
 

@@ -58,9 +58,9 @@ glabel func_titlescreen_and_loading_800739E0
     /* 29848 80073AAC 3C8C428C */  lw         $v0, %lo(D_80068C3C)($v0)
     /* 2984C 80073AB0 2130E600 */  addu       $a2, $a3, $a2
     /* 29850 80073AB4 C0100200 */  sll        $v0, $v0, 3
-    /* 29854 80073AB8 0680013C */  lui        $at, %hi(D_800679D8)
+    /* 29854 80073AB8 0680013C */  lui        $at, %hi(wadHeader + 0x300)
     /* 29858 80073ABC 21082200 */  addu       $at, $at, $v0
-    /* 2985C 80073AC0 D879278C */  lw         $a3, %lo(D_800679D8)($at)
+    /* 2985C 80073AC0 D879278C */  lw         $a3, %lo(wadHeader + 0x300)($at)
     /* 29860 80073AC4 00F8C624 */  addiu      $a2, $a2, -0x800
     /* 29864 80073AC8 044E000C */  jal        func_80013810
     /* 29868 80073ACC 0008E724 */   addiu     $a3, $a3, 0x800

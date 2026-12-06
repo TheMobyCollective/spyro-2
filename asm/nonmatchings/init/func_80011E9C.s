@@ -18,15 +18,15 @@ glabel func_80011E9C
     /* 26C8 80011EC8 00000000 */   nop
     /* 26CC 80011ECC 4947000C */  jal        func_80011D24
     /* 26D0 80011ED0 00000000 */   nop
-    /* 26D4 80011ED4 0680103C */  lui        $s0, %hi(D_800676E4)
-    /* 26D8 80011ED8 E4761026 */  addiu      $s0, $s0, %lo(D_800676E4)
+    /* 26D4 80011ED4 0680103C */  lui        $s0, %hi(wadHeader + 0xC)
+    /* 26D8 80011ED8 E4761026 */  addiu      $s0, $s0, %lo(wadHeader + 0xC)
     /* 26DC 80011EDC 0780043C */  lui        $a0, %hi(D_800682D8)
     /* 26E0 80011EE0 D882848C */  lw         $a0, %lo(D_800682D8)($a0)
     /* 26E4 80011EE4 0180053C */  lui        $a1, %hi(D_80011110)
     /* 26E8 80011EE8 1011A58C */  lw         $a1, %lo(D_80011110)($a1)
     /* 26EC 80011EEC 0000068E */  lw         $a2, 0x0($s0)
-    /* 26F0 80011EF0 0680073C */  lui        $a3, %hi(D_800676E0)
-    /* 26F4 80011EF4 E076E78C */  lw         $a3, %lo(D_800676E0)($a3)
+    /* 26F0 80011EF0 0680073C */  lui        $a3, %hi(wadHeader + 0x8)
+    /* 26F4 80011EF4 E076E78C */  lw         $a3, %lo(wadHeader + 0x8)($a3)
     /* 26F8 80011EF8 044E000C */  jal        func_80013810
     /* 26FC 80011EFC 00000000 */   nop
     /* 2700 80011F00 0000028E */  lw         $v0, 0x0($s0)

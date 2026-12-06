@@ -1,8 +1,8 @@
 #include "common.h"
 #include "str.h"
+#include "init.h"
 
 extern int D_80067118;
-extern int D_80067740;
 extern unsigned char *D_8006B29C; // ptr to CDLoadSync buffer
 
 // https://decomp.me/scratch/ExFe2
@@ -20,7 +20,7 @@ void func_guidebook_8006D5B4(int arg0, int arg1) {
         cdState.wadSector,
         *bufPtr,
         0xB800,
-        (D_80067118 * 0x19E000) + D_80067740 + (arg0 * 0xB800)
+        (D_80067118 * 0x19E000) + wadHeader.field_3 + (arg0 * 0xB800)
     );
 
     func_800557E4(0);

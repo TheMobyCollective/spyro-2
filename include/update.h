@@ -79,8 +79,6 @@ extern short D_800670E8;
 extern short D_800670EC;
 extern short D_80067128;
 extern int D_80067184;
-extern int D_80067710;
-extern int D_80067714;
 extern int D_800682D8;
 
 #endif

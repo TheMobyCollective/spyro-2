@@ -44,15 +44,15 @@ glabel func_8001D658
     /* DE98 8001D698 08004000 */  jr         $v0
     /* DE9C 8001D69C 00000000 */   nop
   .L8001D6A0:
-    /* DEA0 8001D6A0 0680103C */  lui        $s0, %hi(D_800676E4)
-    /* DEA4 8001D6A4 E4761026 */  addiu      $s0, $s0, %lo(D_800676E4)
+    /* DEA0 8001D6A0 0680103C */  lui        $s0, %hi(wadHeader + 0xC)
+    /* DEA4 8001D6A4 E4761026 */  addiu      $s0, $s0, %lo(wadHeader + 0xC)
     /* DEA8 8001D6A8 0780043C */  lui        $a0, %hi(D_800682D8)
     /* DEAC 8001D6AC D882848C */  lw         $a0, %lo(D_800682D8)($a0)
     /* DEB0 8001D6B0 0180053C */  lui        $a1, %hi(D_80011110)
     /* DEB4 8001D6B4 1011A58C */  lw         $a1, %lo(D_80011110)($a1)
     /* DEB8 8001D6B8 0000068E */  lw         $a2, 0x0($s0)
-    /* DEBC 8001D6BC 0680073C */  lui        $a3, %hi(D_800676E0)
-    /* DEC0 8001D6C0 E076E78C */  lw         $a3, %lo(D_800676E0)($a3)
+    /* DEBC 8001D6BC 0680073C */  lui        $a3, %hi(wadHeader + 0x8)
+    /* DEC0 8001D6C0 E076E78C */  lw         $a3, %lo(wadHeader + 0x8)($a3)
     /* DEC4 8001D6C4 464E000C */  jal        func_80013918
     /* DEC8 8001D6C8 00000000 */   nop
     /* DECC 8001D6CC 0000028E */  lw         $v0, 0x0($s0)
@@ -88,12 +88,12 @@ glabel func_8001D658
     /* DF38 8001D738 0780053C */  lui        $a1, %hi(D_8006B284)
     /* DF3C 8001D73C 84B2A58C */  lw         $a1, %lo(D_8006B284)($a1)
     /* DF40 8001D740 00110200 */  sll        $v0, $v0, 4
-    /* DF44 8001D744 0680013C */  lui        $at, %hi(D_8006774C)
+    /* DF44 8001D744 0680013C */  lui        $at, %hi(wadHeader + 0x74)
     /* DF48 8001D748 21082200 */  addu       $at, $at, $v0
-    /* DF4C 8001D74C 4C77268C */  lw         $a2, %lo(D_8006774C)($at)
-    /* DF50 8001D750 0680013C */  lui        $at, %hi(D_80067748)
+    /* DF4C 8001D74C 4C77268C */  lw         $a2, %lo(wadHeader + 0x74)($at)
+    /* DF50 8001D750 0680013C */  lui        $at, %hi(wadHeader + 0x70)
     /* DF54 8001D754 21082200 */  addu       $at, $at, $v0
-    /* DF58 8001D758 4877278C */  lw         $a3, %lo(D_80067748)($at)
+    /* DF58 8001D758 4877278C */  lw         $a3, %lo(wadHeader + 0x70)($at)
     /* DF5C 8001D75C 464E000C */  jal        func_80013918
     /* DF60 8001D760 00000000 */   nop
     /* DF64 8001D764 EE750008 */  j          .L8001D7B8

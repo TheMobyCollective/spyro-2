@@ -135,7 +135,7 @@
 - [x] func_80011D58
 - [x] func_80011D78
 - [x] func_80011DD4
-- [ ] func_80011E9C
+- [x] func_80011E9C
 - [x] func_80011F30
 
 <!-- loaders.c -->
