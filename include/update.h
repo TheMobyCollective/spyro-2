@@ -15,7 +15,7 @@ void func_80017164();                                  /* extern */
 void func_8001B3C8(int*, int, int);                          /* extern */
 extern int D_80066F68;
 extern int D_800670C8;
-extern int D_8006718C;
+extern int unsavedData;
 extern int D_80067414;
 
 extern int D_80066EEC;

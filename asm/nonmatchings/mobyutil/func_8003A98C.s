@@ -205,8 +205,8 @@ glabel func_8003A98C
     /* 2B46C 8003AC6C 8530010C */  jal        func_8004C214
     /* 2B470 8003AC70 01000524 */   addiu     $a1, $zero, 0x1
     /* 2B474 8003AC74 21200002 */  addu       $a0, $s0, $zero
-    /* 2B478 8003AC78 0680063C */  lui        $a2, %hi(D_8006718C)
-    /* 2B47C 8003AC7C 8C71C624 */  addiu      $a2, $a2, %lo(D_8006718C)
+    /* 2B478 8003AC78 0680063C */  lui        $a2, %hi(unsavedData)
+    /* 2B47C 8003AC7C 8C71C624 */  addiu      $a2, $a2, %lo(unsavedData)
     /* 2B480 8003AC80 8530010C */  jal        func_8004C214
     /* 2B484 8003AC84 01000524 */   addiu     $a1, $zero, 0x1
     /* 2B488 8003AC88 2BEB0008 */  j          .L8003ACAC

@@ -30,8 +30,8 @@ glabel func_8004C3D4
     /* 3CC30 8004C430 C3280300 */  sra        $a1, $v1, 3
     /* 3CC34 8004C434 1F00A530 */  andi       $a1, $a1, 0x1F
     /* 3CC38 8004C438 031A0300 */  sra        $v1, $v1, 8
-    /* 3CC3C 8004C43C 0680023C */  lui        $v0, %hi(D_80067190)
-    /* 3CC40 8004C440 90714224 */  addiu      $v0, $v0, %lo(D_80067190)
+    /* 3CC3C 8004C43C 0680023C */  lui        $v0, %hi(unsavedData + 0x04)
+    /* 3CC40 8004C440 90714224 */  addiu      $v0, $v0, %lo(unsavedData + 0x04)
     /* 3CC44 8004C444 80180300 */  sll        $v1, $v1, 2
     /* 3CC48 8004C448 21186200 */  addu       $v1, $v1, $v0
     /* 3CC4C 8004C44C 01000224 */  addiu      $v0, $zero, 0x1

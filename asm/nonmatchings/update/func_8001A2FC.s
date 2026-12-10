@@ -169,8 +169,8 @@ glabel func_8001A2FC
     /* AD14 8001A514 21280000 */  addu       $a1, $zero, $zero
     /* AD18 8001A518 F26C000C */  jal        func_8001B3C8
     /* AD1C 8001A51C 48020624 */   addiu     $a2, $zero, 0x248
-    /* AD20 8001A520 0680043C */  lui        $a0, %hi(D_8006718C)
-    /* AD24 8001A524 8C718424 */  addiu      $a0, $a0, %lo(D_8006718C)
+    /* AD20 8001A520 0680043C */  lui        $a0, %hi(unsavedData)
+    /* AD24 8001A524 8C718424 */  addiu      $a0, $a0, %lo(unsavedData)
     /* AD28 8001A528 21280000 */  addu       $a1, $zero, $zero
     /* AD2C 8001A52C F26C000C */  jal        func_8001B3C8
     /* AD30 8001A530 48020624 */   addiu     $a2, $zero, 0x248

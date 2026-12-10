@@ -17,8 +17,8 @@ glabel func_8004C0C8
     /* 3C8F0 8004C0F0 6C6F000C */  jal        VecCopy
     /* 3C8F4 8004C0F4 000053AE */   sw        $s3, 0x0($s2)
     /* 3C8F8 8004C0F8 34004426 */  addiu      $a0, $s2, 0x34
-    /* 3C8FC 8004C0FC 0680113C */  lui        $s1, %hi(D_800671C0)
-    /* 3C900 8004C100 C0713126 */  addiu      $s1, $s1, %lo(D_800671C0)
+    /* 3C8FC 8004C0FC 0680113C */  lui        $s1, %hi(unsavedData + 0x34)
+    /* 3C900 8004C100 C0713126 */  addiu      $s1, $s1, %lo(unsavedData + 0x34)
     /* 3C904 8004C104 21282002 */  addu       $a1, $s1, $zero
     /* 3C908 8004C108 0C000624 */  addiu      $a2, $zero, 0xC
     /* 3C90C 8004C10C 00811000 */  sll        $s0, $s0, 4
@@ -34,8 +34,8 @@ glabel func_8004C0C8
     /* 3C934 8004C134 00020624 */   addiu     $a2, $zero, 0x200
     /* 3C938 8004C138 04004426 */  addiu      $a0, $s2, 0x4
     /* 3C93C 8004C13C D0FF2526 */  addiu      $a1, $s1, -0x30
-    /* 3C940 8004C140 0680023C */  lui        $v0, %hi(D_800673CC)
-    /* 3C944 8004C144 CC73428C */  lw         $v0, %lo(D_800673CC)($v0)
+    /* 3C940 8004C140 0680023C */  lui        $v0, %hi(unsavedData + 0x240)
+    /* 3C944 8004C144 CC73428C */  lw         $v0, %lo(unsavedData + 0x240)($v0)
     /* 3C948 8004C148 20000624 */  addiu      $a2, $zero, 0x20
     /* 3C94C 8004C14C 036D000C */  jal        func_8001B40C
     /* 3C950 8004C150 400242AE */   sw        $v0, 0x240($s2)

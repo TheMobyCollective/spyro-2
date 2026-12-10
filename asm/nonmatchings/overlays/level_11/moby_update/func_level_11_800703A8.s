@@ -6545,8 +6545,8 @@ glabel func_level_11_800703A8
     /* F314A8 80075F0C 2A104300 */  slt        $v0, $v0, $v1
     /* F314AC 80075F10 07004010 */  beqz       $v0, .Llevel_11_80075F30
     /* F314B0 80075F14 00000000 */   nop
-    /* F314B4 80075F18 0680033C */  lui        $v1, %hi(D_800671C0)
-    /* F314B8 80075F1C C0716324 */  addiu      $v1, $v1, %lo(D_800671C0)
+    /* F314B4 80075F18 0680033C */  lui        $v1, %hi(unsavedData + 0x34)
+    /* F314B8 80075F1C C0716324 */  addiu      $v1, $v1, %lo(unsavedData + 0x34)
     /* F314BC 80075F20 0000628C */  lw         $v0, 0x0($v1)
     /* F314C0 80075F24 00000000 */  nop
     /* F314C4 80075F28 01004224 */  addiu      $v0, $v0, 0x1

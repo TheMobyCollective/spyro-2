@@ -33,7 +33,7 @@ void func_800171BC(void) {
     D_80066F68 = 0xFF;
     D_800670C8 = 1;
     func_8001B3C8(&D_80067414, 0, 0x248);
-    func_8001B3C8(&D_8006718C, 0, 0x248);
+    func_8001B3C8(&unsavedData, 0, 0x248);
 }
 
 INCLUDE_ASM("asm/nonmatchings/update", func_8001722C);
@@ -178,6 +178,7 @@ INCLUDE_ASM("asm/nonmatchings/update", func_8001AC40);
 
 INCLUDE_ASM("asm/nonmatchings/update", func_8001AF18);
 
+// https://decomp.me/scratch/yUF5A - 100%
 INCLUDE_ASM("asm/nonmatchings/update", func_8001B050);
 
 // https://decomp.me/scratch/uE60Z - 100%

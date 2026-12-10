@@ -23,8 +23,8 @@ glabel func_8001AC40
     /* B480 8001AC80 14748424 */  addiu      $a0, $a0, %lo(D_80067414)
     /* B484 8001AC84 F26C000C */  jal        func_8001B3C8
     /* B488 8001AC88 48020624 */   addiu     $a2, $zero, 0x248
-    /* B48C 8001AC8C 0680043C */  lui        $a0, %hi(D_8006718C)
-    /* B490 8001AC90 8C718424 */  addiu      $a0, $a0, %lo(D_8006718C)
+    /* B48C 8001AC8C 0680043C */  lui        $a0, %hi(unsavedData)
+    /* B490 8001AC90 8C718424 */  addiu      $a0, $a0, %lo(unsavedData)
     /* B494 8001AC94 21280000 */  addu       $a1, $zero, $zero
     /* B498 8001AC98 F26C000C */  jal        func_8001B3C8
     /* B49C 8001AC9C 48020624 */   addiu     $a2, $zero, 0x248

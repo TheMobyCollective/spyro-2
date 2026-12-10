@@ -7926,8 +7926,8 @@ glabel func_level_51_80071238
     /* 38DD878 800782DC 2A104300 */  slt        $v0, $v0, $v1
     /* 38DD87C 800782E0 07004010 */  beqz       $v0, .Llevel_51_80078300
     /* 38DD880 800782E4 00000000 */   nop
-    /* 38DD884 800782E8 0680033C */  lui        $v1, %hi(D_800671C0)
-    /* 38DD888 800782EC C0716324 */  addiu      $v1, $v1, %lo(D_800671C0)
+    /* 38DD884 800782E8 0680033C */  lui        $v1, %hi(unsavedData + 0x34)
+    /* 38DD888 800782EC C0716324 */  addiu      $v1, $v1, %lo(unsavedData + 0x34)
     /* 38DD88C 800782F0 0000628C */  lw         $v0, 0x0($v1)
     /* 38DD890 800782F4 00000000 */  nop
     /* 38DD894 800782F8 01004224 */  addiu      $v0, $v0, 0x1
@@ -16189,8 +16189,8 @@ glabel func_level_51_80071238
     /* 38E523C 8007FCA0 0780043C */  lui        $a0, %hi(D_8006ABF8)
     /* 38E5240 8007FCA4 F8AB8424 */  addiu      $a0, $a0, %lo(D_8006ABF8)
     /* 38E5244 8007FCA8 01000524 */  addiu      $a1, $zero, 0x1
-    /* 38E5248 8007FCAC 0680103C */  lui        $s0, %hi(D_8006718C)
-    /* 38E524C 8007FCB0 8C711026 */  addiu      $s0, $s0, %lo(D_8006718C)
+    /* 38E5248 8007FCAC 0680103C */  lui        $s0, %hi(unsavedData)
+    /* 38E524C 8007FCB0 8C711026 */  addiu      $s0, $s0, %lo(unsavedData)
     /* 38E5250 8007FCB4 01000E24 */  addiu      $t6, $zero, 0x1
     /* 38E5254 8007FCB8 00008EA0 */  sb         $t6, 0x0($a0)
     /* 38E5258 8007FCBC 01000E24 */  addiu      $t6, $zero, 0x1
@@ -16875,8 +16875,8 @@ glabel func_level_51_80071238
     /* 38E5C74 800806D8 01000E24 */   addiu     $t6, $zero, 0x1
     /* 38E5C78 800806DC 02004426 */  addiu      $a0, $s2, 0x2
     /* 38E5C7C 800806E0 01000524 */  addiu      $a1, $zero, 0x1
-    /* 38E5C80 800806E4 0680103C */  lui        $s0, %hi(D_8006718C)
-    /* 38E5C84 800806E8 8C711026 */  addiu      $s0, $s0, %lo(D_8006718C)
+    /* 38E5C80 800806E4 0680103C */  lui        $s0, %hi(unsavedData)
+    /* 38E5C84 800806E8 8C711026 */  addiu      $s0, $s0, %lo(unsavedData)
     /* 38E5C88 800806EC 21300002 */  addu       $a2, $s0, $zero
     /* 38E5C8C 800806F0 04000224 */  addiu      $v0, $zero, 0x4
     /* 38E5C90 800806F4 01000E24 */  addiu      $t6, $zero, 0x1

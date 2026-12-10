@@ -70,8 +70,8 @@ glabel func_8001AAA4
     /* B3A0 8001ABA0 48A223AC */  sw         $v1, %lo((g_Spyro + 0x258))($at)
     /* B3A4 8001ABA4 F26C000C */  jal        func_8001B3C8
     /* B3A8 8001ABA8 48020624 */   addiu     $a2, $zero, 0x248
-    /* B3AC 8001ABAC 0680043C */  lui        $a0, %hi(D_8006718C)
-    /* B3B0 8001ABB0 8C718424 */  addiu      $a0, $a0, %lo(D_8006718C)
+    /* B3AC 8001ABAC 0680043C */  lui        $a0, %hi(unsavedData)
+    /* B3B0 8001ABB0 8C718424 */  addiu      $a0, $a0, %lo(unsavedData)
     /* B3B4 8001ABB4 21280000 */  addu       $a1, $zero, $zero
     /* B3B8 8001ABB8 F26C000C */  jal        func_8001B3C8
     /* B3BC 8001ABBC 48020624 */   addiu     $a2, $zero, 0x248

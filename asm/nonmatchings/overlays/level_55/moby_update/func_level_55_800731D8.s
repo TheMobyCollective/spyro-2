@@ -5503,8 +5503,8 @@ glabel func_level_55_800731D8
     /* 3D286F0 80078154 00100524 */   addiu     $a1, $zero, 0x1000
     /* 3D286F4 80078158 21200002 */  addu       $a0, $s0, $zero
     /* 3D286F8 8007815C 01000524 */  addiu      $a1, $zero, 0x1
-    /* 3D286FC 80078160 0680103C */  lui        $s0, %hi(D_8006718C)
-    /* 3D28700 80078164 8C711026 */  addiu      $s0, $s0, %lo(D_8006718C)
+    /* 3D286FC 80078160 0680103C */  lui        $s0, %hi(unsavedData)
+    /* 3D28700 80078164 8C711026 */  addiu      $s0, $s0, %lo(unsavedData)
     /* 3D28704 80078168 21300002 */  addu       $a2, $s0, $zero
     /* 3D28708 8007816C 64014224 */  addiu      $v0, $v0, 0x164
     /* 3D2870C 80078170 01001124 */  addiu      $s1, $zero, 0x1
@@ -5575,8 +5575,8 @@ glabel func_level_55_800731D8
     /* 3D28808 8007826C 00100524 */   addiu     $a1, $zero, 0x1000
     /* 3D2880C 80078270 21200002 */  addu       $a0, $s0, $zero
     /* 3D28810 80078274 01000524 */  addiu      $a1, $zero, 0x1
-    /* 3D28814 80078278 0680113C */  lui        $s1, %hi(D_8006718C)
-    /* 3D28818 8007827C 8C713126 */  addiu      $s1, $s1, %lo(D_8006718C)
+    /* 3D28814 80078278 0680113C */  lui        $s1, %hi(unsavedData)
+    /* 3D28818 8007827C 8C713126 */  addiu      $s1, $s1, %lo(unsavedData)
     /* 3D2881C 80078280 21302002 */  addu       $a2, $s1, $zero
     /* 3D28820 80078284 64014224 */  addiu      $v0, $v0, 0x164
     /* 3D28824 80078288 A801A2AF */  sw         $v0, 0x1A8($sp)
@@ -5721,8 +5721,8 @@ glabel func_level_55_800731D8
     /* 3D28A2C 80078490 F8AB1026 */  addiu      $s0, $s0, %lo(D_8006ABF8)
     /* 3D28A30 80078494 21200002 */  addu       $a0, $s0, $zero
     /* 3D28A34 80078498 01000524 */  addiu      $a1, $zero, 0x1
-    /* 3D28A38 8007849C 0680113C */  lui        $s1, %hi(D_8006718C)
-    /* 3D28A3C 800784A0 8C713126 */  addiu      $s1, $s1, %lo(D_8006718C)
+    /* 3D28A38 8007849C 0680113C */  lui        $s1, %hi(unsavedData)
+    /* 3D28A3C 800784A0 8C713126 */  addiu      $s1, $s1, %lo(unsavedData)
     /* 3D28A40 800784A4 000000A2 */  sb         $zero, 0x0($s0)
     /* 3D28A44 800784A8 0780013C */  lui        $at, %hi(D_8006ABF9)
     /* 3D28A48 800784AC F9AB20A0 */  sb         $zero, %lo(D_8006ABF9)($at)

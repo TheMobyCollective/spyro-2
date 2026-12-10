@@ -224,11 +224,11 @@
 - [x] func_80012B58
 
 <!-- savepoint.c -->
-- [ ] func_8004C0C8
+- [x] func_8004C0C8
 - [x] func_8004C1AC
 - [ ] func_8004C214
 - [ ] func_8004C31C
-- [ ] func_8004C3D4
+- [x] func_8004C3D4
 
 <!-- spu.c -->
 - [x] func_80050648
