@@ -3,6 +3,8 @@
 
 #include "include_asm.h"
 #include <sys/types.h>
+//#include "libgte.h"
+//#include "libgpu.h"
 
 #define SUB_ANGLE(a, b, c) a = (b - c) & 0xFFF; \
 if(a > 0x800) a -= 0x1000
@@ -399,5 +401,13 @@ typedef struct {
     short unk1C;
     short unk1E;
 } Particle;
+
+// Requires libgpu and libgte but causes some warnings in spyroupdate when they're included. I am being lazy right now but the fix is just
+// to change some data types to MATRIX instead I think
+/*typedef struct {
+    DRAWENV m_DrawEnv; // 80069928
+    DISPENV m_DispEnv; // 80069984
+    void* dat_8006fc6c; // 80069998
+} DB;*/
 
 #endif

@@ -34,8 +34,8 @@ glabel func_8002AAFC
     /* 1B30C 8002AB0C 1400B1AF */  sw         $s1, 0x14($sp)
     /* 1B310 8002AB10 2B018210 */  beq        $a0, $v0, .L8002AFC0
     /* 1B314 8002AB14 1000B0AF */   sw        $s0, 0x10($sp)
-    /* 1B318 8002AB18 0680033C */  lui        $v1, %hi(D_800673E8)
-    /* 1B31C 8002AB1C E873638C */  lw         $v1, %lo(D_800673E8)($v1)
+    /* 1B318 8002AB18 0680033C */  lui        $v1, %hi(g_Environment+0x14)
+    /* 1B31C 8002AB1C E873638C */  lw         $v1, %lo(g_Environment+0x14)($v1)
     /* 1B320 8002AB20 80100400 */  sll        $v0, $a0, 2
     /* 1B324 8002AB24 21104300 */  addu       $v0, $v0, $v1
     /* 1B328 8002AB28 0000428C */  lw         $v0, 0x0($v0)

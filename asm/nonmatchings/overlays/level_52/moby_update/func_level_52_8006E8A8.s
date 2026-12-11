@@ -12987,8 +12987,8 @@ glabel func_level_52_8006E8A8
     /* 3B0D134 8007A398 0E004E14 */  bne        $v0, $t6, .Llevel_52_8007A3D4
     /* 3B0D138 8007A39C 0700E426 */   addiu     $a0, $s7, 0x7
     /* 3B0D13C 8007A3A0 0000028E */  lw         $v0, 0x0($s0)
-    /* 3B0D140 8007A3A4 0680033C */  lui        $v1, %hi(D_800673E8)
-    /* 3B0D144 8007A3A8 E873638C */  lw         $v1, %lo(D_800673E8)($v1)
+    /* 3B0D140 8007A3A4 0680033C */  lui        $v1, %hi(g_Environment+0x14)
+    /* 3B0D144 8007A3A8 E873638C */  lw         $v1, %lo(g_Environment+0x14)($v1)
     /* 3B0D148 8007A3AC 3F004230 */  andi       $v0, $v0, 0x3F
     /* 3B0D14C 8007A3B0 80100200 */  sll        $v0, $v0, 2
     /* 3B0D150 8007A3B4 21104300 */  addu       $v0, $v0, $v1

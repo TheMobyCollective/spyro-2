@@ -129,8 +129,8 @@ glabel func_titlescreen_and_loading_8006FA98
     /* 259D4 8006FC38 21180000 */  addu       $v1, $zero, $zero
     /* 259D8 8006FC3C 0680043C */  lui        $a0, %hi(D_800673EC)
     /* 259DC 8006FC40 EC738424 */  addiu      $a0, $a0, %lo(D_800673EC)
-    /* 259E0 8006FC44 0680013C */  lui        $at, %hi(D_800673E8)
-    /* 259E4 8006FC48 E87330AC */  sw         $s0, %lo(D_800673E8)($at)
+    /* 259E0 8006FC44 0680013C */  lui        $at, %hi(g_Environment+0x14)
+    /* 259E4 8006FC48 E87330AC */  sw         $s0, %lo(g_Environment+0x14)($at)
     /* 259E8 8006FC4C 0B004018 */  blez       $v0, .Ltitlescreen_and_loading_8006FC7C
     /* 259EC 8006FC50 000082AC */   sw        $v0, 0x0($a0)
   .Ltitlescreen_and_loading_8006FC54:

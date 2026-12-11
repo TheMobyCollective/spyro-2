@@ -14307,8 +14307,8 @@ glabel func_level_34_8006F8E0
     /* 27B9470 8007C6D4 0700C426 */   addiu     $a0, $s6, 0x7
     /* 27B9474 8007C6D8 0780023C */  lui        $v0, %hi(D_8006AB94)
     /* 27B9478 8007C6DC 94AB428C */  lw         $v0, %lo(D_8006AB94)($v0)
-    /* 27B947C 8007C6E0 0680033C */  lui        $v1, %hi(D_800673E8)
-    /* 27B9480 8007C6E4 E873638C */  lw         $v1, %lo(D_800673E8)($v1)
+    /* 27B947C 8007C6E0 0680033C */  lui        $v1, %hi(g_Environment+0x14)
+    /* 27B9480 8007C6E4 E873638C */  lw         $v1, %lo(g_Environment+0x14)($v1)
     /* 27B9484 8007C6E8 3F004230 */  andi       $v0, $v0, 0x3F
     /* 27B9488 8007C6EC 80100200 */  sll        $v0, $v0, 2
     /* 27B948C 8007C6F0 21104300 */  addu       $v0, $v0, $v1
@@ -18092,8 +18092,8 @@ glabel func_level_34_8006F8E0
     /* 27BCBEC 8007FE50 20034010 */  beqz       $v0, .Llevel_34_80080AD4
     /* 27BCBF0 8007FE54 00000000 */   nop
     /* 27BCBF4 8007FE58 0000028E */  lw         $v0, 0x0($s0)
-    /* 27BCBF8 8007FE5C 0680033C */  lui        $v1, %hi(D_800673E8)
-    /* 27BCBFC 8007FE60 E873638C */  lw         $v1, %lo(D_800673E8)($v1)
+    /* 27BCBF8 8007FE5C 0680033C */  lui        $v1, %hi(g_Environment+0x14)
+    /* 27BCBFC 8007FE60 E873638C */  lw         $v1, %lo(g_Environment+0x14)($v1)
     /* 27BCC00 8007FE64 80100200 */  sll        $v0, $v0, 2
     /* 27BCC04 8007FE68 21104300 */  addu       $v0, $v0, $v1
     /* 27BCC08 8007FE6C 0400428C */  lw         $v0, 0x4($v0)
@@ -18106,8 +18106,8 @@ glabel func_level_34_8006F8E0
     /* 27BCC1C 8007FE80 4800AFA2 */   sb        $t7, 0x48($s5)
   .Llevel_34_8007FE84:
     /* 27BCC20 8007FE84 0000028E */  lw         $v0, 0x0($s0)
-    /* 27BCC24 8007FE88 0680033C */  lui        $v1, %hi(D_800673E8)
-    /* 27BCC28 8007FE8C E873638C */  lw         $v1, %lo(D_800673E8)($v1)
+    /* 27BCC24 8007FE88 0680033C */  lui        $v1, %hi(g_Environment+0x14)
+    /* 27BCC28 8007FE8C E873638C */  lw         $v1, %lo(g_Environment+0x14)($v1)
     /* 27BCC2C 8007FE90 80100200 */  sll        $v0, $v0, 2
     /* 27BCC30 8007FE94 21104300 */  addu       $v0, $v0, $v1
     /* 27BCC34 8007FE98 0400478C */  lw         $a3, 0x4($v0)

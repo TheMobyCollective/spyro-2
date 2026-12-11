@@ -1,6 +1,8 @@
 #ifndef __DRAW_H
 #define __DRAW_H
 
+#include "common.h"
+
 extern void func_800155A0(int);                                 /* extern */
 extern void func_8004D104(int);                                 /* extern */
 extern void func_80052B88();                                  /* extern */
@@ -52,5 +54,13 @@ extern int D_80066F90;
 void func_titlescreen_and_loading_80070EEC();
 
 void func_titlescreen_and_loading_80072B90();
+
+typedef struct {
+    int unk0;   // 0x0
+    int unk4;   // 0x4
+    Colour m_BackgroundColor;   // 0x8
+    void* unkC; // layout Skybox 0xC
+} Cyclorama;
+extern Cyclorama g_Cyclorama; // 0x800681B8
 
 #endif

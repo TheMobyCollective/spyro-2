@@ -5399,8 +5399,8 @@ glabel func_level_25_80072890
     /* 1BCFBD0 80077634 0E004E14 */  bne        $v0, $t6, .Llevel_25_80077670
     /* 1BCFBD4 80077638 0700E426 */   addiu     $a0, $s7, 0x7
     /* 1BCFBD8 8007763C 0000028E */  lw         $v0, 0x0($s0)
-    /* 1BCFBDC 80077640 0680033C */  lui        $v1, %hi(D_800673E8)
-    /* 1BCFBE0 80077644 E873638C */  lw         $v1, %lo(D_800673E8)($v1)
+    /* 1BCFBDC 80077640 0680033C */  lui        $v1, %hi(g_Environment+0x14)
+    /* 1BCFBE0 80077644 E873638C */  lw         $v1, %lo(g_Environment+0x14)($v1)
     /* 1BCFBE4 80077648 3F004230 */  andi       $v0, $v0, 0x3F
     /* 1BCFBE8 8007764C 80100200 */  sll        $v0, $v0, 2
     /* 1BCFBEC 80077650 21104300 */  addu       $v0, $v0, $v1

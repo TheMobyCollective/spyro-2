@@ -255,7 +255,7 @@
 - [x] func_8002A78C
 - [x] func_8002AAFC
 - [x] func_8002AFDC
-- [ ] func_8002B078
+- [x] func_8002B078
 - [x] func_8002B0B8
 - [x] func_8002B228
 - [ ] func_8002B36C
@@ -281,7 +281,7 @@
 - [x] func_8002E00C
 - [x] func_8002E2BC
 - [x] func_8002E304
-- [ ] func_8002E3F8
+- [x] func_8002E3F8
 - [ ] func_8002E440
 - [ ] func_8002E568
 - [x] func_8002E64C

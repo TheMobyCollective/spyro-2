@@ -14682,8 +14682,8 @@ glabel func_level_23_80071408
     /* 19BC444 8007E6A8 0E004E14 */  bne        $v0, $t6, .Llevel_23_8007E6E4
     /* 19BC448 8007E6AC 0700E426 */   addiu     $a0, $s7, 0x7
     /* 19BC44C 8007E6B0 0000028E */  lw         $v0, 0x0($s0)
-    /* 19BC450 8007E6B4 0680033C */  lui        $v1, %hi(D_800673E8)
-    /* 19BC454 8007E6B8 E873638C */  lw         $v1, %lo(D_800673E8)($v1)
+    /* 19BC450 8007E6B4 0680033C */  lui        $v1, %hi(g_Environment+0x14)
+    /* 19BC454 8007E6B8 E873638C */  lw         $v1, %lo(g_Environment+0x14)($v1)
     /* 19BC458 8007E6BC 3F004230 */  andi       $v0, $v0, 0x3F
     /* 19BC45C 8007E6C0 80100200 */  sll        $v0, $v0, 2
     /* 19BC460 8007E6C4 21104300 */  addu       $v0, $v0, $v1

@@ -446,7 +446,7 @@ int func_8002AAFC(int commandIndex, int mode) {
         return 0;
     }
 
-    commandEntry = D_800673E8[commandIndex];
+    commandEntry = &g_Environment.m_SurfaceData[commandIndex]->m_Type;
     commandType = commandEntry[0];
     commandData = (int *)(commandEntry + 4);
 
@@ -746,7 +746,17 @@ int func_8002AFDC(SHORTMATRIX *rotationMatrix, Vector3D *point1, Vector3D *point
 }
 
 // https://decomp.me/scratch/FRUhP
-INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002B078);
+//INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002B078);
+
+int func_8002B078(int surfaceFlags) {
+    int idx = surfaceFlags & 0x3F;
+
+    // Flags are 0x3F when not touching a special surface
+    if (idx == 0x3F) return -1;
+
+    return g_Environment.m_SurfaceData[idx]->m_Type;
+}
+
 
 // https://decomp.me/scratch/ksfn1
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002B0B8);
@@ -2310,7 +2320,15 @@ void func_8002E304(void) {
 }
 
 // https://decomp.me/scratch/oeHZZ
-INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002E3F8);
+//INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002E3F8);
+
+void func_8002E3F8(int arg0) {
+    if (g_Spyro.m_0x1C >= 16) {
+        g_Spyro.m_0x1F8 = D_80062868[g_Spyro.m_0x1C];
+        g_Spyro.m_0x1C = g_Spyro.m_0x1F8 >> 4;
+    }
+    g_Spyro.m_0x1F4 = arg0;
+}
 
 // https://decomp.me/scratch/vYysm
 INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002E440);
@@ -3604,7 +3622,7 @@ void func_80032AB4(void) {
         currentStatePtr = &D_8006AB94;
 
         if (func_8002B078(*currentStatePtr) == 3) {
-            stateEntry = D_800673E8[*currentStatePtr & 0x3F];
+            stateEntry = &g_Environment.m_SurfaceData[*currentStatePtr & 0x3F]->m_Type;
             *(int *)(stateEntry + 4) |= collisionFlags;
         }
     }

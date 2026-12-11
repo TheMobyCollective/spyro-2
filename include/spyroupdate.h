@@ -1,6 +1,32 @@
 #ifndef __SPYROUPDATE_H
 #define __SPYROUPDATE_H
 
+typedef struct {
+    char m_Type; // func_80040954 returns the byte at the start of unk0, so this is probably the surface type
+    // 1: Lava; 2: Supercharge; 4: Ice; 6: Portal
+    char unk1, unk2, unk3;
+    int unk4; // depends on the surface as to whether there's any additional data
+} SpecialSurface;
+
+typedef struct {
+    int unk0; // 0x0
+    int unk4; // 0x4
+    int unk8; // 0x8
+    int unkC; // 0xC
+    int unk10; // 0x10
+    SpecialSurface** m_SurfaceData; // points to array of surface param ptrs  0x14
+    int unk18; // 0x18
+    int unk1C; // 0x1C
+    int* unk20; // TextureComponent*?  0x20
+    int unk24; // 0x24
+    void* unk28; // CollisionHeader*? 0x28
+    int unk2C; // 0x2C
+    int unk30; // 0x30
+    int unk34; // 0x34
+    int unk38; // 0x38
+    int unk3C; // 0x3C
+} Environment;
+
 extern int D_800601B4[32];
 extern int D_80060234[32];
 extern unsigned char D_800602B4[32][4];
@@ -78,5 +104,7 @@ extern int D_8006AB94;
 extern int D_8006AB9C;
 extern int D_8006ABA0;
 extern int D_8006ABA4;
+
+extern Environment g_Environment; //D_800673D4
 
 #endif

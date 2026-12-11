@@ -13,6 +13,7 @@ dlabel unsavedData
 
 nonmatching D_800673D4, 0x4
 
+dlabel g_Environment
 dlabel D_800673D4
     /* 800673D4 */ .space 0x04
 
@@ -463,6 +464,7 @@ dlabel D_80068078
 
 nonmatching D_800681B8, 0x4
 
+dlabel g_Cyclorama
 dlabel D_800681B8
     /* 800681B8 */ .space 0x04
 
@@ -1311,6 +1313,7 @@ dlabel D_80069924
 
 nonmatching D_80069928, 0x8
 
+dlabel g_DB
 dlabel D_80069928
     /* 80069928 */ .space 0x08
 
