@@ -6,10 +6,9 @@ INCLUDE_ASM("asm/nonmatchings/overlays/level_50/spyro", func_level_50_8006D898);
 INCLUDE_ASM("asm/nonmatchings/overlays/level_50/spyro", func_level_50_8006EAD8);
 
 // https://decomp.me/scratch/RrhFT
-//INCLUDE_ASM("asm/nonmatchings/overlays/level_50/spyro", func_level_50_8006EE50);
-
-int func_80050720(unsigned char, int, int);                        /* extern */
+// //INCLUDE_ASM("asm/nonmatchings/overlays/level_50/spyro", func_level_50_8006EE50);
 void func_80050C64(int, int);                            /* extern */
+
 extern SoundTable* g_SoundTablePtr;
 
 void func_level_50_8006EE50(void) {

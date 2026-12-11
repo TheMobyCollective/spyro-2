@@ -191,7 +191,7 @@ INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80039678);
 //INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003986C);
 
 void func_8003986C(Moby* arg0) {
-    arg0->position.z = func_800381EC() + arg0->distanceToGround;
+    arg0->position.z = func_800381EC(arg0) + arg0->distanceToGround;
     func_80041A8C(arg0);
     func_80041AB8(arg0);
 }

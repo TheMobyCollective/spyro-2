@@ -21,7 +21,7 @@ void func_80011B3C(void) { //InitCdAndWad
     func_800582A4(&func_8001379C); //CdReadCallback
     D_800682D8 = 0x1F4; //cdState.wadSector
     func_80013810(0x1F4, D_80011110, 0x800, 0); //CDLoadSync
-    func_8001B40C(&wadHeader, D_80011110, 0x628); //fMemcpy
+    func_8001B40C((int*)&wadHeader, (int*)D_80011110, 0x628); //fMemcpy
 }
 
 // Graphics init
@@ -107,8 +107,8 @@ void func_80011DD4(void) {
     D_8006B29C = temp_v0 + 0xFFFE4000;
     D_80069998 = temp_v0 + 0xFFFE4000;
     D_80069A0C = temp_v0;
-    func_8001B3C8(temp_a0, 0, 8);
-    func_8001B3C8(D_8006B2A8, 0, 0x2C00);
+    func_8001B3C8((int*)temp_a0, 0, 8);
+    func_8001B3C8((int*)D_8006B2A8, 0, 0x2C00);
     D_80067000 = D_8006B2A4;
     D_80066FFC = D_8006B2A8;
 }

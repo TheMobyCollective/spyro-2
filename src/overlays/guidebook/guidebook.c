@@ -3,7 +3,6 @@
 #include "init.h"
 
 extern int D_80067118;
-extern unsigned char *D_8006B29C; // ptr to CDLoadSync buffer
 
 // https://decomp.me/scratch/ExFe2
 //INCLUDE_ASM("asm/nonmatchings/overlays/guidebook/guidebook", func_guidebook_8006D5B4);
@@ -13,12 +12,12 @@ void func_guidebook_8006D5B4(int arg0, int arg1) {
     unsigned char **bufPtr;
 
     func_800557E4(0);
-    bufPtr = &D_8006B29C;
+    (int)bufPtr = &D_8006B29C;
 
     // call CDLoadSync
     func_80013810(
         cdState.wadSector,
-        *bufPtr,
+        (int)*bufPtr,
         0xB800,
         (D_80067118 * 0x19E000) + wadHeader.field_3 + (arg0 * 0xB800)
     );

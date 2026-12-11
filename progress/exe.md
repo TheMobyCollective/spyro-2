@@ -227,7 +227,7 @@
 - [x] func_8004C0C8
 - [x] func_8004C1AC
 - [ ] func_8004C214
-- [ ] func_8004C31C
+- [x] func_8004C31C
 - [x] func_8004C3D4
 
 <!-- spu.c -->

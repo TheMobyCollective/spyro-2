@@ -1179,11 +1179,11 @@ void func_8001F1FC(CameraPosition* arg0) {
 
 void func_8001F24C(Vector3D* arg0, int* arg1) {
     if (g_Camera.m_CameraMode != 9) {
-        func_8001ECCC(&g_Camera.m_0x190, &g_Camera.m_CameraPositions, 0);
+        func_8001ECCC(&g_Camera.m_0x190, &g_Camera.m_CameraPositions[0], 0);
     }
     g_Camera.m_RequestedCameraMode = 9;
     VecCopy(&g_Camera.m_0x184, arg1);
-    func_8001EE18(&g_Camera.m_0x170, arg0, arg1);
+    func_8001EE18(&g_Camera.m_0x170.pos, arg0, arg1);
     g_Camera.m_0x170.yaw = 0;
     g_Camera.m_0x170.pitch = 0;
 }
@@ -1317,7 +1317,7 @@ void func_8001F4A4(int arg0, int arg1) {
         func_8001ECCC(&g_Camera.m_0x190, &g_Camera.m_CameraPositions[0], 0);
     }
     g_Camera.m_RequestedCameraMode = 0xA;
-    g_Camera.m_MotionTable = arg0;
+    (int*)g_Camera.m_MotionTable = (int*)arg0;
     g_Camera.m_MotionSampleIndex = 0;
     g_Camera.m_MotionFlags = arg1;
 }
@@ -2276,7 +2276,7 @@ int func_8001FA58(void)
 
             func_8001ED20(
                 &g_Camera.m_0x70,
-                &g_Camera.m_CameraPositions[2],
+                &g_Camera.m_CameraPositions[2].pos,
                 &g_Camera.m_0x60
             );
 
@@ -2802,7 +2802,7 @@ int func_8001FA58(void)
 
             func_8001ED20(
                 &g_Camera.m_0x70,
-                &g_Camera.m_CameraPositions[2],
+                &g_Camera.m_CameraPositions[2].pos,
                 &g_Camera.m_0x60
             );
 
@@ -3247,7 +3247,7 @@ void func_800216D8(int mode)
 
             func_8001ED20(
                 &candidatePosition,
-                &g_Camera.m_CameraPositions[1],
+                &g_Camera.m_CameraPositions[1].pos,
                 &pathOffset
             );
 
