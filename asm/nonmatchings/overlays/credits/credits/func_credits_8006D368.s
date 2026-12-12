@@ -102,25 +102,25 @@ glabel func_credits_8006D368
     /* 2EDA6C 8006D4D0 0680013C */  lui        $at, %hi(D_800673E0)
     /* 2EDA70 8006D4D4 E07322AC */  sw         $v0, %lo(D_800673E0)($at)
   .Lcredits_8006D4D8:
-    /* 2EDA74 8006D4D8 0780033C */  lui        $v1, %hi(D_800681C4)
-    /* 2EDA78 8006D4DC C4816324 */  addiu      $v1, $v1, %lo(D_800681C4)
+    /* 2EDA74 8006D4D8 0780033C */  lui        $v1, %hi(g_Cyclorama + 0xC)
+    /* 2EDA78 8006D4DC C4816324 */  addiu      $v1, $v1, %lo(g_Cyclorama + 0xC)
     /* 2EDA7C 8006D4E0 04000226 */  addiu      $v0, $s0, 0x4
     /* 2EDA80 8006D4E4 000062AC */  sw         $v0, 0x0($v1)
     /* 2EDA84 8006D4E8 04000292 */  lbu        $v0, 0x4($s0)
-    /* 2EDA88 8006D4EC 0780013C */  lui        $at, %hi(D_800681C0)
-    /* 2EDA8C 8006D4F0 C08122A0 */  sb         $v0, %lo(D_800681C0)($at)
+    /* 2EDA88 8006D4EC 0780013C */  lui        $at, %hi(g_Cyclorama + 0x8)
+    /* 2EDA8C 8006D4F0 C08122A0 */  sb         $v0, %lo(g_Cyclorama + 0x8)($at)
     /* 2EDA90 8006D4F4 05000292 */  lbu        $v0, 0x5($s0)
-    /* 2EDA94 8006D4F8 0780013C */  lui        $at, %hi(D_800681C1)
-    /* 2EDA98 8006D4FC C18122A0 */  sb         $v0, %lo(D_800681C1)($at)
+    /* 2EDA94 8006D4F8 0780013C */  lui        $at, %hi(g_Cyclorama + 0x9)
+    /* 2EDA98 8006D4FC C18122A0 */  sb         $v0, %lo(g_Cyclorama + 0x9)($at)
     /* 2EDA9C 8006D500 06000292 */  lbu        $v0, 0x6($s0)
     /* 2EDAA0 8006D504 0C000426 */  addiu      $a0, $s0, 0xC
-    /* 2EDAA4 8006D508 0780013C */  lui        $at, %hi(D_800681C2)
-    /* 2EDAA8 8006D50C C28122A0 */  sb         $v0, %lo(D_800681C2)($at)
+    /* 2EDAA4 8006D508 0780013C */  lui        $at, %hi(g_Cyclorama + 0xA)
+    /* 2EDAA8 8006D50C C28122A0 */  sb         $v0, %lo(g_Cyclorama + 0xA)($at)
     /* 2EDAAC 8006D510 0800028E */  lw         $v0, 0x8($s0)
-    /* 2EDAB0 8006D514 0780013C */  lui        $at, %hi(D_800681BC)
-    /* 2EDAB4 8006D518 BC8124AC */  sw         $a0, %lo(D_800681BC)($at)
-    /* 2EDAB8 8006D51C 0780013C */  lui        $at, %hi(D_800681B8)
-    /* 2EDABC 8006D520 B88122AC */  sw         $v0, %lo(D_800681B8)($at)
+    /* 2EDAB0 8006D514 0780013C */  lui        $at, %hi(g_Cyclorama + 0x4)
+    /* 2EDAB4 8006D518 BC8124AC */  sw         $a0, %lo(g_Cyclorama + 0x4)($at)
+    /* 2EDAB8 8006D51C 0780013C */  lui        $at, %hi(g_Cyclorama)
+    /* 2EDABC 8006D520 B88122AC */  sw         $v0, %lo(g_Cyclorama)($at)
     /* 2EDAC0 8006D524 0C004018 */  blez       $v0, .Lcredits_8006D558
     /* 2EDAC4 8006D528 21280000 */   addu      $a1, $zero, $zero
     /* 2EDAC8 8006D52C 21306000 */  addu       $a2, $v1, $zero

@@ -2594,8 +2594,8 @@ glabel func_80044504
     /* 365BC 80045DBC 00000000 */  nop
     /* 365C0 80045DC0 00166320 */  addi       $v1, $v1, 0x1600 /* handwritten instruction */
     /* 365C4 80045DC4 00007920 */  addi       $t9, $v1, 0x0 /* handwritten instruction */
-    /* 365C8 80045DC8 0780083C */  lui        $t0, %hi(D_800681B8)
-    /* 365CC 80045DCC B8810825 */  addiu      $t0, $t0, %lo(D_800681B8)
+    /* 365C8 80045DC8 0780083C */  lui        $t0, %hi(g_Cyclorama)
+    /* 365CC 80045DCC B8810825 */  addiu      $t0, $t0, %lo(g_Cyclorama)
     /* 365D0 80045DD0 0800088D */  lw         $t0, 0x8($t0)
     /* 365D4 80045DD4 0100E293 */  lbu        $v0, 0x1($ra)
     /* 365D8 80045DD8 00310800 */  sll        $a2, $t0, 4
@@ -4992,8 +4992,8 @@ glabel func_80046FD8
     /* 38850 80048050 00000000 */  nop
     /* 38854 80048054 00166320 */  addi       $v1, $v1, 0x1600 /* handwritten instruction */
     /* 38858 80048058 00007920 */  addi       $t9, $v1, 0x0 /* handwritten instruction */
-    /* 3885C 8004805C 0780083C */  lui        $t0, %hi(D_800681B8)
-    /* 38860 80048060 B8810825 */  addiu      $t0, $t0, %lo(D_800681B8)
+    /* 3885C 8004805C 0780083C */  lui        $t0, %hi(g_Cyclorama)
+    /* 38860 80048060 B8810825 */  addiu      $t0, $t0, %lo(g_Cyclorama)
     /* 38864 80048064 0800088D */  lw         $t0, 0x8($t0)
     /* 38868 80048068 80101400 */  sll        $v0, $s4, 2
     /* 3886C 8004806C 00310800 */  sll        $a2, $t0, 4

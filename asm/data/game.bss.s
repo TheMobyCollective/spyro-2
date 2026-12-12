@@ -462,36 +462,10 @@ nonmatching D_80068078, 0x140
 dlabel D_80068078
     /* 80068078 */ .space 0x140
 
-nonmatching D_800681B8, 0x4
+nonmatching g_Cyclorama, 0x10
 
 dlabel g_Cyclorama
-dlabel D_800681B8
-    /* 800681B8 */ .space 0x04
-
-nonmatching D_800681BC, 0x4
-
-dlabel D_800681BC
-    /* 800681BC */ .space 0x04
-
-nonmatching D_800681C0, 0x1
-
-dlabel D_800681C0
-    /* 800681C0 */ .space 0x01
-
-nonmatching D_800681C1, 0x1
-
-dlabel D_800681C1
-    /* 800681C1 */ .space 0x01
-
-nonmatching D_800681C2, 0x2
-
-dlabel D_800681C2
-    /* 800681C2 */ .space 0x02
-
-nonmatching D_800681C4, 0x4
-
-dlabel D_800681C4
-    /* 800681C4 */ .space 0x04
+    /* 800681B8 */ .space 0x10
 
 nonmatching D_800681C8, 0xC
 

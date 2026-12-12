@@ -208,8 +208,8 @@ glabel func_titlescreen_and_loading_8006FA98
     /* 25AFC 8006FD60 00000000 */  nop
     /* 25B00 8006FD64 21802202 */  addu       $s0, $s1, $v0
     /* 25B04 8006FD68 04000226 */  addiu      $v0, $s0, 0x4
-    /* 25B08 8006FD6C 0780013C */  lui        $at, %hi(D_800681C4)
-    /* 25B0C 8006FD70 C48122AC */  sw         $v0, %lo(D_800681C4)($at)
+    /* 25B08 8006FD6C 0780013C */  lui        $at, %hi(g_Cyclorama + 0xC)
+    /* 25B0C 8006FD70 C48122AC */  sw         $v0, %lo(g_Cyclorama + 0xC)($at)
     /* 25B10 8006FD74 0000028E */  lw         $v0, 0x0($s0)
   alabel D_titlescreen_and_loading_8006FD78
     /* 25B14 8006FD78 00000000 */  nop

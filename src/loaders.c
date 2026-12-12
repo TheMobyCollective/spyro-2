@@ -8,7 +8,7 @@ INCLUDE_ASM("asm/nonmatchings/loaders", func_8001C454);
 
 INCLUDE_ASM("asm/nonmatchings/loaders", func_8001C510);
 
-// https://decomp.me/scratch/mScRG
+// https://decomp.me/scratch/OOxKh
 INCLUDE_ASM("asm/nonmatchings/loaders", func_8001C5EC);
 
 // https://decomp.me/scratch/GqnCG

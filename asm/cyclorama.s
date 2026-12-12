@@ -43,8 +43,8 @@ glabel func_80029170
     /* 199E4 800291E4 0028C048 */  ctc2       $zero, $5 /* handwritten instruction */
     /* 199E8 800291E8 0030C048 */  ctc2       $zero, $6 /* handwritten instruction */
     /* 199EC 800291EC 0038C048 */  ctc2       $zero, $7 /* handwritten instruction */
-    /* 199F0 800291F0 0780013C */  lui        $at, %hi(D_800681B8)
-    /* 199F4 800291F4 B8812124 */  addiu      $at, $at, %lo(D_800681B8)
+    /* 199F0 800291F0 0780013C */  lui        $at, %hi(g_Cyclorama)
+    /* 199F4 800291F4 B8812124 */  addiu      $at, $at, %lo(g_Cyclorama)
     /* 199F8 800291F8 00003F8C */  lw         $ra, 0x0($at)
     /* 199FC 800291FC 04003D8C */  lw         $sp, 0x4($at)
     /* 19A00 80029200 801F1E3C */  lui        $fp, (0x1F8003C0 >> 16)
