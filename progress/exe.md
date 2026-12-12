@@ -146,7 +146,7 @@
 - [ ] func_8001C734
 - [x] func_8001D5FC
 - [ ] func_8001D658
-- [ ] func_8001D7E8
+- [x] func_8001D7E8
 
 <!-- main.c -->
 - [x] func_80011ADC

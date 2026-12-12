@@ -1,6 +1,8 @@
 #include "common.h"
 #include "spu.h"
 #include "loaders.h"
+#include "str.h"
+#include "init.h"
 
 INCLUDE_ASM("asm/nonmatchings/loaders", func_8001C454);
 
@@ -52,4 +54,14 @@ void func_8001D5FC(char* pData, int pPatchAddressesInTable) {
 INCLUDE_ASM("asm/nonmatchings/loaders", func_8001D658);
 
 // https://decomp.me/scratch/JWJrT
-INCLUDE_ASM("asm/nonmatchings/loaders", func_8001D7E8);
+//INCLUDE_ASM("asm/nonmatchings/loaders", func_8001D7E8);
+
+void func_8001D7E8(void) {
+    func_80013810(cdState.wadSector, 0x801AE800, wadHeader.spyroMdls.size, wadHeader.spyroMdls.offset);
+
+    loadingData.D_8006B2AC = (int*)(0x801FF800 - *(int*)0x801AE800); // D_801AE800
+    func_8001B460(loadingData.D_8006B2AC, 0x801AF000, *(int*)0x801AE800); // D_801AE800
+
+    func_8001C510(((int)loadingData.D_8006B2AC + *(int*)0x801AE804) - 0x800); // D_801AE804
+    func_80011DD4();
+}

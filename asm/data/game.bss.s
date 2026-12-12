@@ -1929,6 +1929,7 @@ dlabel D_8006B27F
 
 nonmatching D_8006B284, 0x4
 
+dlabel loadingData
 dlabel D_8006B284
     /* 8006B284 */ .space 0x04
 
