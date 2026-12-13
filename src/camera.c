@@ -1,5 +1,6 @@
 #include "common.h"
 #include "camera.h"
+#include "pad.h"
 
 // https://decomp.me/scratch/Y1tDj
 //INCLUDE_ASM("asm/nonmatchings/camera", func_8001D87C);
@@ -1112,14 +1113,14 @@ void func_8001F020(int arg0) {
         g_Camera.m_0x154 = 3;
     }
     if (g_Spyro.m_0x240 == 0) {
-        if (D_800683A0 & 0xA) {
-            if (!(D_800683A0 & 5)) {
+        if (g_Pad.state.held & 0xA) {
+            if (!(g_Pad.state.held & 5)) {
                 g_Camera.m_CameraAzimuthOverride = arg0;
                 g_Camera.m_0x154 = 1;
             }
         }
-        if (D_800683A0 & 5) {
-            if (!(D_800683A0 & 0xA)) {
+        if (g_Pad.state.held & 5) {
+            if (!(g_Pad.state.held & 0xA)) {
                 g_Camera.m_CameraAzimuthOverride = (int) -arg0;
                 g_Camera.m_0x154 = 1;
             }
@@ -1504,12 +1505,12 @@ void func_8001F814(void) {
     func_8002B4E4(input, 0);
 
     // Apply only the first matching camera-control flag.
-    if (D_800683A0 & 0x8) {
+    if (g_Pad.state.held & 0x8) {
         setting->pos.radius -= input[1] >> 2;
-    } else if (D_800683A0 & 0x4) {
+    } else if (g_Pad.state.held & 0x4) {
         setting->pitch -= input[0] >> 3;
         setting->yaw += input[1] >> 3;
-    } else if (D_800683A0 & 0x40) {
+    } else if (g_Pad.state.held & 0x40) {
         setting->pos.azimuth += input[0] >> 3;
         setting->pos.elevation += input[1] >> 3;
     }
@@ -1632,8 +1633,8 @@ int func_8001FA58(void)
                     g_Camera.m_CameraPositions[0].pos.azimuth
                 ) < 0x280 &&
                 (
-                    (D_800683A0 & 0xA) == 0 ||
-                    (D_800683A0 & 0x5) == 0
+                    (g_Pad.state.held & 0xA) == 0 ||
+                    (g_Pad.state.held & 0x5) == 0
                 )) {
                 func_8001ECCC(
                     &g_Camera.m_CameraPositions[1],
@@ -2990,7 +2991,7 @@ void func_800216D8(int mode)
                    g_Camera.unk_0x5C != 0) {
             mode = 0;
         } else {
-            cameraFlags = D_800683A0;
+            cameraFlags = g_Pad.state.held;
 
             if ((cameraFlags & 0xA) != 0 &&
                 (cameraFlags & 0x5) != 0) {
@@ -3340,15 +3341,15 @@ void func_80021DC0(void) {
             return;
         }
 
-        if ((D_800683A0 & 0x10) != 0 &&
+        if ((g_Pad.state.held & 0x10) != 0 &&
             g_Spyro.m_0x1C1 != 0) {
             func_800216D8(7);
             return;
         }
 
-        if ((D_800683A4 & 0xF) != 0) {
-            if ((D_800683A0 & 0xA) != 0 &&
-                (D_800683A0 & 0x5) != 0 &&
+        if ((g_Pad.state.pressed & 0xF) != 0) {
+            if ((g_Pad.state.held & 0xA) != 0 &&
+                (g_Pad.state.held & 0x5) != 0 &&
                 g_Spyro.m_0x240 == 0) {
                 func_800216D8(8);
                 return;
@@ -3399,15 +3400,15 @@ void func_80021DC0(void) {
             return;
         }
 
-        if ((D_800683A0 & 0x10) != 0 &&
+        if ((g_Pad.state.held & 0x10) != 0 &&
             g_Spyro.m_0x1C1 != 0) {
             func_800216D8(7);
             return;
         }
 
-        if ((D_800683A4 & 0xF) != 0) {
-            if ((D_800683A0 & 0xA) != 0 &&
-                (D_800683A0 & 0x5) != 0 &&
+        if ((g_Pad.state.pressed & 0xF) != 0) {
+            if ((g_Pad.state.held & 0xA) != 0 &&
+                (g_Pad.state.held & 0x5) != 0 &&
                 g_Spyro.m_0x240 == 0) {
                 func_800216D8(8);
                 return;
@@ -3481,9 +3482,9 @@ void func_80021DC0(void) {
             return;
         }
 
-        if ((D_800683A0 & 0x10) == 0 &&
-            ((D_800683A0 & 0xA) == 0 ||
-             (D_800683A0 & 0x5) == 0)) {
+        if ((g_Pad.state.held & 0x10) == 0 &&
+            ((g_Pad.state.held & 0xA) == 0 ||
+             (g_Pad.state.held & 0x5) == 0)) {
 
             /* Substate-progression path. */
             {
@@ -3557,15 +3558,15 @@ void func_80021DC0(void) {
             return;
         }
 
-        if ((D_800683A0 & 0x10) != 0 &&
+        if ((g_Pad.state.held & 0x10) != 0 &&
             g_Spyro.m_0x1C1 != 0) {
             func_800216D8(7);
             return;
         }
 
-        if ((D_800683A4 & 0xF) != 0) {
-            if ((D_800683A0 & 0xA) != 0 &&
-                (D_800683A0 & 0x5) != 0 &&
+        if ((g_Pad.state.pressed & 0xF) != 0) {
+            if ((g_Pad.state.held & 0xA) != 0 &&
+                (g_Pad.state.held & 0x5) != 0 &&
                 g_Spyro.m_0x240 == 0) {
                 func_800216D8(8);
                 return;
