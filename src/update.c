@@ -179,7 +179,38 @@ INCLUDE_ASM("asm/nonmatchings/update", func_8001AC40);
 INCLUDE_ASM("asm/nonmatchings/update", func_8001AF18);
 
 // https://decomp.me/scratch/yUF5A - 100%
-INCLUDE_ASM("asm/nonmatchings/update", func_8001B050);
+//INCLUDE_ASM("asm/nonmatchings/update", func_8001B050);
+
+void func_8001B050(enum UpdateFlags arg0) { // update from flags
+
+    if (arg0 & UPDATE_ENV) {
+        func_800225F8(D_80067018);
+        func_80023778();
+        func_80023994();
+        func_80023A9C();
+    }
+    if (arg0 & UPDATE_MOBYS) {
+        if (D_800670F0 != 0) {
+            D_800670F0();
+        }
+    }
+    if (arg0 & UPDATE_SPYRO) {
+        func_8002A07C();
+    }
+    if (arg0 & UPDATE_PARTS) {
+        if (D_800670F8 != 0) {
+            D_800670F8(D_80067018);
+        }
+        func_800504A8();
+    }
+    if (arg0 & UPDATE_CAMERA) {
+        func_8001D87C();
+    }
+    if (arg0 & UPDATE_HUD) {
+        func_80051D94();
+    }
+
+}
 
 // https://decomp.me/scratch/uE60Z - 100%
 //INCLUDE_ASM("asm/nonmatchings/update", func_8001B140);

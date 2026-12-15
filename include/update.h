@@ -81,4 +81,17 @@ extern short D_80067128;
 extern int D_80067184;
 extern int D_800682D8;
 
+extern void func_8001D87C(); // UpdateCamera() - to check
+extern void func_800225F8(int); // something environmenty, to check
+extern void func_80023778(); // env - to check
+extern void func_80023994(); // env - to check
+extern void func_80023A9C(); // env - to check
+extern void func_80051D94(); // UpdateHud() to check
+extern void func_8002A07C(); // UpdateSpyro() to check
+extern int D_80067018; // frame timer countdown
+extern int (*D_800670F8)(int); //ovlHeader
+extern int (*D_800670F0)();
+
+void func_800504A8(); // UpdateParts() - to check
+
 #endif

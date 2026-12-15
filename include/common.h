@@ -410,4 +410,14 @@ typedef struct {
     void* dat_8006fc6c; // 80069998
 } DB;*/
 
+/*** Updates, gamestates ***/
+enum UpdateFlags {
+    UPDATE_ENV = 0x1,
+    UPDATE_MOBYS = 0x2,
+    UPDATE_SPYRO = 0x8,
+    UPDATE_CAMERA = 0x10,
+    UPDATE_PARTS = 0x20,
+    UPDATE_HUD = 0x40,
+};
+
 #endif

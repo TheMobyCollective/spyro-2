@@ -357,6 +357,6 @@
 - [x] func_8001AC20
 - [ ] func_8001AC40
 - [ ] func_8001AF18
-- [ ] func_8001B050
+- [x] func_8001B050
 - [x] func_8001B140
 
