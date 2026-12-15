@@ -32,8 +32,8 @@ glabel func_8002AFDC
     /* 1B840 8002B040 21282002 */   addu      $a1, $s1, $zero
     /* 1B844 8002B044 05004010 */  beqz       $v0, .L8002B05C
     /* 1B848 8002B048 FFFF0224 */   addiu     $v0, $zero, -0x1
-    /* 1B84C 8002B04C 0780043C */  lui        $a0, %hi(D_8006AB94)
-    /* 1B850 8002B050 94AB848C */  lw         $a0, %lo(D_8006AB94)($a0)
+    /* 1B84C 8002B04C 0780043C */  lui        $a0, %hi(collData + 0x24)
+    /* 1B850 8002B050 94AB848C */  lw         $a0, %lo(collData + 0x24)($a0)
     /* 1B854 8002B054 1EAC000C */  jal        func_8002B078
     /* 1B858 8002B058 00000000 */   nop
   .L8002B05C:

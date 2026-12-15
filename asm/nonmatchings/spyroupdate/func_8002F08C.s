@@ -372,8 +372,8 @@ glabel func_8002F08C
     /* 1FDF4 8002F5F4 09F84000 */  jalr       $v0
     /* 1FDF8 8002F5F8 21384002 */   addu      $a3, $s2, $zero
   .L8002F5FC:
-    /* 1FDFC 8002F5FC 0780103C */  lui        $s0, %hi(D_8006AB94)
-    /* 1FE00 8002F600 94AB1026 */  addiu      $s0, $s0, %lo(D_8006AB94)
+    /* 1FDFC 8002F5FC 0780103C */  lui        $s0, %hi(collData + 0x24)
+    /* 1FE00 8002F600 94AB1026 */  addiu      $s0, $s0, %lo(collData + 0x24)
     /* 1FE04 8002F604 0000048E */  lw         $a0, 0x0($s0)
     /* 1FE08 8002F608 1EAC000C */  jal        func_8002B078
     /* 1FE0C 8002F60C 00000000 */   nop

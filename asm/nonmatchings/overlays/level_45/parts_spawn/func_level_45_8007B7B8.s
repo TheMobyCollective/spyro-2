@@ -738,8 +738,8 @@ glabel func_level_45_8007B7B8
     /* 34066D4 8007C138 4B67010C */  jal        func_80059D2C
     /* 34066D8 8007C13C 00000000 */   nop
     /* 34066DC 8007C140 1D0042A2 */  sb         $v0, 0x1D($s2)
-    /* 34066E0 8007C144 0780023C */  lui        $v0, %hi(D_8006ABA4)
-    /* 34066E4 8007C148 A4AB428C */  lw         $v0, %lo(D_8006ABA4)($v0)
+    /* 34066E0 8007C144 0780023C */  lui        $v0, %hi(collData + 0x34)
+    /* 34066E4 8007C148 A4AB428C */  lw         $v0, %lo(collData + 0x34)($v0)
     /* 34066E8 8007C14C 79F20108 */  j          .Llevel_45_8007C9E4
     /* 34066EC 8007C150 1F0042A2 */   sb        $v0, 0x1F($s2)
   .Llevel_45_8007C154:

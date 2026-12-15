@@ -3,6 +3,7 @@
 #include "camera.h"
 #include "tracers.h"
 #include "pad.h"
+#include "mobyutil.h"
 
 extern void VecNormalizeToSize(Vector3D *vector, int targetMagnitude);
 extern void VecScaleToLength(Vector3D *vector, int currentMagnitude, int targetMagnitude);
@@ -253,15 +254,15 @@ void func_8002A4C8(void) {
     // Recalculate the vertical offset using Spyro's position first.
     g_Spyro.m_0x2C = 0;
     if ((func_8003EE84(&g_Spyro.m_Position, 0xC00) != 0) &&
-        (func_8002B078(D_8006AB94) == 4)) {
-        g_Spyro.m_0x2C = g_Spyro.m_Position.z - D_8006AB78;
+        (func_8002B078(collData.D_8006AB94) == 4)) {
+        g_Spyro.m_0x2C = g_Spyro.m_Position.z - collData.D_8006AB78;
     }
 
     // Fall back to the camera position if the Spyro check left the offset unset.
     if ((g_Spyro.m_0x2C == 0) &&
         (func_8003EE84(&g_Camera.m_Position, 0x1000) != 0) &&
-        (func_8002B078(D_8006AB94) == 4)) {
-        g_Spyro.m_0x2C = g_Spyro.m_Position.z - D_8006AB78;
+        (func_8002B078(collData.D_8006AB94) == 4)) {
+        g_Spyro.m_0x2C = g_Spyro.m_Position.z - collData.D_8006AB78;
     }
 }
 
@@ -737,7 +738,7 @@ int func_8002AFDC(SHORTMATRIX *rotationMatrix, Vector3D *point1, Vector3D *point
     VecAdd(point2, point2, &g_Spyro.m_Position);
 
     if (func_8003CE94(point1, point2) != 0) {
-        result = func_8002B078(D_8006AB94);
+        result = func_8002B078(collData.D_8006AB94);
     } else {
         result = -1;
     }
@@ -1276,18 +1277,18 @@ void func_8002BE04(void) {
 
     if (func_8003CE94(&rotatedPoint, &unrotatedPoint) != 0) {
         if ((signed char)Atan2(
-                D_8006AB88.z,
-                VecMagnitude(&D_8006AB88, 0),
+                collData.D_8006AB88.z,
+                VecMagnitude(&collData.D_8006AB88, 0),
                 0
             ) >= 0x17) {
             g_Spyro.m_MovementThresholdFlag = 1;
 
             VecCopy(
                 &g_Spyro.m_Vector_0xE0,
-                &D_8006AB88
+                &collData.D_8006AB88
             );
 
-            g_Spyro.m_0x118 = D_8006AB94;
+            g_Spyro.m_0x118 = collData.D_8006AB94;
         }
     }
 }
@@ -1429,13 +1430,13 @@ void func_8002CC88(void) {
         if (collisionCheckResult != 0) {
             VecCopy(
                 firstAngleVector,
-                &D_8006AB88
+                &collData.D_8006AB88
             );
 
-            collisionAngle = VecMagnitude(&D_8006AB88, 0);
+            collisionAngle = VecMagnitude(&collData.D_8006AB88, 0);
 
             collisionAngle = (signed char)Atan2(
-                D_8006AB88.z,
+                collData.D_8006AB88.z,
                 collisionAngle,
                 0
             );
@@ -1446,8 +1447,8 @@ void func_8002CC88(void) {
                 g_Spyro.m_0xEC = 0x400;
             }
 
-            if (D_8006AB9C < 0) {
-                g_Spyro.m_0x144 = D_8006ABA0;
+            if (collData.D_8006AB9C < 0) {
+                g_Spyro.m_0x144 = collData.D_8006ABA0;
             } else {
                 g_Spyro.m_0x144 = 0;
             }
@@ -1455,12 +1456,12 @@ void func_8002CC88(void) {
             if (g_Spyro.m_0xEC < 0x21) {
                 g_Spyro.m_0xC0 = 0;
                 g_Spyro.m_0x1BD = g_Spyro.m_0xEC < 0x17;
-                g_Spyro.m_0x114 = D_8006AB94;
-                g_Spyro.m_0x29C = D_8006AB9C;
+                g_Spyro.m_0x114 = collData.D_8006AB94;
+                g_Spyro.m_0x29C = collData.D_8006AB9C;
 
-                if (D_8006AB9C >= 0) {
+                if (collData.D_8006AB9C >= 0) {
                     func_8001C214(
-                        D_8006AB9C,
+                        collData.D_8006AB9C,
                         &g_Spyro.m_Vector_0x2A0
                     );
                 }
@@ -1559,7 +1560,7 @@ void func_8002CC88(void) {
 
                 VecCopy(
                     secondAngleVector,
-                    &D_8006AB88
+                    &collData.D_8006AB88
                 );
 
                 collisionAngle = VecMagnitude(secondAngleVector, 0);
@@ -1579,12 +1580,12 @@ void func_8002CC88(void) {
                 if (g_Spyro.m_0xEC < 0x21) {
                     g_Spyro.m_0xC0 = 0;
                     g_Spyro.m_0x1BD = g_Spyro.m_0xEC < 0x17;
-                    g_Spyro.m_0x114 = D_8006AB94;
-                    g_Spyro.m_0x29C = D_8006AB9C;
+                    g_Spyro.m_0x114 = collData.D_8006AB94;
+                    g_Spyro.m_0x29C = collData.D_8006AB9C;
 
-                    if (D_8006AB9C >= 0) {
+                    if (collData.D_8006AB9C >= 0) {
                         func_8001C214(
-                            D_8006AB9C,
+                            collData.D_8006AB9C,
                             &g_Spyro.m_Vector_0x2A0
                         );
                     }
@@ -1607,7 +1608,7 @@ void func_8002CC88(void) {
 
     collisionScratch.effectQueryPosition[2] = effectQueryResult;
 
-    if (effectQueryResult != 0 && D_8006ABA4 != 0) {
+    if (effectQueryResult != 0 && collData.D_8006ABA4 != 0) {
         g_Spyro.m_0x108 = 1;
         g_Spyro.m_0xFC = effectQueryResult;
 
@@ -1733,7 +1734,7 @@ void func_8002D0F8(void) {
 
         VecSub(
             &collisionScratch.offsetVector,
-            &D_8006AB70,
+            &collData.D_8006AB70,
             &collisionScratch.offsetVector
         );
 
@@ -1846,7 +1847,7 @@ void func_8002D7F8(void) {
             (Vector3D *)collisionScratch.positiveOffsetMatrix,
             (Vector3D *)collisionScratch.negativeOffsetMatrix
         ) != 0 &&
-        (collisionData = &D_8006AB88.z,
+        (collisionData = &collData.D_8006AB88.z,
          *collisionData > 0)) {
 
         VecSub(
@@ -1889,7 +1890,7 @@ void func_8002D7F8(void) {
         );
 
         g_Spyro.m_0xC0 = 0;
-        g_Spyro.m_0x114 = D_8006AB94;
+        g_Spyro.m_0x114 = collData.D_8006AB94;
         return;
     }
 
@@ -3619,7 +3620,7 @@ void func_80032AB4(void) {
     func_8004055C(&collisionPosition, 0x80, 1, 0, collisionFlags, 0);
 
     if (func_8003DC64(&collisionPosition, 0x80, 1, 0, collisionFlags, 0) != 0) {
-        currentStatePtr = &D_8006AB94;
+        currentStatePtr = &collData.D_8006AB94;
 
         if (func_8002B078(*currentStatePtr) == 3) {
             stateEntry = &g_Environment.m_SurfaceData[*currentStatePtr & 0x3F]->m_Type;
@@ -3682,7 +3683,7 @@ void func_80032E74(void) {
     } else if (type == 0x2E) {
         D_80066E79++;
     } else if (type == 0x42) {
-        state = *((unsigned char *)(*(void **)((char *)D_80066F14 + 0xB0)) + 6);
+        state = *((unsigned char *)(*(void **)((int)D_80066F14 + 0xB0)) + 6);
 
         if (state < 3) {
             D_80066E7A++;
@@ -4753,7 +4754,7 @@ void func_800351D8(int state) {
                         &stack.collisionPosition, 0x800);
 
                     if (stack.collisionPosition.z != 0 &&
-                        D_8006ABA4 != 0 &&
+                        collData.D_8006ABA4 != 0 &&
                         D_800670FC != nullptr) {
 
                         callbackArgument.value = 0;

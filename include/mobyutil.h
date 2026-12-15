@@ -19,7 +19,26 @@ void func_80041AB8(Moby*);                             /* extern */
 
 int func_8003EE84(Vector3D*, int);                            /* extern */
 
-extern int D_80066F14;
+
 extern int D_80067418;
+
+extern Moby* D_80066F14; // MobyArrayPointer
+extern int D_80066F4C; // shrug... unsure of type
+extern unsigned short** D_800670E0; // fuck knows!
+
+typedef struct {
+    int D_8006AB70; // 8006AB70 0x0
+    int D_8006AB74; // 8006AB74 0x4
+    int D_8006AB78; // 8006AB78 0x8
+    Vector3D TargetedPosition; // 8006AB7C 8006AB80 8006AB84   0xC 0x10 0x14
+    Vector3D D_8006AB88; // 8006AB88 8006AB8C 8006AB90  0x18 0x1C 0x20
+    int D_8006AB94; // 8006AB94 0x24
+    int D_8006AB98; // 8006AB98 0x28
+    int D_8006AB9C; // 8006AB9C 0x2C
+    int D_8006ABA0; // 8006ABA0 0x30
+    int D_8006ABA4; // 8006ABA4 0x34
+} CollisionData;
+
+extern CollisionData collData; // D_8006AB70, this type name is probably inaccurate
 
 #endif

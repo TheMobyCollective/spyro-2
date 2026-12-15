@@ -1,6 +1,7 @@
 #include "common.h"
 #include "camera.h"
 #include "pad.h"
+#include "mobyutil.h"
 
 // https://decomp.me/scratch/Y1tDj
 //INCLUDE_ASM("asm/nonmatchings/camera", func_8001D87C);
@@ -592,7 +593,7 @@ void func_8001E2E4(CameraPosition *arg0) {
     if ((unsigned int)(spyroState - 0xB) < 2) {
         VecCopy(&localPosition, &g_Camera.m_Position);
 
-        flagPtr = &D_8006ABA4;
+        flagPtr = &collData.D_8006ABA4;
         *flagPtr = 0;
 
         localPosition.z -= 0x1000;
@@ -691,7 +692,7 @@ int func_8001E454(void)
                     } else {
                         VecCopy(
                             &position,
-                            &D_8006AB7C
+                            &collData.TargetedPosition
                         );
 
                         found = 1;
@@ -705,7 +706,7 @@ int func_8001E454(void)
                 } else {
                     VecCopy(
                         &position,
-                        &D_8006AB7C
+                        &collData.TargetedPosition
                     );
 
                     g_Camera.m_CameraCollisionFlag = 1;
@@ -731,7 +732,7 @@ int func_8001E454(void)
 
                     VecCopy(
                         &position,
-                        &D_8006AB7C
+                        &collData.TargetedPosition
                     );
 
                     g_Camera.m_CameraCollisionFlag = 1;
@@ -758,7 +759,7 @@ int func_8001E454(void)
         0x300
     );
 
-    if (testPosition.z != 0 && D_8006ABA4 != 0) {
+    if (testPosition.z != 0 && collData.D_8006ABA4 != 0) {
         g_Camera.m_HasCameraHeightLimit = 1;
         g_Camera.m_CameraHeightLimit = testPosition.z;
     } else {
@@ -1362,7 +1363,7 @@ int func_8001F618(Vector3D *start, Vector3D *end, int flags) {
     int i;
 
     // Reset the collision state.
-    D_8006ABA4 = 0;
+    collData.D_8006ABA4 = 0;
 
     // Calculate the vector from the start point to the end point.
     VecSub(&delta, end, start);
@@ -1388,13 +1389,13 @@ int func_8001F618(Vector3D *start, Vector3D *end, int flags) {
 
         // Check for collisions along this segment.
         if (func_8003CE38(&rayStart, &rayEnd, 2, 0, 0) != 0) {
-            if (D_8006ABA4 == 0) {
+            if (collData.D_8006ABA4 == 0) {
                 return 0;
             }
         }
 
         // Reject the trace if flag 2 is set and a collision was recorded.
-        if ((flags & 2) != 0 && D_8006ABA4 != 0) {
+        if ((flags & 2) != 0 && collData.D_8006ABA4 != 0) {
             return 0;
         }
 

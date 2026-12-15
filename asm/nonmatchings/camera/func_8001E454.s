@@ -135,8 +135,8 @@ glabel func_8001E454
     /* EE28 8001E628 92790008 */  j          .L8001E648
     /* EE2C 8001E62C 21800000 */   addu      $s0, $zero, $zero
   .L8001E630:
-    /* EE30 8001E630 0780053C */  lui        $a1, %hi(D_8006AB7C)
-    /* EE34 8001E634 7CABA524 */  addiu      $a1, $a1, %lo(D_8006AB7C)
+    /* EE30 8001E630 0780053C */  lui        $a1, %hi(collData + 0xC)
+    /* EE34 8001E634 7CABA524 */  addiu      $a1, $a1, %lo(collData + 0xC)
     /* EE38 8001E638 6C6F000C */  jal        VecCopy
     /* EE3C 8001E63C 2800A427 */   addiu     $a0, $sp, 0x28
     /* EE40 8001E640 01001524 */  addiu      $s5, $zero, 0x1
@@ -151,8 +151,8 @@ glabel func_8001E454
     /* EE60 8001E660 A1790008 */  j          .L8001E684
     /* EE64 8001E664 01003126 */   addiu     $s1, $s1, 0x1
   .L8001E668:
-    /* EE68 8001E668 0780053C */  lui        $a1, %hi(D_8006AB7C)
-    /* EE6C 8001E66C 7CABA524 */  addiu      $a1, $a1, %lo(D_8006AB7C)
+    /* EE68 8001E668 0780053C */  lui        $a1, %hi(collData + 0xC)
+    /* EE6C 8001E66C 7CABA524 */  addiu      $a1, $a1, %lo(collData + 0xC)
     /* EE70 8001E670 6C6F000C */  jal        VecCopy
     /* EE74 8001E674 21204002 */   addu      $a0, $s2, $zero
     /* EE78 8001E678 0680013C */  lui        $at, %hi((g_Camera + 0x144))
@@ -177,8 +177,8 @@ glabel func_8001E454
     /* EEB8 8001E6B8 00010524 */   addiu     $a1, $zero, 0x100
     /* EEBC 8001E6BC 0B004010 */  beqz       $v0, .L8001E6EC
     /* EEC0 8001E6C0 00000000 */   nop
-    /* EEC4 8001E6C4 0780053C */  lui        $a1, %hi(D_8006AB7C)
-    /* EEC8 8001E6C8 7CABA524 */  addiu      $a1, $a1, %lo(D_8006AB7C)
+    /* EEC4 8001E6C4 0780053C */  lui        $a1, %hi(collData + 0xC)
+    /* EEC8 8001E6C8 7CABA524 */  addiu      $a1, $a1, %lo(collData + 0xC)
     /* EECC 8001E6CC 6C6F000C */  jal        VecCopy
     /* EED0 8001E6D0 21204002 */   addu      $a0, $s2, $zero
     /* EED4 8001E6D4 0680013C */  lui        $at, %hi((g_Camera + 0x144))
@@ -213,8 +213,8 @@ glabel func_8001E454
     /* EF3C 8001E73C 21184000 */  addu       $v1, $v0, $zero
     /* EF40 8001E740 0C006010 */  beqz       $v1, .L8001E774
     /* EF44 8001E744 5000A3AF */   sw        $v1, 0x50($sp)
-    /* EF48 8001E748 0780023C */  lui        $v0, %hi(D_8006ABA4)
-    /* EF4C 8001E74C A4AB428C */  lw         $v0, %lo(D_8006ABA4)($v0)
+    /* EF48 8001E748 0780023C */  lui        $v0, %hi(collData + 0x34)
+    /* EF4C 8001E74C A4AB428C */  lw         $v0, %lo(collData + 0x34)($v0)
     /* EF50 8001E750 00000000 */  nop
     /* EF54 8001E754 07004010 */  beqz       $v0, .L8001E774
     /* EF58 8001E758 01000224 */   addiu     $v0, $zero, 0x1

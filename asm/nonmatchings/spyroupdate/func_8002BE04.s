@@ -91,13 +91,13 @@ glabel func_8002BE04
     /* 1C738 8002BF38 21280002 */   addu      $a1, $s0, $zero
     /* 1C73C 8002BF3C 18004010 */  beqz       $v0, .L8002BFA0
     /* 1C740 8002BF40 00000000 */   nop
-    /* 1C744 8002BF44 0780103C */  lui        $s0, %hi(D_8006AB88)
-    /* 1C748 8002BF48 88AB1026 */  addiu      $s0, $s0, %lo(D_8006AB88)
+    /* 1C744 8002BF44 0780103C */  lui        $s0, %hi(collData + 0x18)
+    /* 1C748 8002BF48 88AB1026 */  addiu      $s0, $s0, %lo(collData + 0x18)
     /* 1C74C 8002BF4C 21200002 */  addu       $a0, $s0, $zero
     /* 1C750 8002BF50 886E000C */  jal        VecMagnitude
     /* 1C754 8002BF54 21280000 */   addu      $a1, $zero, $zero
-    /* 1C758 8002BF58 0780043C */  lui        $a0, %hi(D_8006AB90)
-    /* 1C75C 8002BF5C 90AB848C */  lw         $a0, %lo(D_8006AB90)($a0)
+    /* 1C758 8002BF58 0780043C */  lui        $a0, %hi(collData + 0x20)
+    /* 1C75C 8002BF5C 90AB848C */  lw         $a0, %lo(collData + 0x20)($a0)
     /* 1C760 8002BF60 21284000 */  addu       $a1, $v0, $zero
     /* 1C764 8002BF64 2E6D000C */  jal        Atan2
     /* 1C768 8002BF68 21300000 */   addu      $a2, $zero, $zero
@@ -110,8 +110,8 @@ glabel func_8002BE04
     /* 1C784 8002BF84 01000224 */  addiu      $v0, $zero, 0x1
     /* 1C788 8002BF88 6C6F000C */  jal        VecCopy
     /* 1C78C 8002BF8C D60042A2 */   sb        $v0, 0xD6($s2)
-    /* 1C790 8002BF90 0780023C */  lui        $v0, %hi(D_8006AB94)
-    /* 1C794 8002BF94 94AB428C */  lw         $v0, %lo(D_8006AB94)($v0)
+    /* 1C790 8002BF90 0780023C */  lui        $v0, %hi(collData + 0x24)
+    /* 1C794 8002BF94 94AB428C */  lw         $v0, %lo(collData + 0x24)($v0)
     /* 1C798 8002BF98 00000000 */  nop
     /* 1C79C 8002BF9C E80042AE */  sw         $v0, 0xE8($s2)
   .L8002BFA0:

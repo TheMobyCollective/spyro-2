@@ -133,8 +133,8 @@ glabel func_80039334
   .L80039508:
     /* 29D08 80039508 21800000 */  addu       $s0, $zero, $zero
   .L8003950C:
-    /* 29D0C 8003950C 0780123C */  lui        $s2, %hi(D_8006AB88)
-    /* 29D10 80039510 88AB5226 */  addiu      $s2, $s2, %lo(D_8006AB88)
+    /* 29D0C 8003950C 0780123C */  lui        $s2, %hi(collData + 0x18)
+    /* 29D10 80039510 88AB5226 */  addiu      $s2, $s2, %lo(collData + 0x18)
     /* 29D14 80039514 1800A427 */  addiu      $a0, $sp, 0x18
   .L80039518:
     /* 29D18 80039518 6C6F000C */  jal        VecCopy
@@ -163,8 +163,8 @@ glabel func_80039334
     /* 29D74 80039574 21204002 */  addu       $a0, $s2, $zero
     /* 29D78 80039578 886E000C */  jal        VecMagnitude
     /* 29D7C 8003957C 21280000 */   addu      $a1, $zero, $zero
-    /* 29D80 80039580 0780043C */  lui        $a0, %hi(D_8006AB90)
-    /* 29D84 80039584 90AB848C */  lw         $a0, %lo(D_8006AB90)($a0)
+    /* 29D80 80039580 0780043C */  lui        $a0, %hi(collData + 0x20)
+    /* 29D84 80039584 90AB848C */  lw         $a0, %lo(collData + 0x20)($a0)
     /* 29D88 80039588 21284000 */  addu       $a1, $v0, $zero
     /* 29D8C 8003958C 2E6D000C */  jal        Atan2
     /* 29D90 80039590 21300000 */   addu      $a2, $zero, $zero

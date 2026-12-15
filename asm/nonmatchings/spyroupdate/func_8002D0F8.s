@@ -104,8 +104,8 @@ glabel func_8002D0F8
     /* 1DA74 8002D274 21280002 */   addu      $a1, $s0, $zero
     /* 1DA78 8002D278 23004010 */  beqz       $v0, .L8002D308
     /* 1DA7C 8002D27C 21206002 */   addu      $a0, $s3, $zero
-    /* 1DA80 8002D280 0780053C */  lui        $a1, %hi(D_8006AB70)
-    /* 1DA84 8002D284 70ABA524 */  addiu      $a1, $a1, %lo(D_8006AB70)
+    /* 1DA80 8002D280 0780053C */  lui        $a1, %hi(collData)
+    /* 1DA84 8002D284 70ABA524 */  addiu      $a1, $a1, %lo(collData)
     /* 1DA88 8002D288 806F000C */  jal        VecSub
     /* 1DA8C 8002D28C 21306002 */   addu      $a2, $s3, $zero
     /* 1DA90 8002D290 3000A28F */  lw         $v0, 0x30($sp)

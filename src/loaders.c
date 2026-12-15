@@ -6,6 +6,7 @@
 
 INCLUDE_ASM("asm/nonmatchings/loaders", func_8001C454);
 
+// Similar to func_8002B5EC in S3
 INCLUDE_ASM("asm/nonmatchings/loaders", func_8001C510);
 
 // https://decomp.me/scratch/OOxKh

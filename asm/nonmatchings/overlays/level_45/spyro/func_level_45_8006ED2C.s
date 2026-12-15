@@ -230,8 +230,8 @@ glabel func_level_45_8006ED2C
     /* 33F953C 8006EFA0 1800A2AF */   sw        $v0, 0x18($sp)
     /* 33F9540 8006EFA4 71004010 */  beqz       $v0, .Llevel_45_8006F16C
     /* 33F9544 8006EFA8 1800A2AF */   sw        $v0, 0x18($sp)
-    /* 33F9548 8006EFAC 0780023C */  lui        $v0, %hi(D_8006ABA4)
-    /* 33F954C 8006EFB0 A4AB428C */  lw         $v0, %lo(D_8006ABA4)($v0)
+    /* 33F9548 8006EFAC 0780023C */  lui        $v0, %hi(collData + 0x34)
+    /* 33F954C 8006EFB0 A4AB428C */  lw         $v0, %lo(collData + 0x34)($v0)
     /* 33F9550 8006EFB4 00000000 */  nop
     /* 33F9554 8006EFB8 6C004010 */  beqz       $v0, .Llevel_45_8006F16C
     /* 33F9558 8006EFBC 00000000 */   nop

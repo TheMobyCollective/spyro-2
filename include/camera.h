@@ -253,9 +253,6 @@ extern int D_80061468[];
  */
 
 /* Collision state shared by func_8001E2E4, func_8001E454 and func_8001F618. */
-extern int D_8006ABA4;
-
-extern Vector3D D_8006AB7C;
 
 extern int D_80067008;
 

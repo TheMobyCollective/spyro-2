@@ -876,8 +876,8 @@ glabel func_8003CE94
     /* 2E2F8 8003DAF8 00000000 */  nop
     /* 2E2FC 8003DAFC 79FE001E */  bgtz       $s0, .L8003D4E4
     /* 2E300 8003DB00 00000000 */   nop
-    /* 2E304 8003DB04 0780043C */  lui        $a0, %hi(D_8006AB70)
-    /* 2E308 8003DB08 70AB8424 */  addiu      $a0, $a0, %lo(D_8006AB70)
+    /* 2E304 8003DB04 0780043C */  lui        $a0, %hi(collData)
+    /* 2E308 8003DB08 70AB8424 */  addiu      $a0, $a0, %lo(collData)
     /* 2E30C 8003DB0C C800618E */  lw         $at, (0x1F8000C8 & 0xFFFF)($s3)
     /* 2E310 8003DB10 D800628E */  lw         $v0, (0x1F8000D8 & 0xFFFF)($s3)
     /* 2E314 8003DB14 04002130 */  andi       $at, $at, 0x4
@@ -1035,8 +1035,8 @@ glabel func_8003DCC0
     /* 2E52C 8003DD2C 2230A600 */  sub        $a2, $a1, $a2 /* handwritten instruction */
     /* 2E530 8003DD30 BC00E6AF */  sw         $a2, (0x1F8000BC & 0xFFFF)($ra)
     /* 2E534 8003DD34 C000E5AF */  sw         $a1, (0x1F8000C0 & 0xFFFF)($ra)
-    /* 2E538 8003DD38 0780013C */  lui        $at, %hi(D_8006AB70)
-    /* 2E53C 8003DD3C 70AB2124 */  addiu      $at, $at, %lo(D_8006AB70)
+    /* 2E538 8003DD38 0780013C */  lui        $at, %hi(collData)
+    /* 2E53C 8003DD3C 70AB2124 */  addiu      $at, $at, %lo(collData)
     /* 2E540 8003DD40 340020AC */  sw         $zero, 0x34($at)
     /* 2E544 8003DD44 2208F602 */  sub        $at, $s7, $s6 /* handwritten instruction */
     /* 2E548 8003DD48 22101603 */  sub        $v0, $t8, $s6 /* handwritten instruction */
@@ -1986,8 +1986,8 @@ glabel func_8003DCC0
     /* 2F330 8003EB30 00488448 */  mtc2       $a0, $9 /* handwritten instruction */
     /* 2F334 8003EB34 00508548 */  mtc2       $a1, $10 /* handwritten instruction */
     /* 2F338 8003EB38 00588648 */  mtc2       $a2, $11 /* handwritten instruction */
-    /* 2F33C 8003EB3C 07800A3C */  lui        $t2, %hi(D_8006AB70)
-    /* 2F340 8003EB40 70AB4A25 */  addiu      $t2, $t2, %lo(D_8006AB70)
+    /* 2F33C 8003EB3C 07800A3C */  lui        $t2, %hi(collData)
+    /* 2F340 8003EB40 70AB4A25 */  addiu      $t2, $t2, %lo(collData)
     /* 2F344 8003EB44 2804A04A */  sqr        0
     /* 2F348 8003EB48 D800B48E */  lw         $s4, (0x1F8000D8 & 0xFFFF)($s5)
     /* 2F34C 8003EB4C 00000000 */  nop
@@ -2115,8 +2115,8 @@ glabel func_8003DCC0
     /* 2F510 8003ED10 22088100 */  sub        $at, $a0, $at /* handwritten instruction */
     /* 2F514 8003ED14 01004320 */  addi       $v1, $v0, 0x1 /* handwritten instruction */
     /* 2F518 8003ED18 1A002300 */  div        $zero, $at, $v1
-    /* 2F51C 8003ED1C 07800A3C */  lui        $t2, %hi(D_8006AB70)
-    /* 2F520 8003ED20 70AB4A25 */  addiu      $t2, $t2, %lo(D_8006AB70)
+    /* 2F51C 8003ED1C 07800A3C */  lui        $t2, %hi(collData)
+    /* 2F520 8003ED20 70AB4A25 */  addiu      $t2, $t2, %lo(collData)
     /* 2F524 8003ED24 000047AD */  sw         $a3, 0x0($t2)
     /* 2F528 8003ED28 040048AD */  sw         $t0, 0x4($t2)
     /* 2F52C 8003ED2C 080049AD */  sw         $t1, 0x8($t2)
@@ -2164,8 +2164,8 @@ glabel func_8003DCC0
     /* 2F5D0 8003EDD0 2008E400 */  add        $at, $a3, $a0 /* handwritten instruction */
     /* 2F5D4 8003EDD4 20100501 */  add        $v0, $t0, $a1 /* handwritten instruction */
     /* 2F5D8 8003EDD8 20182601 */  add        $v1, $t1, $a2 /* handwritten instruction */
-    /* 2F5DC 8003EDDC 0780043C */  lui        $a0, %hi(D_8006AB70)
-    /* 2F5E0 8003EDE0 70AB8424 */  addiu      $a0, $a0, %lo(D_8006AB70)
+    /* 2F5DC 8003EDDC 0780043C */  lui        $a0, %hi(collData)
+    /* 2F5E0 8003EDE0 70AB8424 */  addiu      $a0, $a0, %lo(collData)
     /* 2F5E4 8003EDE4 0C0081AC */  sw         $at, 0xC($a0)
     /* 2F5E8 8003EDE8 100082AC */  sw         $v0, 0x10($a0)
     /* 2F5EC 8003EDEC 140083AC */  sw         $v1, 0x14($a0)
@@ -2830,8 +2830,8 @@ glabel func_8003EE84
     /* 2FF78 8003F778 E2FE0106 */  bgez       $s0, .L8003F304
     /* 2FF7C 8003F77C 00000000 */   nop
     /* 2FF80 8003F780 00003621 */  addi       $s6, $t1, 0x0 /* handwritten instruction */
-    /* 2FF84 8003F784 0780043C */  lui        $a0, %hi(D_8006AB70)
-    /* 2FF88 8003F788 70AB8424 */  addiu      $a0, $a0, %lo(D_8006AB70)
+    /* 2FF84 8003F784 0780043C */  lui        $a0, %hi(collData)
+    /* 2FF88 8003F788 70AB8424 */  addiu      $a0, $a0, %lo(collData)
     /* 2FF8C 8003F78C 18008DAC */  sw         $t5, 0x18($a0)
     /* 2FF90 8003F790 1C008EAC */  sw         $t6, 0x1C($a0)
     /* 2FF94 8003F794 1B00E007 */  bltz       $ra, .L8003F804
@@ -2880,8 +2880,8 @@ glabel func_8003EE84
     /* 30030 8003F830 00000220 */   addi      $v0, $zero, 0x0 /* handwritten instruction */
     /* 30034 8003F834 0000C222 */  addi       $v0, $s6, 0x0 /* handwritten instruction */
   .L8003F838:
-    /* 30038 8003F838 0780013C */  lui        $at, %hi(D_8006AB70)
-    /* 3003C 8003F83C 70AB2124 */  addiu      $at, $at, %lo(D_8006AB70)
+    /* 30038 8003F838 0780013C */  lui        $at, %hi(collData)
+    /* 3003C 8003F83C 70AB2124 */  addiu      $at, $at, %lo(collData)
     /* 30040 8003F840 000037AC */  sw         $s7, 0x0($at)
     /* 30044 8003F844 040038AC */  sw         $t8, 0x4($at)
     /* 30048 8003F848 080022AC */  sw         $v0, 0x8($at)
@@ -3589,8 +3589,8 @@ glabel func_8003F88C
     /* 30A8C 8004028C 00000000 */   nop
   .L80040290:
     /* 30A90 80040290 68009EAF */  sw         $fp, 0x68($gp) /* Failed to symbolize address 0x1F800068 for %gp_rel. Make sure this address is within the recognized valid address space. */
-    /* 30A94 80040294 0780043C */  lui        $a0, %hi(D_8006AB70)
-    /* 30A98 80040298 70AB8424 */  addiu      $a0, $a0, %lo(D_8006AB70)
+    /* 30A94 80040294 0780043C */  lui        $a0, %hi(collData)
+    /* 30A98 80040298 70AB8424 */  addiu      $a0, $a0, %lo(collData)
     /* 30A9C 8004029C 30009EAC */  sw         $fp, 0x30($a0)
     /* 30AA0 800402A0 04000632 */  andi       $a2, $s0, 0x4
     /* 30AA4 800402A4 0500C01C */  bgtz       $a2, .L800402BC
@@ -3733,8 +3733,8 @@ glabel func_8003F88C
     /* 30CB8 800404B8 00000000 */   nop
   .L800404BC:
     /* 30CBC 800404BC 68009EAF */  sw         $fp, 0x68($gp) /* Failed to symbolize address 0x1F800068 for %gp_rel. Make sure this address is within the recognized valid address space. */
-    /* 30CC0 800404C0 0780043C */  lui        $a0, %hi(D_8006AB70)
-    /* 30CC4 800404C4 70AB8424 */  addiu      $a0, $a0, %lo(D_8006AB70)
+    /* 30CC0 800404C0 0780043C */  lui        $a0, %hi(collData)
+    /* 30CC4 800404C4 70AB8424 */  addiu      $a0, $a0, %lo(collData)
     /* 30CC8 800404C8 30009EAC */  sw         $fp, 0x30($a0)
     /* 30CCC 800404CC 04000632 */  andi       $a2, $s0, 0x4
     /* 30CD0 800404D0 0500C01C */  bgtz       $a2, .L800404E8
@@ -4222,8 +4222,8 @@ glabel func_8004055C
     /* 313E8 80040BE8 05004011 */  beqz       $t2, .L80040C00
     /* 313EC 80040BEC 25482A01 */   or        $t1, $t1, $t2
     /* 313F0 80040BF0 0000A9AE */  sw         $t1, 0x0($s5)
-    /* 313F4 80040BF4 07800A3C */  lui        $t2, %hi(D_8006AB70)
-    /* 313F8 80040BF8 70AB4A25 */  addiu      $t2, $t2, %lo(D_8006AB70)
+    /* 313F4 80040BF4 07800A3C */  lui        $t2, %hi(collData)
+    /* 313F8 80040BF8 70AB4A25 */  addiu      $t2, $t2, %lo(collData)
     /* 313FC 80040BFC 30005EAD */  sw         $fp, 0x30($t2)
   .L80040C00:
     /* 31400 80040C00 02000932 */  andi       $t1, $s0, 0x2
@@ -4314,8 +4314,8 @@ glabel func_8004055C
     /* 31548 80040D48 20082500 */  add        $at, $at, $a1 /* handwritten instruction */
     /* 3154C 80040D4C 20104600 */  add        $v0, $v0, $a2 /* handwritten instruction */
     /* 31550 80040D50 20186700 */  add        $v1, $v1, $a3 /* handwritten instruction */
-    /* 31554 80040D54 0780043C */  lui        $a0, %hi(D_8006AB70)
-    /* 31558 80040D58 70AB8424 */  addiu      $a0, $a0, %lo(D_8006AB70)
+    /* 31554 80040D54 0780043C */  lui        $a0, %hi(collData)
+    /* 31558 80040D58 70AB8424 */  addiu      $a0, $a0, %lo(collData)
     /* 3155C 80040D5C 0C0081AC */  sw         $at, 0xC($a0)
     /* 31560 80040D60 100082AC */  sw         $v0, 0x10($a0)
     /* 31564 80040D64 140083AC */  sw         $v1, 0x14($a0)

@@ -73,8 +73,8 @@ glabel func_8001E2E4
     /* EBEC 8001E3EC 21204002 */  addu       $a0, $s2, $zero
     /* EBF0 8001E3F0 1000A527 */  addiu      $a1, $sp, 0x10
     /* EBF4 8001E3F4 1800A28F */  lw         $v0, 0x18($sp)
-    /* EBF8 8001E3F8 0780103C */  lui        $s0, %hi(D_8006ABA4)
-    /* EBFC 8001E3FC A4AB1026 */  addiu      $s0, $s0, %lo(D_8006ABA4)
+    /* EBF8 8001E3F8 0780103C */  lui        $s0, %hi(collData + 0x34)
+    /* EBFC 8001E3FC A4AB1026 */  addiu      $s0, $s0, %lo(collData + 0x34)
     /* EC00 8001E400 000000AE */  sw         $zero, 0x0($s0)
     /* EC04 8001E404 00F04224 */  addiu      $v0, $v0, -0x1000
     /* EC08 8001E408 A5F3000C */  jal        func_8003CE94

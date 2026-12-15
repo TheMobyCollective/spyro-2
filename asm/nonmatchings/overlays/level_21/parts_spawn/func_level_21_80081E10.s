@@ -1028,8 +1028,8 @@ glabel func_level_21_80081E10
     /* 157A93C 80082BA0 00000000 */   nop
     /* 157A940 80082BA4 06000012 */  beqz       $s0, .Llevel_21_80082BC0
     /* 157A944 80082BA8 00000000 */   nop
-    /* 157A948 80082BAC 0780023C */  lui        $v0, %hi(D_8006AB90)
-    /* 157A94C 80082BB0 90AB428C */  lw         $v0, %lo(D_8006AB90)($v0)
+    /* 157A948 80082BAC 0780023C */  lui        $v0, %hi(collData + 0x20)
+    /* 157A94C 80082BB0 90AB428C */  lw         $v0, %lo(collData + 0x20)($v0)
     /* 157A950 80082BB4 00000000 */  nop
     /* 157A954 80082BB8 A7014018 */  blez       $v0, .Llevel_21_80083258
     /* 157A958 80082BBC 00000000 */   nop
@@ -1050,17 +1050,17 @@ glabel func_level_21_80081E10
     /* 157A990 80082BF4 160B0208 */  j          .Llevel_21_80082C58
     /* 157A994 80082BF8 00041024 */   addiu     $s0, $zero, 0x400
   .Llevel_21_80082BFC:
-    /* 157A998 80082BFC 0780023C */  lui        $v0, %hi(D_8006ABA0)
-    /* 157A99C 80082C00 A0AB428C */  lw         $v0, %lo(D_8006ABA0)($v0)
+    /* 157A998 80082BFC 0780023C */  lui        $v0, %hi(collData + 0x30)
+    /* 157A99C 80082C00 A0AB428C */  lw         $v0, %lo(collData + 0x30)($v0)
     /* 157A9A0 80082C04 00000000 */  nop
     /* 157A9A4 80082C08 13004014 */  bnez       $v0, .Llevel_21_80082C58
     /* 157A9A8 80082C0C 00000000 */   nop
-    /* 157A9AC 80082C10 0780023C */  lui        $v0, %hi(D_8006AB88)
-    /* 157A9B0 80082C14 88AB428C */  lw         $v0, %lo(D_8006AB88)($v0)
-    /* 157A9B4 80082C18 0780033C */  lui        $v1, %hi(D_8006AB8C)
-    /* 157A9B8 80082C1C 8CAB638C */  lw         $v1, %lo(D_8006AB8C)($v1)
-    /* 157A9BC 80082C20 0780043C */  lui        $a0, %hi(D_8006AB90)
-    /* 157A9C0 80082C24 90AB848C */  lw         $a0, %lo(D_8006AB90)($a0)
+    /* 157A9AC 80082C10 0780023C */  lui        $v0, %hi(collData + 0x18)
+    /* 157A9B0 80082C14 88AB428C */  lw         $v0, %lo(collData + 0x18)($v0)
+    /* 157A9B4 80082C18 0780033C */  lui        $v1, %hi(collData + 0x1C)
+    /* 157A9B8 80082C1C 8CAB638C */  lw         $v1, %lo(collData + 0x1C)($v1)
+    /* 157A9BC 80082C20 0780043C */  lui        $a0, %hi(collData + 0x20)
+    /* 157A9C0 80082C24 90AB848C */  lw         $a0, %lo(collData + 0x20)($a0)
     /* 157A9C4 80082C28 02004104 */  bgez       $v0, .Llevel_21_80082C34
     /* 157A9C8 80082C2C 00000000 */   nop
     /* 157A9CC 80082C30 23100200 */  negu       $v0, $v0

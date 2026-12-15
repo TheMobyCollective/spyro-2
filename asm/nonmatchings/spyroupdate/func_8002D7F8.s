@@ -61,8 +61,8 @@ glabel func_8002D7F8
     /* 1E0D0 8002D8D0 21282002 */   addu      $a1, $s1, $zero
     /* 1E0D4 8002D8D4 2D004010 */  beqz       $v0, .L8002D98C
     /* 1E0D8 8002D8D8 00000000 */   nop
-    /* 1E0DC 8002D8DC 0780053C */  lui        $a1, %hi(D_8006AB90)
-    /* 1E0E0 8002D8E0 90ABA524 */  addiu      $a1, $a1, %lo(D_8006AB90)
+    /* 1E0DC 8002D8DC 0780053C */  lui        $a1, %hi(collData + 0x20)
+    /* 1E0E0 8002D8E0 90ABA524 */  addiu      $a1, $a1, %lo(collData + 0x20)
     /* 1E0E4 8002D8E4 0000A28C */  lw         $v0, 0x0($a1)
     /* 1E0E8 8002D8E8 00000000 */  nop
     /* 1E0EC 8002D8EC 27004018 */  blez       $v0, .L8002D98C
@@ -106,8 +106,8 @@ glabel func_8002D7F8
     /* 1E16C 8002D96C 21288000 */  addu       $a1, $a0, $zero
     /* 1E170 8002D970 736F000C */  jal        VecAdd
     /* 1E174 8002D974 1000A627 */   addiu     $a2, $sp, 0x10
-    /* 1E178 8002D978 0780023C */  lui        $v0, %hi(D_8006AB94)
-    /* 1E17C 8002D97C 94AB428C */  lw         $v0, %lo(D_8006AB94)($v0)
+    /* 1E178 8002D978 0780023C */  lui        $v0, %hi(collData + 0x24)
+    /* 1E17C 8002D97C 94AB428C */  lw         $v0, %lo(collData + 0x24)($v0)
     /* 1E180 8002D980 50FE60AE */  sw         $zero, -0x1B0($s3)
     /* 1E184 8002D984 69B60008 */  j          .L8002D9A4
     /* 1E188 8002D988 A4FE62AE */   sw        $v0, -0x15C($s3)

@@ -37,12 +37,12 @@ glabel func_800379F4
     /* 28268 80037A68 04000224 */  addiu      $v0, $zero, 0x4
     /* 2826C 80037A6C 18006216 */  bne        $s3, $v0, .L80037AD0
     /* 28270 80037A70 00000000 */   nop
-    /* 28274 80037A74 0780043C */  lui        $a0, %hi(D_8006AB88)
-    /* 28278 80037A78 88AB8424 */  addiu      $a0, $a0, %lo(D_8006AB88)
+    /* 28274 80037A74 0780043C */  lui        $a0, %hi(collData + 0x18)
+    /* 28278 80037A78 88AB8424 */  addiu      $a0, $a0, %lo(collData + 0x18)
     /* 2827C 80037A7C 886E000C */  jal        VecMagnitude
     /* 28280 80037A80 21280000 */   addu      $a1, $zero, $zero
-    /* 28284 80037A84 0780043C */  lui        $a0, %hi(D_8006AB90)
-    /* 28288 80037A88 90AB848C */  lw         $a0, %lo(D_8006AB90)($a0)
+    /* 28284 80037A84 0780043C */  lui        $a0, %hi(collData + 0x20)
+    /* 28288 80037A88 90AB848C */  lw         $a0, %lo(collData + 0x20)($a0)
     /* 2828C 80037A8C 21284000 */  addu       $a1, $v0, $zero
     /* 28290 80037A90 2E6D000C */  jal        Atan2
     /* 28294 80037A94 21300000 */   addu      $a2, $zero, $zero

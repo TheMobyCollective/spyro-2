@@ -316,8 +316,8 @@ glabel func_titlescreen_and_loading_8007501C
     /* 2B11C 80075380 21980000 */  addu       $s3, $zero, $zero
     /* 2B120 80075384 0680153C */  lui        $s5, %hi((g_Camera + 0x28))
     /* 2B124 80075388 AC7EB526 */  addiu      $s5, $s5, %lo((g_Camera + 0x28))
-    /* 2B128 8007538C 0780143C */  lui        $s4, %hi(D_8006ABA0)
-    /* 2B12C 80075390 A0AB9426 */  addiu      $s4, $s4, %lo(D_8006ABA0)
+    /* 2B128 8007538C 0780143C */  lui        $s4, %hi(collData + 0x30)
+    /* 2B12C 80075390 A0AB9426 */  addiu      $s4, $s4, %lo(collData + 0x30)
     /* 2B130 80075394 3000B727 */  addiu      $s7, $sp, 0x30
     /* 2B134 80075398 2000B627 */  addiu      $s6, $sp, 0x20
   .Ltitlescreen_and_loading_8007539C:
@@ -403,8 +403,8 @@ glabel func_titlescreen_and_loading_8007501C
     /* 2B268 800754CC 00000000 */   nop
     /* 2B26C 800754D0 06000012 */  beqz       $s0, .Ltitlescreen_and_loading_800754EC
     /* 2B270 800754D4 00000000 */   nop
-    /* 2B274 800754D8 0780023C */  lui        $v0, %hi(D_8006AB90)
-    /* 2B278 800754DC 90AB428C */  lw         $v0, %lo(D_8006AB90)($v0)
+    /* 2B274 800754D8 0780023C */  lui        $v0, %hi(collData + 0x20)
+    /* 2B278 800754DC 90AB428C */  lw         $v0, %lo(collData + 0x20)($v0)
     /* 2B27C 800754E0 00000000 */  nop
     /* 2B280 800754E4 5E004018 */  blez       $v0, .Ltitlescreen_and_loading_80075660
     /* 2B284 800754E8 00000000 */   nop

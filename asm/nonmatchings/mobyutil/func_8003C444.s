@@ -85,8 +85,8 @@ glabel func_8003C444
     /* 2CD70 8003C570 21280002 */   addu      $a1, $s0, $zero
     /* 2CD74 8003C574 B5004010 */  beqz       $v0, .L8003C84C
     /* 2CD78 8003C578 21206002 */   addu      $a0, $s3, $zero
-    /* 2CD7C 8003C57C 0780103C */  lui        $s0, %hi(D_8006AB70)
-    /* 2CD80 8003C580 70AB1026 */  addiu      $s0, $s0, %lo(D_8006AB70)
+    /* 2CD7C 8003C57C 0780103C */  lui        $s0, %hi(collData)
+    /* 2CD80 8003C580 70AB1026 */  addiu      $s0, $s0, %lo(collData)
     /* 2CD84 8003C584 6C6F000C */  jal        VecCopy
     /* 2CD88 8003C588 21280002 */   addu      $a1, $s0, $zero
     /* 2CD8C 8003C58C 1000A427 */  addiu      $a0, $sp, 0x10

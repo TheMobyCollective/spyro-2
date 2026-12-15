@@ -835,8 +835,8 @@ glabel func_8001C734
     /* DA7C 8001D27C 00000000 */  nop
     /* DA80 8001D280 05004010 */  beqz       $v0, .L8001D298
     /* DA84 8001D284 FF000224 */   addiu     $v0, $zero, 0xFF
-    /* DA88 8001D288 0780023C */  lui        $v0, %hi(D_8006AB98)
-    /* DA8C 8001D28C 98AB428C */  lw         $v0, %lo(D_8006AB98)($v0)
+    /* DA88 8001D288 0780023C */  lui        $v0, %hi(collData + 0x28)
+    /* DA8C 8001D28C 98AB428C */  lw         $v0, %lo(collData + 0x28)($v0)
     /* DA90 8001D290 A7740008 */  j          .L8001D29C
     /* DA94 8001D294 520062A0 */   sb        $v0, 0x52($v1)
   .L8001D298:

@@ -454,8 +454,8 @@ glabel func_level_32_8006DBA8
     /* 235FF60 8006E1C4 19000224 */   addiu     $v0, $zero, 0x19
     /* 235FF64 8006E1C8 0780023C */  lui        $v0, %hi((g_Spyro + 0x8))
     /* 235FF68 8006E1CC F89F428C */  lw         $v0, %lo((g_Spyro + 0x8))($v0)
-    /* 235FF6C 8006E1D0 0780033C */  lui        $v1, %hi(D_8006AB78)
-    /* 235FF70 8006E1D4 78AB638C */  lw         $v1, %lo(D_8006AB78)($v1)
+    /* 235FF6C 8006E1D0 0780033C */  lui        $v1, %hi(collData + 0x8)
+    /* 235FF70 8006E1D4 78AB638C */  lw         $v1, %lo(collData + 0x8)($v1)
     /* 235FF74 8006E1D8 00000000 */  nop
     /* 235FF78 8006E1DC 23104300 */  subu       $v0, $v0, $v1
     /* 235FF7C 8006E1E0 C3100200 */  sra        $v0, $v0, 3

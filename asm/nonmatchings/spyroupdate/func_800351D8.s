@@ -693,8 +693,8 @@ glabel func_800351D8
     /* 262EC 80035AEC 4000A2AF */   sw        $v0, 0x40($sp)
     /* 262F0 80035AF0 17004010 */  beqz       $v0, .L80035B50
     /* 262F4 80035AF4 4000A2AF */   sw        $v0, 0x40($sp)
-    /* 262F8 80035AF8 0780023C */  lui        $v0, %hi(D_8006ABA4)
-    /* 262FC 80035AFC A4AB428C */  lw         $v0, %lo(D_8006ABA4)($v0)
+    /* 262F8 80035AF8 0780023C */  lui        $v0, %hi(collData + 0x34)
+    /* 262FC 80035AFC A4AB428C */  lw         $v0, %lo(collData + 0x34)($v0)
     /* 26300 80035B00 00000000 */  nop
     /* 26304 80035B04 13004010 */  beqz       $v0, .L80035B54
     /* 26308 80035B08 03000224 */   addiu     $v0, $zero, 0x3

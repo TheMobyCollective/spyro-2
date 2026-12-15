@@ -307,8 +307,8 @@ glabel func_level_22_8006F0D0
     /* 178D1EC 8006F450 1800A2AF */   sw        $v0, 0x18($sp)
     /* 178D1F0 8006F454 0D004010 */  beqz       $v0, .Llevel_22_8006F48C
     /* 178D1F4 8006F458 1800A2AF */   sw        $v0, 0x18($sp)
-    /* 178D1F8 8006F45C 0780023C */  lui        $v0, %hi(D_8006ABA4)
-    /* 178D1FC 8006F460 A4AB428C */  lw         $v0, %lo(D_8006ABA4)($v0)
+    /* 178D1F8 8006F45C 0780023C */  lui        $v0, %hi(collData + 0x34)
+    /* 178D1FC 8006F460 A4AB428C */  lw         $v0, %lo(collData + 0x34)($v0)
     /* 178D200 8006F464 00000000 */  nop
     /* 178D204 8006F468 08004010 */  beqz       $v0, .Llevel_22_8006F48C
     /* 178D208 8006F46C 06000424 */   addiu     $a0, $zero, 0x6
@@ -432,8 +432,8 @@ glabel func_level_22_8006F0D0
     /* 178D3B8 8006F61C 2800A2AF */   sw        $v0, 0x28($sp)
     /* 178D3BC 8006F620 0D004010 */  beqz       $v0, .Llevel_22_8006F658
     /* 178D3C0 8006F624 2800A2AF */   sw        $v0, 0x28($sp)
-    /* 178D3C4 8006F628 0780023C */  lui        $v0, %hi(D_8006ABA4)
-    /* 178D3C8 8006F62C A4AB428C */  lw         $v0, %lo(D_8006ABA4)($v0)
+    /* 178D3C4 8006F628 0780023C */  lui        $v0, %hi(collData + 0x34)
+    /* 178D3C8 8006F62C A4AB428C */  lw         $v0, %lo(collData + 0x34)($v0)
     /* 178D3CC 8006F630 00000000 */  nop
     /* 178D3D0 8006F634 08004010 */  beqz       $v0, .Llevel_22_8006F658
     /* 178D3D4 8006F638 06000424 */   addiu     $a0, $zero, 0x6
@@ -562,8 +562,8 @@ glabel func_level_22_8006F0D0
     /* 178D5A0 8006F804 3800A2AF */   sw        $v0, 0x38($sp)
     /* 178D5A4 8006F808 5F004010 */  beqz       $v0, .Llevel_22_8006F988
     /* 178D5A8 8006F80C 3800A2AF */   sw        $v0, 0x38($sp)
-    /* 178D5AC 8006F810 0780023C */  lui        $v0, %hi(D_8006ABA4)
-    /* 178D5B0 8006F814 A4AB428C */  lw         $v0, %lo(D_8006ABA4)($v0)
+    /* 178D5AC 8006F810 0780023C */  lui        $v0, %hi(collData + 0x34)
+    /* 178D5B0 8006F814 A4AB428C */  lw         $v0, %lo(collData + 0x34)($v0)
     /* 178D5B4 8006F818 00000000 */  nop
     /* 178D5B8 8006F81C 5A004010 */  beqz       $v0, .Llevel_22_8006F988
     /* 178D5BC 8006F820 00000000 */   nop

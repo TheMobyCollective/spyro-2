@@ -236,8 +236,8 @@ glabel func_level_25_8006D990
     /* 1BC61CC 8006DC30 19000224 */   addiu     $v0, $zero, 0x19
     /* 1BC61D0 8006DC34 0780023C */  lui        $v0, %hi((g_Spyro + 0x8))
     /* 1BC61D4 8006DC38 F89F428C */  lw         $v0, %lo((g_Spyro + 0x8))($v0)
-    /* 1BC61D8 8006DC3C 0780033C */  lui        $v1, %hi(D_8006AB78)
-    /* 1BC61DC 8006DC40 78AB638C */  lw         $v1, %lo(D_8006AB78)($v1)
+    /* 1BC61D8 8006DC3C 0780033C */  lui        $v1, %hi(collData + 0x8)
+    /* 1BC61DC 8006DC40 78AB638C */  lw         $v1, %lo(collData + 0x8)($v1)
     /* 1BC61E0 8006DC44 00000000 */  nop
     /* 1BC61E4 8006DC48 23104300 */  subu       $v0, $v0, $v1
     /* 1BC61E8 8006DC4C C3100200 */  sra        $v0, $v0, 3

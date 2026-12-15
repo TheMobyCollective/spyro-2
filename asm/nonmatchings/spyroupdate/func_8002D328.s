@@ -55,22 +55,22 @@ glabel func_8002D328
     /* 1DBA4 8002D3A4 08000324 */  addiu      $v1, $zero, 0x8
     /* 1DBA8 8002D3A8 16004314 */  bne        $v0, $v1, .L8002D404
     /* 1DBAC 8002D3AC 21280000 */   addu      $a1, $zero, $zero
-    /* 1DBB0 8002D3B0 0780103C */  lui        $s0, %hi(D_8006AB88)
-    /* 1DBB4 8002D3B4 88AB1026 */  addiu      $s0, $s0, %lo(D_8006AB88)
+    /* 1DBB0 8002D3B0 0780103C */  lui        $s0, %hi(collData + 0x18)
+    /* 1DBB4 8002D3B4 88AB1026 */  addiu      $s0, $s0, %lo(collData + 0x18)
     /* 1DBB8 8002D3B8 21200002 */  addu       $a0, $s0, $zero
     /* 1DBBC 8002D3BC 886E000C */  jal        VecMagnitude
     /* 1DBC0 8002D3C0 3000A0A3 */   sb        $zero, 0x30($sp)
     /* 1DBC4 8002D3C4 21204000 */  addu       $a0, $v0, $zero
-    /* 1DBC8 8002D3C8 0780053C */  lui        $a1, %hi(D_8006AB90)
-    /* 1DBCC 8002D3CC 90ABA58C */  lw         $a1, %lo(D_8006AB90)($a1)
+    /* 1DBC8 8002D3C8 0780053C */  lui        $a1, %hi(collData + 0x20)
+    /* 1DBCC 8002D3CC 90ABA58C */  lw         $a1, %lo(collData + 0x20)($a1)
     /* 1DBD0 8002D3D0 2E6D000C */  jal        Atan2
     /* 1DBD4 8002D3D4 21300000 */   addu      $a2, $zero, $zero
     /* 1DBD8 8002D3D8 21300000 */  addu       $a2, $zero, $zero
     /* 1DBDC 8002D3DC 23100200 */  negu       $v0, $v0
     /* 1DBE0 8002D3E0 3100A2A3 */  sb         $v0, 0x31($sp)
     /* 1DBE4 8002D3E4 0000048E */  lw         $a0, 0x0($s0)
-    /* 1DBE8 8002D3E8 0780053C */  lui        $a1, %hi(D_8006AB8C)
-    /* 1DBEC 8002D3EC 8CABA58C */  lw         $a1, %lo(D_8006AB8C)($a1)
+    /* 1DBE8 8002D3E8 0780053C */  lui        $a1, %hi(collData + 0x1C)
+    /* 1DBEC 8002D3EC 8CABA58C */  lw         $a1, %lo(collData + 0x1C)($a1)
     /* 1DBF0 8002D3F0 23200400 */  negu       $a0, $a0
     /* 1DBF4 8002D3F4 2E6D000C */  jal        Atan2
     /* 1DBF8 8002D3F8 23280500 */   negu      $a1, $a1

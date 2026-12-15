@@ -51,7 +51,6 @@ extern unsigned char D_80066E7A;
 extern unsigned char D_80066E7B;
 extern unsigned char D_80066E7C;
 
-extern void *D_80066F14;
 extern unsigned char **D_80066F24;
 extern unsigned char *D_80066F38;
 extern int D_80066F54;
@@ -96,14 +95,6 @@ extern unsigned char D_800698B8;
 extern unsigned char D_800698BE;
 extern unsigned char D_800698CC;
 extern int D_800698F8;
-
-extern int D_8006AB70;
-extern int D_8006AB78;
-extern Vector3D D_8006AB88;
-extern int D_8006AB94;
-extern int D_8006AB9C;
-extern int D_8006ABA0;
-extern int D_8006ABA4;
 
 extern Environment g_Environment; //D_800673D4
 

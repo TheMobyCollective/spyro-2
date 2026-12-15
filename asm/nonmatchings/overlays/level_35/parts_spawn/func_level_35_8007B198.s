@@ -742,8 +742,8 @@ glabel func_level_35_8007B198
     /* 29E10B4 8007BB18 4B67010C */  jal        func_80059D2C
     /* 29E10B8 8007BB1C 00000000 */   nop
     /* 29E10BC 8007BB20 1D0042A2 */  sb         $v0, 0x1D($s2)
-    /* 29E10C0 8007BB24 0780023C */  lui        $v0, %hi(D_8006ABA4)
-    /* 29E10C4 8007BB28 A4AB428C */  lw         $v0, %lo(D_8006ABA4)($v0)
+    /* 29E10C0 8007BB24 0780023C */  lui        $v0, %hi(collData + 0x34)
+    /* 29E10C4 8007BB28 A4AB428C */  lw         $v0, %lo(collData + 0x34)($v0)
     /* 29E10C8 8007BB2C F1F00108 */  j          .Llevel_35_8007C3C4
     /* 29E10CC 8007BB30 1F0042A2 */   sb        $v0, 0x1F($s2)
   .Llevel_35_8007BB34:

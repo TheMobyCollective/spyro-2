@@ -115,8 +115,13 @@ int func_800385F8(int arg0, int arg1) {
     return (arg0 + arg1) & 0xFF;
 }
 
+// https://decomp.me/scratch/tVQ9i
+//INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038604);
 
-INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038604);
+void func_80038604(Angle* arg0) {
+    arg0->roll = (char) -Atan2(SquareRoot0((collData.D_8006AB88.x * collData.D_8006AB88.x) + (collData.D_8006AB88.z * collData.D_8006AB88.z)), collData.D_8006AB88.y, 0);
+    arg0->pitch = (char) -Atan2(collData.D_8006AB88.z, collData.D_8006AB88.x, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003869C);
 
@@ -160,7 +165,7 @@ INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038C44);
 int func_80038E08(int arg0) {
     int temp_v0;
 
-    temp_v0 = -((arg0 - D_80066F14) * 0x45D1745D);
+    temp_v0 = -((arg0 - (int)D_80066F14) * 0x45D1745D);
     // I do not like the double bitshift of 3 and 5 but it matches so I'll leave it for now.
     return ((int) *(&D_80067418 + ((temp_v0 >> 3) >> 5)) >> ((temp_v0 >> 3) & 0x1F)) & 1;
 }
@@ -178,7 +183,25 @@ void func_800391F8(void) {
     func_80049EFC();
 }
 
-INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80039218);
+// https://decomp.me/scratch/cfUpx
+//INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80039218);
+
+int func_80039218(int arg0) { // counts a specific set of live mobys?
+    int liveMobys;
+    short temp_a1;
+    short* var_a0;
+
+    liveMobys = 0;
+    if (arg0 >= D_80066F4C) return 0;
+
+    var_a0 = D_800670E0[arg0];
+    do {
+        temp_a1 = *var_a0;
+        if (D_80066F14[temp_a1 & 0x7FFF].state < 0x80) liveMobys++; // Moby is live, increment
+        var_a0++;
+    } while (0 <= temp_a1);
+    return liveMobys;
+}
 
 // https://decomp.me/scratch/5MbGF
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_800392A8);

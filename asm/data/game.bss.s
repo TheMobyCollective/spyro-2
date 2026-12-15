@@ -1671,60 +1671,10 @@ nonmatching D_8006AB4C, 0x24
 dlabel D_8006AB4C
     /* 8006AB4C */ .space 0x24
 
-nonmatching D_8006AB70, 0x8
+nonmatching collData, 0x38
 
-dlabel D_8006AB70
-    /* 8006AB70 */ .space 0x08
-
-nonmatching D_8006AB78, 0x4
-
-dlabel D_8006AB78
-    /* 8006AB78 */ .space 0x04
-
-nonmatching D_8006AB7C, 0xC
-
-dlabel D_8006AB7C
-    /* 8006AB7C */ .space 0x0C
-
-nonmatching D_8006AB88, 0x4
-
-dlabel D_8006AB88
-    /* 8006AB88 */ .space 0x04
-
-nonmatching D_8006AB8C, 0x4
-
-dlabel D_8006AB8C
-    /* 8006AB8C */ .space 0x04
-
-nonmatching D_8006AB90, 0x4
-
-dlabel D_8006AB90
-    /* 8006AB90 */ .space 0x04
-
-nonmatching D_8006AB94, 0x4
-
-dlabel D_8006AB94
-    /* 8006AB94 */ .space 0x04
-
-nonmatching D_8006AB98, 0x4
-
-dlabel D_8006AB98
-    /* 8006AB98 */ .space 0x04
-
-nonmatching D_8006AB9C, 0x4
-
-dlabel D_8006AB9C
-    /* 8006AB9C */ .space 0x04
-
-nonmatching D_8006ABA0, 0x4
-
-dlabel D_8006ABA0
-    /* 8006ABA0 */ .space 0x04
-
-nonmatching D_8006ABA4, 0x4
-
-dlabel D_8006ABA4
-    /* 8006ABA4 */ .space 0x04
+dlabel collData
+    /* 8006AB70 */ .space 0x38
 
 nonmatching D_8006ABA8, 0x2
 
