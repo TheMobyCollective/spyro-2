@@ -17,6 +17,13 @@ if(a > 0x800) a -= 0x1000
 
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
+extern short D_80061BD8[];  /* Sine lookup table. */
+extern short D_80061C58[];  /* Cosine lookup table. */
+
+#define FIXED_MUL(x, y) (((x) * (y)) >> 12)
+#define SINE_8(x) D_80061BD8[(x)]
+#define COSINE_8(x) D_80061C58[(x)]
+
 typedef struct {
   int x, y;
 } Vector2D;

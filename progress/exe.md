@@ -155,7 +155,7 @@
 - [x] func_800375C8
 - [ ] func_80037608
 - [ ] func_800379F4
-- [ ] func_80037BB0
+- [x] func_80037BB0
 - [x] func_80037C80
 - [ ] func_80037C88
 - [ ] func_80037DA8
@@ -163,7 +163,7 @@
 - [ ] func_80037FCC
 - [x] func_800381EC
 - [x] func_80038238
-- [ ] func_80038290
+- [x] func_80038290
 - [ ] func_80038388
 - [x] func_800384B4
 - [x] func_8003853C
@@ -171,12 +171,12 @@
 - [x] func_800385D8
 - [x] func_800385F8
 - [x] func_80038604
-- [ ] func_8003869C
-- [ ] func_8003873C
+- [x] func_8003869C
+- [x] func_8003873C
 - [ ] func_80038844
 - [x] func_8003891C
 - [x] func_8003898C
-- [ ] func_80038A0C
+- [x] func_80038A0C
 - [ ] func_80038ACC
 - [ ] func_80038B9C
 - [ ] func_80038C44
@@ -197,7 +197,7 @@
 - [ ] func_8003A568
 - [ ] func_8003A86C
 - [ ] func_8003A98C
-- [ ] func_8003ACD4
+- [x] func_8003ACD4
 - [ ] func_8003AD84
 - [ ] func_8003B164
 - [ ] func_8003B77C

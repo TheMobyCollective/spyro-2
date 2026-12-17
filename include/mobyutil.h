@@ -41,4 +41,30 @@ typedef struct {
 
 extern CollisionData collData; // D_8006AB70, this type name is probably inaccurate
 
+typedef struct {
+    short m_NodeCount;
+    unsigned char m_CurrentNode;
+    char unk_0x2[4];  // No clue, padding? Usually 0
+    short m_Reversed; // Path traversal: -1 = normal, 1 = reversed
+    struct {
+        Vector3D m_Position;
+        int unk_0xC; // Padding I assume
+    } m_Nodes[1];
+} PathData;
+
+typedef struct {
+    char model; // animation state
+    char zAngle;
+    char zOffset;
+    char colour;
+} TalkTextData;
+
+extern TalkTextData D_80063500[7]; // [ARRAY / STRUCT] TriangleToTalkData
+extern Moby* (*D_800670B4)(int, Moby*); // spawn moby
+
+extern int D_80067018;
+
+extern short D_80061BD8[];  /* Sine lookup table. */
+extern short D_80061C58[];  /* Cosine lookup table. */
+
 #endif

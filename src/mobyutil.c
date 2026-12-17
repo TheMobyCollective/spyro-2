@@ -20,7 +20,37 @@ INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80037608);
 
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_800379F4);
 
-INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80037BB0);
+// https://decomp.me/scratch/b6meN
+//INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80037BB0);
+
+int func_80037BB0(Vector3D *pPoint) {
+    Vector3D distance;
+    Vector3D rayStart;
+    Vector3D rayEnd;
+    int raySegments;
+    int magnitude;
+    int i;
+
+    VecSub(&distance, &g_Spyro.m_Position, pPoint);
+    magnitude = VecMagnitude(&distance, 1);
+    raySegments = magnitude >> 10; // div by 1024
+    VecScaleToLength(&distance, magnitude, 1024);
+    VecCopy(&rayStart, pPoint);
+
+
+
+    for (i = 0; i < raySegments; i++) {
+        VecAdd(&rayEnd, &rayStart, &distance);
+
+        // Look if we've got a collision ColTraceRay
+        if (func_8003CE94(&rayStart, &rayEnd))
+            return 0; // If we did, return it
+
+            VecCopy(&rayStart, &rayEnd); // Advance the ray
+    }
+
+    return 1;
+}
 
 // https://decomp.me/scratch/W7wWm
 //INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80037C80);
@@ -60,7 +90,21 @@ int func_80038238(Moby* arg0, int arg1) {
     return x;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038290);
+// https://decomp.me/scratch/jMpbU
+//INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038290);
+
+int func_80038290(Moby* arg0, int arg1, int arg2, int arg3, int arg4) {
+    Vector3D sp18;
+
+    if      (D_80067018 == 3) arg1 += arg1 >> 1;
+    else if (D_80067018 == 4) arg1 *= 2;
+
+    sp18.x = (D_80061C58[arg0->angle.yaw] * arg1) >> 0xC;
+    sp18.y = (D_80061BD8[arg0->angle.yaw] * arg1) >> 0xC;
+    sp18.z = 0;
+    VecAdd(&sp18, &sp18, &arg0->position);
+    return func_8003BB14(arg0, &sp18, arg3, arg2, arg4);
+}
 
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038388);
 
@@ -123,9 +167,46 @@ void func_80038604(Angle* arg0) {
     arg0->pitch = (char) -Atan2(collData.D_8006AB88.z, collData.D_8006AB88.x, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003869C);
+// https://decomp.me/scratch/7bLvP
+//INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003869C);
 
-INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003873C);
+int func_8003869C(PathData *pPathData) {
+    int furthestNodeDistance = 0;
+    int furthestNodeIndex = 0;
+    int i;
+
+    for (i = 0; i < pPathData->m_NodeCount; i++) {
+        int distance = OctDistance(&g_Spyro.m_Position, &pPathData->m_Nodes[i].m_Position);
+        if (distance > furthestNodeDistance) {
+            furthestNodeDistance = distance;
+            furthestNodeIndex = i;
+        }
+    }
+
+    return furthestNodeIndex;
+}
+
+//INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003873C);
+
+int func_8003873C(Vector3D *point, Vector3D *rect) {
+    // The stack usage here is insane
+    Vector3D diff2;
+    Vector3D diff;
+    int z = rect[1].z;
+
+    VecSub(&diff, point, rect);
+
+    diff2.x = FIXED_MUL(diff.x, COSINE_8(z)) - FIXED_MUL(diff.y, SINE_8(z));
+    diff2.y = FIXED_MUL(diff.x, SINE_8(z)) + FIXED_MUL(diff.y, COSINE_8(z));
+
+    diff2.x = ABS(diff2.x);
+    diff2.y = ABS(diff2.y);
+
+    if (diff2.x < rect[1].x && diff2.y < rect[1].y)
+        return 1;
+
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038844);
 
@@ -151,7 +232,28 @@ int func_8003898C(int low, int high) {
     return -out;
 }
 
-INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038A0C);
+// https://decomp.me/scratch/RHZNm
+//INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038A0C);
+
+int func_80038A0C(Vector3D *pPos, PathData *pPathData, int *pNodeIndexOut) {
+    int closestNodeDistance = 0xffffff;
+    int closestNodeIndex = 0;
+    int i;
+
+    for (i = 0; i < pPathData->m_NodeCount; i++) {
+        int distance = OctDistance(pPos, &pPathData->m_Nodes[i].m_Position);
+        if (distance < closestNodeDistance) {
+            closestNodeDistance = distance;
+            closestNodeIndex = i;
+        }
+    }
+
+    if (pNodeIndexOut != nullptr) {
+        *pNodeIndexOut = closestNodeIndex;
+    }
+
+    return closestNodeDistance;
+}
 
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038ACC);
 
@@ -174,6 +276,7 @@ INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038E6C);
 
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_80038F90);
 
+// Seems to break decomp.me
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003912C);
 
 // https://decomp.me/scratch/kCKO0
@@ -233,7 +336,24 @@ INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003A86C);
 
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003A98C);
 
-INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003ACD4);
+// https://decomp.me/scratch/bNKTv
+//INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003ACD4);
+
+// Spawn "Tri TO TALK" text
+void func_8003ACD4(Moby* arg0) {
+    int var_s1;
+    Moby* temp_v0;
+
+    for (var_s1 = 0; var_s1 < 7; var_s1++) {
+        temp_v0 = D_800670B4(0x137, arg0);
+        *(Moby**)temp_v0->mobyTag = arg0;
+        temp_v0->animationState.id = D_80063500[var_s1].model;
+        temp_v0->substate = (char)var_s1;
+        temp_v0->position.z = temp_v0->position.z - 0xA00;
+        temp_v0->colour.r = D_80063500[var_s1].colour;
+        temp_v0->unknown4 = 4;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003AD84);
 
@@ -261,6 +381,7 @@ int func_8003C99C(Vector3D *arg0, Plane *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003CA00);
 
+// SpawnMobySparkle in Spyro 1
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003CAFC);
 
 INCLUDE_ASM("asm/nonmatchings/mobyutil", func_8003CBF0);
