@@ -59,9 +59,9 @@
 - [x] func_8004D158
 - [ ] func_8004D1BC
 - [ ] func_8004D2D8
-- [ ] func_8004D348
-- [ ] func_8004D3FC
-- [ ] func_8004D508
+- [x] func_8004D348
+- [x] func_8004D3FC
+- [x] func_8004D508
 - [ ] func_8004D604
 - [ ] func_8004D748
 - [ ] func_8004D810
@@ -352,7 +352,7 @@
 - [x] func_8001A6F8
 - [ ] func_8001A79C
 - [x] func_8001A910
-- [ ] func_8001A9B0
+- [x] func_8001A9B0
 - [ ] func_8001AAA4
 - [x] func_8001AC20
 - [ ] func_8001AC40

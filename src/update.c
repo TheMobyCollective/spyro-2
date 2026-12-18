@@ -164,7 +164,36 @@ void func_8001A910(void) {
     func_80050AAC();
 }
 
-INCLUDE_ASM("asm/nonmatchings/update", func_8001A9B0);
+// https://decomp.me/scratch/f7Bd3
+//INCLUDE_ASM("asm/nonmatchings/update", func_8001A9B0);
+
+void func_8001A9B0(void) {
+    int temp_v1;
+
+    switch (D_80066EE8) {                           /* irregular */
+        case 0x63:
+            D_80066EEC = 1;
+            if (D_80067048 != -1) {
+                func_80019230(0);
+                temp_v1 = D_80067048;
+                D_80067048 = -1;
+                D_80066EEC = 0;
+                D_80066F90 = temp_v1;
+            } else {
+                func_80019230(0x10);
+            }
+            D_80067128 = 0;
+            D_80066EE8 = D_80066EE8 + 1;
+            return;
+        case 0x64:
+            D_80067128 += D_80067018;
+            func_8001D658();
+            return;
+        default:
+            func_credits_8006D96C();
+            return;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/update", func_8001AAA4);
 

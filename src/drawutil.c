@@ -63,11 +63,43 @@ INCLUDE_ASM("asm/nonmatchings/drawutil", func_8004D1BC);
 
 INCLUDE_ASM("asm/nonmatchings/drawutil", func_8004D2D8);
 
-INCLUDE_ASM("asm/nonmatchings/drawutil", func_8004D348);
+// https://decomp.me/scratch/DkMDj
+//INCLUDE_ASM("asm/nonmatchings/drawutil", func_8004D348);
 
-INCLUDE_ASM("asm/nonmatchings/drawutil", func_8004D3FC);
+void func_8004D348(int arg0, int arg1, int arg2, int arg3) {
+    func_8004D104(0x18);
+    func_8004D2D8(arg0, arg1, arg2, arg3);
+    func_8004D1BC(arg0, arg2, arg1, arg2);
+    func_8004D1BC(arg1, arg2, arg1, arg3);
+    func_8004D1BC(arg1, arg3, arg0, arg3);
+    func_8004D1BC(arg0, arg3, arg0, arg2);
+}
 
-INCLUDE_ASM("asm/nonmatchings/drawutil", func_8004D508);
+// https://decomp.me/scratch/ceBQ1
+//INCLUDE_ASM("asm/nonmatchings/drawutil", func_8004D3FC);
+
+void func_8004D3FC(int arg0, int arg1, int arg2, int arg3) {
+    func_8004D104(0x18);
+    func_8004D2D8(arg0, arg1, arg2 + 8, arg3 - 8);
+    func_8004D2D8(arg0 + 0xC, arg1 - 0xC, arg2, arg2 + 8);
+    func_8004D2D8(arg0 + 0xC, arg1 - 0xC, arg3 - 8, arg3);
+    func_800520CC(&D_800635AC[0], arg0, arg2, 0xB);
+    func_800520CC(&D_800635AC[1], arg1 - 0xC, arg2, 0xB);
+    func_800520CC(&D_800635AC[2], arg0, arg3 - 8, 0xB);
+    func_800520CC(&D_800635AC[3], arg1 - 0xC, arg3 - 8, 0xB);
+}
+
+// https://decomp.me/scratch/9SZHG
+//INCLUDE_ASM("asm/nonmatchings/drawutil", func_8004D508);
+
+void func_8004D508(int arg0, int arg1, int arg2, int arg3) {
+    func_8004D104(0x18);
+    func_8004D2D8(arg0 + 3, arg1 - 3, arg2, arg2 + 1);
+    func_8004D2D8(arg0 + 1, arg1 - 1, arg2 + 1, arg2 + 2);
+    func_8004D2D8(arg0, arg1, arg2 + 2, arg3 - 2);
+    func_8004D2D8(arg0 + 1, arg1 - 1, arg3 - 2, arg3 - 1);
+    func_8004D2D8(arg0 + 3, arg1 - 3, arg3 - 1, arg3);
+}
 
 INCLUDE_ASM("asm/nonmatchings/drawutil", func_8004D604);
 

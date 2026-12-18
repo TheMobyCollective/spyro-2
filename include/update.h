@@ -94,4 +94,10 @@ extern int (*D_800670F0)();
 
 void func_800504A8(); // UpdateParts() - to check
 
+void func_80019230(int);                                 /* extern */
+void func_8001D658();                                  /* extern */
+void func_credits_8006D96C();                          /* extern */
+
+extern short D_80067048;
+
 #endif

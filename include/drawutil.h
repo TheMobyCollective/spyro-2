@@ -1,6 +1,8 @@
 #ifndef __DRAWUTIL_H
 #define __DRAWUTIL_H
 
+#include "hud.h"
+
 typedef struct
 {
     short x;
@@ -43,5 +45,12 @@ void func_80059FBC(int);                                 /* extern */
 void func_8005A0FC(int, int);                            /* extern */
 int func_8005A15C(int);                               /* extern */
 extern int D_80069918;
+
+void func_8004D104(int);                                 /* extern */
+void func_8004D1BC(int, int, int, int);                    /* extern */
+void func_8004D2D8(int, int, int, int);                    /* extern */
+
+unsigned int * func_800520CC(SpriteInfo*, int, int, int);                   /* extern */
+extern int D_800635AC[4];
 
 #endif
