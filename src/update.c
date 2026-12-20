@@ -1,8 +1,10 @@
 #include "common.h"
 #include "camera.h"
+#include "draw.h"
 #include "update.h"
 #include "spu.h"
 #include "init.h"
+
 
 INCLUDE_ASM("asm/nonmatchings/update", func_800159C8);
 
@@ -15,10 +17,10 @@ INCLUDE_ASM("asm/nonmatchings/update", func_80016328);
 // https://decomp.me/scratch/e0p81
 //INCLUDE_ASM("asm/nonmatchings/update", func_80017164);
 void func_80017164(void) {
-    D_800698F0 = 0;
-    D_800698EC = 0;
-    D_800698F8 = 0;
-    D_800698FC = 0;
+    g_DrawUpdateState.field_04 = 0;
+    g_DrawUpdateState.field_00 = 0;
+    g_DrawUpdateState.field_0C = 0;
+    g_DrawUpdateState.field_10 = 0;
     D_800681C8 = 3;
     func_80050AAC();
     D_80068304 = 1;
@@ -28,8 +30,8 @@ void func_80017164(void) {
 //INCLUDE_ASM("asm/nonmatchings/update", func_800171BC);
 void func_800171BC(void) {
     func_80017164();
-    D_800698F0 = 1;
-    D_800698EC = 1;
+    g_DrawUpdateState.field_04 = 1;
+    g_DrawUpdateState.field_00 = 1;
     D_80066F68 = 0xFF;
     D_800670C8 = 1;
     func_8001B3C8(&D_80067414, 0, 0x248);
@@ -44,16 +46,16 @@ void func_800175A4(void) {
     int var_a0;
     int var_v1;
 
-    D_800698F0 = 0;
-    D_800698F4 = 0;
-    D_800698EC = 0;
-    D_800698F8 = 0;
+    g_DrawUpdateState.field_04 = 0;
+    g_DrawUpdateState.field_08 = 0;
+    g_DrawUpdateState.field_00 = 0;
+    g_DrawUpdateState.field_0C = 0;
     var_a0 = 0;
     if (D_80066F90 == 0xB) {
         var_a0 = D_8006B084[0] == 0;
     }
-    D_800698FC = var_a0;
-    D_80069914 = 0;
+    g_DrawUpdateState.field_10 = var_a0;
+    g_DrawUpdateState.field_28 = 0;
     D_800681C8 = 4;
     func_800539A8();
     func_800543A8();
@@ -79,10 +81,10 @@ void func_80019230(int arg0) {
 
     var_a0 = arg0;
     D_800681C8 = 5;
-    D_800698F0 = 0;
-    D_800698EC = 0;
-    D_8006991C = 0;
-    D_800698FC = (int) *(&D_80063264 + var_a0);
+    g_DrawUpdateState.field_04 = 0;
+    g_DrawUpdateState.field_00 = 0;
+    g_DrawUpdateState.field_30 = 0;
+    g_DrawUpdateState.field_10 = (int) *(&D_80063264 + var_a0);
     D_80066EEC = (int) *(&D_80063250 + var_a0);
     if ((var_a0 == 7) && (D_8006B08D != 0)) {
         var_a0 = 9;
@@ -90,7 +92,7 @@ void func_80019230(int arg0) {
     if ((var_a0 == 0xB) && (D_8006B099 != 0)) {
         var_a0 = 0xD;
     }
-    D_800698F4 = var_a0;
+    g_DrawUpdateState.field_08 = var_a0;
     if (var_a0 != 0) {
         D_80066F90 = (int) *(&D_8006323C + var_a0);
     }
@@ -116,8 +118,8 @@ INCLUDE_ASM("asm/nonmatchings/update", func_80019C40);
 // https://decomp.me/scratch/ESf4v
 //INCLUDE_ASM("asm/nonmatchings/update", func_8001A290);
 void func_8001A290(void) {
-    D_800698F0 = 0;
-    D_800698EC = 0;
+    g_DrawUpdateState.field_04 = 0;
+    g_DrawUpdateState.field_00 = 0;
     D_80066EEC = 0;
     D_80067E04 = 0;
     D_800681C8 = 8;
@@ -132,7 +134,7 @@ INCLUDE_ASM("asm/nonmatchings/update", func_8001A2FC);
 //INCLUDE_ASM("asm/nonmatchings/update", func_8001A6F8);
 void func_8001A6F8(void) {
     D_800681C8 = 9;
-    D_800698F0 = 0;
+    g_DrawUpdateState.field_04 = 0;
     D_80066F68 = 0;
     if ((D_80066F90 != 0xB) || (D_8006B084[0] != 0)) {
         D_8006715C = D_80064B84[D_80066F54];
