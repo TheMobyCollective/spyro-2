@@ -4,7 +4,7 @@
 #include "update.h"
 #include "spu.h"
 #include "init.h"
-
+#include "cheat.h"
 
 INCLUDE_ASM("asm/nonmatchings/update", func_800159C8);
 
