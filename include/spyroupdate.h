@@ -68,7 +68,6 @@ extern int D_80067024;
 extern void (*D_80067070)(int arg0);
 extern void (*D_80067074)(void);
 extern void (*D_800670A8)(int arg0);
-extern unsigned char *(*D_800670B4)(int arg0, int arg1);
 
 typedef union {
     Vector3D *vector;

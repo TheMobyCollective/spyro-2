@@ -434,7 +434,7 @@ void func_8002A78C(void) {
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002AAFC);
 int func_8002AAFC(int commandIndex, int mode) {
     unsigned char *commandEntry;
-    unsigned char *effectObject;
+    Moby *effectMoby;
     int *commandData;
     int *statusValuePtr;
     unsigned char commandType;
@@ -540,11 +540,11 @@ int func_8002AAFC(int commandIndex, int mode) {
                     &g_Spyro.m_Vector_0xE0
                 );
 
-                effectObject = D_800670B4(0x2CC, 0);
+                effectMoby = D_800670B4(0x2CC, nullptr);
 
-                if (effectObject != nullptr) {
+                if (effectMoby != nullptr) {
                     VecCopy(
-                        (Vector3D *)(effectObject + 0xC),
+                        &effectMoby->position,
                         &g_Spyro.m_Position
                     );
 
@@ -554,7 +554,7 @@ int func_8002AAFC(int commandIndex, int mode) {
                         0
                     );
 
-                    effectObject[0x46] = (unsigned char)effectAngle;
+                    effectMoby->angle.yaw = (unsigned char)effectAngle;
                 }
 
                 return 1;
@@ -575,11 +575,11 @@ int func_8002AAFC(int commandIndex, int mode) {
                     &g_Spyro.m_Vector_0x11C
                 );
 
-                effectObject = D_800670B4(0x2CC, 0);
+                effectMoby = D_800670B4(0x2CC, nullptr);
 
-                if (effectObject != nullptr) {
+                if (effectMoby != nullptr) {
                     VecCopy(
-                        (Vector3D *)(effectObject + 0xC),
+                        &effectMoby->position,
                         &g_Spyro.m_Position
                     );
 
@@ -589,7 +589,7 @@ int func_8002AAFC(int commandIndex, int mode) {
                         0
                     );
 
-                    effectObject[0x46] = (unsigned char)effectAngle;
+                    effectMoby->angle.yaw = (unsigned char)effectAngle;
                 }
 
                 return 1;
@@ -1602,7 +1602,7 @@ void func_8002CC88(void) {
     collisionScratch.effectQueryPosition[2] += 0x264;
 
     effectQueryResult = func_8003EE84(
-        collisionScratch.effectQueryPosition,
+        (Vector3D *)collisionScratch.effectQueryPosition,
         0x4C8
     );
 
