@@ -479,10 +479,10 @@ int func_80051548(int soundId, Vector3D *position) {
   volume = 0;
 
   // Camera modes 9 and 10 use the camera's position.
-  if (((unsigned int)g_Camera.m_CameraMode - 9u) < 2u) {
+  if (g_Camera.m_CameraMode == 9 || g_Camera.m_CameraMode == 10) {
     VecSub(&vec, position, &g_Camera.m_Position);
   } else {
-    VecSub(&vec, position, &g_Spyro);
+    VecSub(&vec, position, &g_Spyro.m_Position);
   }
 
   // Calculate the shifted distance between the two positions.
