@@ -3026,7 +3026,7 @@ void func_800313E4(void) {
 
 // https://decomp.me/scratch/z8lGX
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_80031468);
-void func_80031468(unsigned char *sourceData) {
+void func_80031468(Moby *pMoby) {
     Vector3D workingVector;
     int spyroState;
     int directionAngle;
@@ -3049,7 +3049,7 @@ void func_80031468(unsigned char *sourceData) {
             return;
         }
 
-        g_Spyro.m_0x218 = sourceData;
+        g_Spyro.m_0x218 = pMoby;
         g_Spyro.m_0x20C |= 0x10000800;
 
         return;
@@ -3062,7 +3062,7 @@ void func_80031468(unsigned char *sourceData) {
     VecSub(
         &workingVector,
         &g_Spyro.m_Position,
-        (Vector3D *)((char *)D_80066F78 + 0xC)
+        &D_80066F78->position
     );
 
     // Store the angle derived from the calculated vector.
@@ -3075,11 +3075,11 @@ void func_80031468(unsigned char *sourceData) {
     g_Spyro.m_0x238 = directionAngle;
 
     // Calculate the X component using the source's indexed table value.
-    tableValue = D_80061C58[((unsigned char *)sourceData)[0x46]];
+    tableValue = D_80061C58[pMoby->angle.yaw];
     workingVector.x = (tableValue * 13) >> 5;
 
     // Calculate the Y component using the corresponding table.
-    tableValue = D_80061BD8[((unsigned char *)sourceData)[0x46]];
+    tableValue = D_80061BD8[pMoby->angle.yaw];
     workingVector.y = (tableValue * 13) >> 5;
 
     workingVector.z = 0;
@@ -3088,7 +3088,7 @@ void func_80031468(unsigned char *sourceData) {
     VecAdd(
         &g_Spyro.m_Vector_0x22C,
         &workingVector,
-        (Vector3D *)((char *)sourceData + 0xC)
+        &pMoby->position
     );
 
     // Clear the temporary source pointer.

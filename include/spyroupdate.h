@@ -54,7 +54,6 @@ extern unsigned char D_80066E7C;
 extern unsigned char **D_80066F24;
 extern unsigned char *D_80066F38;
 extern int D_80066F54;
-extern unsigned char *D_80066F78;
 extern int D_80066F90;
 
 extern void (*D_80066FC4)(void);

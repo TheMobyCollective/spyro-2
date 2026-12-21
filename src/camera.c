@@ -2839,7 +2839,7 @@ int func_8001FA58(void)
         );
 
         g_Camera.m_0x6C =
-            (((unsigned char *)D_80066F78)[0x46] << 4) + 0x800;
+            (D_80066F78->angle.yaw << 4) + 0x800;
 
         func_8001ECCC(
             &g_Camera.m_CameraPositions[5],
@@ -3194,15 +3194,15 @@ void func_800216D8(int mode)
         g_Camera.unk_0x5C = 0;        
         
         pathOffset.x =
-            (D_80061C58[D_80066F78[0x46]] * 13) >> 5;
+            (D_80061C58[D_80066F78->angle.yaw] * 13) >> 5;
         pathOffset.y =
-            (D_80061BD8[D_80066F78[0x46]] * 13) >> 5;
+            (D_80061BD8[D_80066F78->angle.yaw] * 13) >> 5;
         pathOffset.z = 0x164;
 
         VecAdd(
             &pathOffset,
             &pathOffset,
-            (Vector3D *)(D_80066F78 + 0xC)
+            &D_80066F78->position
         );
 
         collisionResult = func_8003EE84(
@@ -3228,7 +3228,7 @@ void func_800216D8(int mode)
 
         playerPosition.z -= 0x124;
         
-        lookAngleOffset = (D_80066F78[0x46] << 4) + 0x800;
+        lookAngleOffset = (D_80066F78->angle.yaw << 4) + 0x800;
 
         direction =
             (g_Camera.m_CameraPositions[0].pos.azimuth -
