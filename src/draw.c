@@ -10,14 +10,14 @@ INCLUDE_ASM("asm/nonmatchings/draw", func_80013BC4);
 //INCLUDE_ASM("asm/nonmatchings/draw", func_80014504);
 
 void func_80014504(void) {
-    if ((D_800698F0 == 1) || (D_800698F0 >= 3)) {
+    if ((g_DrawUpdateState.field_04 == 1) || (g_DrawUpdateState.field_04 >= 3)) {
         D_80069941 = 0;
         D_80069942 = 0;
         D_80069943 = 0;
         D_800699B5 = 0;
         D_800699B6 = 0;
         D_800699B7 = 0;
-        if ((D_800698F8 != 0) && (D_800698EC != 0)) {
+        if ((g_DrawUpdateState.field_0C != 0) && (g_DrawUpdateState.field_00 != 0)) {
             func_8004D104(0x38);
             func_80052B88();
         }
@@ -45,7 +45,7 @@ void func_800153F8(void) {
 //INCLUDE_ASM("asm/nonmatchings/draw", func_80015430);
 
 void func_80015430() {
-    switch (D_800698F0) {
+    switch (g_DrawUpdateState.field_04) {
         case 0:
         case 4:
             func_800155A0(0xD);
@@ -62,7 +62,7 @@ void func_80015430() {
 //INCLUDE_ASM("asm/nonmatchings/draw", func_80015494);
 
 void func_80015494() {
-    switch (D_800698F0) {
+    switch (g_DrawUpdateState.field_04) {
         case 0:
         case 4:
             func_800155A0(0xD);
@@ -78,11 +78,11 @@ void func_80015494() {
 //INCLUDE_ASM("asm/nonmatchings/draw", func_800154F8);
 
 void func_800154F8(void) {
-    if (D_800698F0 == 0) {
+    if (g_DrawUpdateState.field_04 == 0) {
         func_800155A0(0x3D);
         return;
     }
-    if (D_800698F0 < 3) {
+    if (g_DrawUpdateState.field_04 < 3) {
         func_titlescreen_and_loading_800733B0();
     }
 }

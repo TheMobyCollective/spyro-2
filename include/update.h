@@ -6,13 +6,9 @@ void func_titlescreen_and_loading_80079DF0();          /* extern */
 void func_80050AAC();                                  /* extern */
 extern int D_800681C8;
 extern int D_80068304;
-extern int D_800698EC;
-extern int D_800698F0;
-extern int D_800698F8;
-extern int D_800698FC;
 
 void func_80017164();                                  /* extern */
-void func_8001B3C8(int*, int, int);                          /* extern */
+void func_8001B3C8(void*, int, int);                          /* extern */ //  Memset from stdutil.s  
 extern int D_80066F68;
 extern int D_800670C8;
 extern int unsavedData;
@@ -23,16 +19,14 @@ extern int D_80066F90;
 extern int D_8006715C;
 extern int D_80067E04;
 
-extern unsigned char D_80064B84;
+extern unsigned char D_80064B84[32];
 extern int D_80066F54;
-extern unsigned char D_8006B084;
+extern unsigned char D_8006B084[8];
 
-void func_800539A8(int);                               /* extern */
+void func_800539A8(void);                               /* extern */
 void func_800543A8();                                  /* extern */
 extern char D_8006470C;
 extern int D_80066F60;
-extern int D_800698F4;
-extern int D_80069914;
 
 void func_8004D158(int);                                 /* extern */
 void func_80050AAC();                                  /* extern */
@@ -40,7 +34,6 @@ extern char D_8006323C;
 extern char D_80063250;
 extern char D_80063264;
 extern int D_80066FD0;
-extern int D_8006991C;
 extern char D_80069941;
 extern char D_80069942;
 extern char D_80069943;
@@ -63,7 +56,6 @@ void func_8001A79C();                                  /* extern */
 void func_8001A9B0();                                  /* extern */
 void func_8001AC20();                                  /* extern */
 void func_8001AF18();                                  /* extern */
-void func_8001B050(short);                                 /* extern */
 void func_80050D38();                                  /* extern */
 void func_titlescreen_and_loading_800742F8();          /* extern */
 extern void (*D_80066F84)();
@@ -97,7 +89,5 @@ void func_800504A8(); // UpdateParts() - to check
 void func_80019230(int);                                 /* extern */
 void func_8001D658();                                  /* extern */
 void func_credits_8006D96C();                          /* extern */
-
-extern short D_80067048;
 
 #endif

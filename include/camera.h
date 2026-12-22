@@ -226,9 +226,6 @@ extern int D_80061564;
 extern int D_80066F5C;
 extern int D_80066F68;  /* Camera transition fade value. */
 
-/* Object data used by camera mode 18. */
-extern unsigned char *D_80066F78;
-
 /* Camera timer increment. */
 extern int D_80067018;
 

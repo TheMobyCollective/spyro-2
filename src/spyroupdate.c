@@ -1,5 +1,6 @@
 #include "common.h"
 #include "spyroupdate.h"
+#include "spu.h"
 #include "camera.h"
 #include "tracers.h"
 #include "pad.h"
@@ -434,7 +435,7 @@ void func_8002A78C(void) {
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_8002AAFC);
 int func_8002AAFC(int commandIndex, int mode) {
     unsigned char *commandEntry;
-    unsigned char *effectObject;
+    Moby *effectMoby;
     int *commandData;
     int *statusValuePtr;
     unsigned char commandType;
@@ -540,11 +541,11 @@ int func_8002AAFC(int commandIndex, int mode) {
                     &g_Spyro.m_Vector_0xE0
                 );
 
-                effectObject = D_800670B4(0x2CC, 0);
+                effectMoby = D_800670B4(0x2CC, nullptr);
 
-                if (effectObject != nullptr) {
+                if (effectMoby != nullptr) {
                     VecCopy(
-                        (Vector3D *)(effectObject + 0xC),
+                        &effectMoby->position,
                         &g_Spyro.m_Position
                     );
 
@@ -554,7 +555,7 @@ int func_8002AAFC(int commandIndex, int mode) {
                         0
                     );
 
-                    effectObject[0x46] = (unsigned char)effectAngle;
+                    effectMoby->angle.yaw = (unsigned char)effectAngle;
                 }
 
                 return 1;
@@ -575,11 +576,11 @@ int func_8002AAFC(int commandIndex, int mode) {
                     &g_Spyro.m_Vector_0x11C
                 );
 
-                effectObject = D_800670B4(0x2CC, 0);
+                effectMoby = D_800670B4(0x2CC, nullptr);
 
-                if (effectObject != nullptr) {
+                if (effectMoby != nullptr) {
                     VecCopy(
-                        (Vector3D *)(effectObject + 0xC),
+                        &effectMoby->position,
                         &g_Spyro.m_Position
                     );
 
@@ -589,7 +590,7 @@ int func_8002AAFC(int commandIndex, int mode) {
                         0
                     );
 
-                    effectObject[0x46] = (unsigned char)effectAngle;
+                    effectMoby->angle.yaw = (unsigned char)effectAngle;
                 }
 
                 return 1;
@@ -621,7 +622,7 @@ int func_8002AAFC(int commandIndex, int mode) {
             g_Spyro.m_0x25C = 0x5A;
 
             if (g_Spyro.m_Timer < 0 || --g_Spyro.m_Timer < 0) {
-                if (*(int *)((unsigned char *)D_80068C94 + 0x124) != 0) {
+                if (*(int *)(D_80068C94[0] + 0x124) != 0) {
                     func_800351D8(0x3A);
                 } else {
                     func_800351D8(0x1F);
@@ -679,7 +680,7 @@ int func_8002AAFC(int commandIndex, int mode) {
                 }
             }
 
-            if (*(int *)((unsigned char *)D_80068C94 + 0x124) != 0) {
+            if (*(int *)(D_80068C94[0] + 0x124) != 0) {
                 func_800351D8(0x3A);
                 return 1;
             }
@@ -801,7 +802,7 @@ int func_8002B0B8(void) {
             event = 0x17;
         } else if (flags & 0x8) {
             if (g_Spyro.m_Timer < 0) {
-                if (*(int *)((char *)D_80068C94 + 0x124) != 0) {
+                if (*(int *)(D_80068C94[0] + 0x124) != 0) {
                     event = 0x3A;
                 } else {
                     event = 0x1F;
@@ -811,7 +812,7 @@ int func_8002B0B8(void) {
             }
         } else if (flags & 0x40) {
             if (g_Spyro.m_Timer >= 0 ||
-                *(int *)((char *)D_80068C94 + 0x128) == 0) {
+                *(int *)(D_80068C94[0] + 0x128) == 0) {
                 event = 0x38;
             } else {
                 event = 0x3B;
@@ -1602,7 +1603,7 @@ void func_8002CC88(void) {
     collisionScratch.effectQueryPosition[2] += 0x264;
 
     effectQueryResult = func_8003EE84(
-        collisionScratch.effectQueryPosition,
+        (Vector3D *)collisionScratch.effectQueryPosition,
         0x4C8
     );
 
@@ -2590,7 +2591,7 @@ void func_80030A6C(void) {
 
     if (g_Spyro.m_0x26C >= 0) {
         if (func_80050B20(
-                g_SoundTablePtr[6],
+                g_SoundTablePtr->underwater,
                 g_Spyro.m_0x26C
             ) != 0) {
             func_80050A40(g_Spyro.m_0x26C);
@@ -3026,7 +3027,7 @@ void func_800313E4(void) {
 
 // https://decomp.me/scratch/z8lGX
 //INCLUDE_ASM("asm/nonmatchings/spyroupdate", func_80031468);
-void func_80031468(unsigned char *sourceData) {
+void func_80031468(Moby *pMoby) {
     Vector3D workingVector;
     int spyroState;
     int directionAngle;
@@ -3049,7 +3050,7 @@ void func_80031468(unsigned char *sourceData) {
             return;
         }
 
-        g_Spyro.m_0x218 = sourceData;
+        g_Spyro.m_0x218 = pMoby;
         g_Spyro.m_0x20C |= 0x10000800;
 
         return;
@@ -3062,7 +3063,7 @@ void func_80031468(unsigned char *sourceData) {
     VecSub(
         &workingVector,
         &g_Spyro.m_Position,
-        (Vector3D *)((char *)D_80066F78 + 0xC)
+        &D_80066F78->position
     );
 
     // Store the angle derived from the calculated vector.
@@ -3075,11 +3076,11 @@ void func_80031468(unsigned char *sourceData) {
     g_Spyro.m_0x238 = directionAngle;
 
     // Calculate the X component using the source's indexed table value.
-    tableValue = D_80061C58[((unsigned char *)sourceData)[0x46]];
+    tableValue = D_80061C58[pMoby->angle.yaw];
     workingVector.x = (tableValue * 13) >> 5;
 
     // Calculate the Y component using the corresponding table.
-    tableValue = D_80061BD8[((unsigned char *)sourceData)[0x46]];
+    tableValue = D_80061BD8[pMoby->angle.yaw];
     workingVector.y = (tableValue * 13) >> 5;
 
     workingVector.z = 0;
@@ -3088,7 +3089,7 @@ void func_80031468(unsigned char *sourceData) {
     VecAdd(
         &g_Spyro.m_Vector_0x22C,
         &workingVector,
-        (Vector3D *)((char *)sourceData + 0xC)
+        &pMoby->position
     );
 
     // Clear the temporary source pointer.
@@ -4023,9 +4024,9 @@ void func_800347A4(void) {
 
         g_Spyro.m_0x28 = 0;
 
-        if (func_80050B20(g_SoundTablePtr[0x21], g_Spyro.m_0x264) == 0) {
-            g_Spyro.m_0x264 = func_80050720(g_SoundTablePtr[0x21], nullptr, 4);
-            g_Spyro.m_0x268 = g_SoundTablePtr[0x21];
+        if (func_80050B20(g_SoundTablePtr->unk21, g_Spyro.m_0x264) == 0) {
+            g_Spyro.m_0x264 = func_80050720(g_SoundTablePtr->unk21, nullptr, 4);
+            g_Spyro.m_0x268 = g_SoundTablePtr->unk21;
         }
         break;
 
@@ -4134,15 +4135,15 @@ void func_80034E0C(void) {
     int result;
 
     if ((unsigned int)(g_Spyro.m_0x58 - 0xB) < 2) {
-        if (func_80050B20(g_SoundTablePtr[6], g_Spyro.m_0x26C) == 0) {
+        if (func_80050B20(g_SoundTablePtr->underwater, g_Spyro.m_0x26C) == 0) {
             g_Spyro.m_0x26C = func_80050720(
-                g_SoundTablePtr[6],
+                g_SoundTablePtr->underwater,
                 nullptr,
                 4
             );
         }
     } else {
-        if (func_80050B20(g_SoundTablePtr[6], g_Spyro.m_0x26C) != 0) {
+        if (func_80050B20(g_SoundTablePtr->underwater, g_Spyro.m_0x26C) != 0) {
             func_80050A40(g_Spyro.m_0x26C);
             g_Spyro.m_0x26C = -1;
         }
@@ -4189,7 +4190,7 @@ void func_80034E0C(void) {
         case 13:
             if (g_Spyro.m_animationFrame_0x16 == 2 || g_Spyro.m_animationFrame_0x16 == 5) {
                 result = func_80050720(
-                    g_SoundTablePtr[0x12],
+                    g_SoundTablePtr->spyroStop,
                     nullptr,
                     0
                 );
@@ -4402,7 +4403,7 @@ void func_800351D8(int state) {
 
                 if (g_Spyro.m_0x50 != 0x14) {
                     func_80050720(
-                        ((unsigned char *)g_SoundTablePtr)[0x10],
+                        g_SoundTablePtr->spyroSkid,
                         0,
                         0);
                 }
@@ -4412,7 +4413,7 @@ void func_800351D8(int state) {
                 }
 
                 func_80050720(
-                    ((unsigned char *)g_SoundTablePtr)[0x10],
+                    g_SoundTablePtr->spyroSkid,
                     0,
                     0);
             }
@@ -4520,7 +4521,7 @@ void func_800351D8(int state) {
             g_Spyro.m_0x1BC = 0;
 
             func_80050720(
-                ((unsigned char *)g_SoundTablePtr)[0x22],
+                g_SoundTablePtr->jump,
                 0,
                 0);
             break;
@@ -4608,7 +4609,7 @@ void func_800351D8(int state) {
             g_Spyro.m_0x1BC = 1;
 
             func_80050720(
-                ((unsigned char *)g_SoundTablePtr)[2],
+                g_SoundTablePtr->bonk,
                 0,
                 0);
 
@@ -4666,7 +4667,7 @@ void func_800351D8(int state) {
 
             if (state == 0x38) {
                 func_80050720(
-                    ((unsigned char *)g_SoundTablePtr)[0x13],
+                    g_SoundTablePtr->unk13,
                     0,
                     0);
             }
@@ -4740,7 +4741,7 @@ void func_800351D8(int state) {
                     g_Spyro.m_0x58 == 12) {
 
                     func_80050720(
-                        ((unsigned char *)g_SoundTablePtr)[7],
+                        g_SoundTablePtr->waterSurface,
                         0,
                         0);
 
@@ -5219,7 +5220,7 @@ void func_80035D38(void) {
             }
 
             func_80050720(
-                ((unsigned char *)g_SoundTablePtr)[0x12],
+                g_SoundTablePtr->spyroStop,
                 0,
                 0);
 
@@ -5320,7 +5321,7 @@ void func_80035D38(void) {
             }
 
             func_80050720(
-                ((unsigned char *)g_SoundTablePtr)[0x12],
+                g_SoundTablePtr->spyroStop,
                 0,
                 0);
 
@@ -5384,7 +5385,7 @@ void func_80035D38(void) {
                     func_800351D8(0x15);
 
                     func_80050720(
-                        ((unsigned char *)g_SoundTablePtr)[0x22],
+                        g_SoundTablePtr->jump,
                         0,
                         0);
 
@@ -5397,7 +5398,7 @@ void func_80035D38(void) {
                 func_800351D8(0x15);
 
                 func_80050720(
-                    ((unsigned char *)g_SoundTablePtr)[0x22],
+                    g_SoundTablePtr->jump,
                     0,
                     0);
 
