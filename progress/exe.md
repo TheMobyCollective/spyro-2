@@ -109,7 +109,7 @@
 - [ ] func_80052960
 - [ ] func_80052B88
 - [ ] func_80052D84
-- [ ] func_80052FE4
+- [x] func_80052FE4
 - [ ] func_8005304C
 - [ ] func_80053454
 - [ ] func_8005389C
@@ -356,7 +356,7 @@
 - [ ] func_8001AAA4
 - [x] func_8001AC20
 - [ ] func_8001AC40
-- [ ] func_8001AF18
+- [x] func_8001AF18
 - [x] func_8001B050
 - [x] func_8001B140
 

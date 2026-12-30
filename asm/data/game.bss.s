@@ -217,6 +217,7 @@ nonmatching D_8006769F, 0x1
 dlabel D_8006769F
     /* 8006769F */ .space 0x01
 
+    /*HudPopup?*/
 nonmatching D_800676A0, 0x4
 
 dlabel D_800676A0

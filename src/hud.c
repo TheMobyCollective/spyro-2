@@ -13,6 +13,7 @@ void func_80051D00(SpriteInfo* arg0, int arg1) {
     arg0->clutY = arg1;
 }
 
+// https://decomp.me/scratch/QrESW
 INCLUDE_ASM("asm/nonmatchings/hud", func_80051D18);
 
 INCLUDE_ASM("asm/nonmatchings/hud", func_80051D94);
@@ -43,7 +44,22 @@ INCLUDE_ASM("asm/nonmatchings/hud", func_80052B88);
 
 INCLUDE_ASM("asm/nonmatchings/hud", func_80052D84);
 
-INCLUDE_ASM("asm/nonmatchings/hud", func_80052FE4);
+//INCLUDE_ASM("asm/nonmatchings/hud", func_80052FE4);
+
+Moby* func_80052FE4(void) {
+    Moby* temp_v0;
+
+    temp_v0 = D_800670B4(0x71, D_80066F78);
+    temp_v0->position.x = 0xF0;    //unkC
+    temp_v0->position.y = 0xEE;    //unk10
+    temp_v0->position.z = 0x880;    //unk14
+    temp_v0->angle.pitch = 0xC;    //unk45
+    temp_v0->angle.yaw = 0x20;    //unk54
+    temp_v0->colour.r = 2;    //unk46
+    temp_v0->lowDrawDistance = 0x80;    //unk4C
+    temp_v0->unknown4 = 0x20;    //unk47
+    return temp_v0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/hud", func_8005304C);
 

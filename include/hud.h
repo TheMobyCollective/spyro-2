@@ -1,5 +1,6 @@
 #ifndef __HUD_H
 #define __HUD_H
+#include "common.h"
 
 typedef struct {
     char x;
@@ -24,5 +25,8 @@ extern int D_800681C8;
 extern int D_8006A9A0;
 extern int D_8006A9A4;
 extern unsigned char D_8006ABF8;
+
+extern Moby* (*D_800670B4)(int, Moby*); // spawn moby
+extern Moby* D_80066F78;
 
 #endif

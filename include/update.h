@@ -90,4 +90,14 @@ void func_80019230(int);                                 /* extern */
 void func_8001D658();                                  /* extern */
 void func_credits_8006D96C();                          /* extern */
 
+void func_8001B050(enum UpdateFlags arg0);                                 /* extern */
+void func_8001D87C();                                  /* extern */
+void func_8002E304();                                  /* extern */
+int func_80031B94(Vector3D *targetPosition) ;                             /* extern */
+void func_800351D8(int state);                                 /* extern */
+extern int D_800670C8;
+extern DrawUpdateState g_DrawUpdateState;
+extern int D_800698F8;
+extern Vector3D D_8006B2C4;
+
 #endif

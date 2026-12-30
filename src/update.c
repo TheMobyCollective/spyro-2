@@ -207,7 +207,40 @@ void func_8001AC20(void) {
 
 INCLUDE_ASM("asm/nonmatchings/update", func_8001AC40);
 
-INCLUDE_ASM("asm/nonmatchings/update", func_8001AF18);
+// https://decomp.me/scratch/bgYzz
+//INCLUDE_ASM("asm/nonmatchings/update", func_8001AF18);
+
+void func_8001AF18(void) {
+    int temp_v0;
+
+    g_DrawUpdateState.field_00 = (int) (g_DrawUpdateState.field_00 + 1);
+    if (g_DrawUpdateState.field_04 != 0) {
+        func_8002E304();
+        if (g_DrawUpdateState.field_00 < 9) {
+            D_80066F68 = (8 - g_DrawUpdateState.field_00) << 5;
+        }
+        if (g_DrawUpdateState.field_00 < 0x21) {
+            g_Spyro.m_Position.z += 0x20;
+            g_Spyro.m_Rotation_0x0C.yaw += 8;
+        } else {
+            temp_v0 = func_80031B94(&D_8006B2C4);
+            g_Spyro.m_Rotation_0x0C.roll = 0;
+            g_Spyro.m_Rotation_0x0C.pitch = 0;
+            func_8001D87C();
+            if (temp_v0 == 0) {
+                func_800351D8(0);
+                D_800681C8 = 3;
+                g_DrawUpdateState.field_04 = 2;
+                g_DrawUpdateState.field_00 = 0;
+                D_800698F8 = 0;
+                D_80066F68 = 0;
+                D_800670C8 = 1;
+            }
+        }
+    }
+    func_8001B050(0x63);
+    D_80067008 += 1;
+}
 
 // https://decomp.me/scratch/yUF5A - 100%
 //INCLUDE_ASM("asm/nonmatchings/update", func_8001B050);
