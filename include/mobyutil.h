@@ -23,6 +23,7 @@ int func_8003EE84(Vector3D*, int);                            /* extern */
 extern int D_80067418;
 
 extern Moby* D_80066F14; // MobyArrayPointer
+extern Moby* D_80066F78;
 extern int D_80066F4C; // shrug... unsure of type
 extern unsigned short** D_800670E0; // fuck knows!
 

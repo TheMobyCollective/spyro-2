@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-void func_8001B3C8(int*, int, int);                          /* extern */
+void func_8001B3C8(void*, int, int);                          /* extern */ // Memset stdutil.s
 extern Particle* D_80066F18;
 extern Particle* D_80066FD8;
 extern int D_80067D00;

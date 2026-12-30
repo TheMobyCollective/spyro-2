@@ -1212,6 +1212,7 @@ dlabel D_800698E8
 
 nonmatching D_800698EC, 0x4
 
+dlabel g_DrawUpdateState
 dlabel D_800698EC
     /* 800698EC */ .space 0x04
 

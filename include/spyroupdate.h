@@ -54,21 +54,16 @@ extern unsigned char D_80066E7C;
 extern unsigned char **D_80066F24;
 extern unsigned char *D_80066F38;
 extern int D_80066F54;
-extern unsigned char *D_80066F78;
 extern int D_80066F90;
 
 extern void (*D_80066FC4)(void);
 
 extern void (*D_80067010)(void);
 extern int D_80067018;
-extern unsigned char *g_SoundTablePtr;
-// (g_SoundTablePtr + 0x4)
-extern int D_80067024;
 
 extern void (*D_80067070)(int arg0);
 extern void (*D_80067074)(void);
 extern void (*D_800670A8)(int arg0);
-extern unsigned char *(*D_800670B4)(int arg0, int arg1);
 
 typedef union {
     Vector3D *vector;
@@ -87,8 +82,6 @@ extern int D_800681C8;
 extern unsigned char D_80068238;
 extern int D_8006826C;
 extern int D_8006827C[15];
-
-extern void *D_80068C94;
 
 extern int D_80069894;
 extern unsigned char D_800698B8;

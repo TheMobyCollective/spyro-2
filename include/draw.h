@@ -6,9 +6,26 @@
 extern void func_800155A0(int);                                 /* extern */
 extern void func_8004D104(int);                                 /* extern */
 extern void func_80052B88();                                  /* extern */
-extern int D_800698EC;
-extern int D_800698F0;
-extern int D_800698F8;
+
+typedef struct {
+    int field_00; // 0x00: D_800698EC
+    int field_04; // 0x04: D_800698F0
+    int field_08; // 0x08: D_800698F4
+    int field_0C; // 0x0C: D_800698F8
+    int field_10; // 0x10: D_800698FC
+    int field_14; // 0x14: D_80069900
+    int field_18; // 0x18: D_80069904
+    int field_1C; // 0x1C: D_80069908
+    int field_20; // 0x20: D_8006990C
+    int field_24; // 0x24: D_80069910
+    int field_28; // 0x28: D_80069914
+    int field_2C; // 0x2C: D_80069918
+    int field_30; // 0x30: D_8006991C
+    int field_34; // 0x34: D_80069920
+    int field_38; // 0x38: D_80069924
+} DrawUpdateState;
+extern DrawUpdateState g_DrawUpdateState;
+
 extern char D_80069941;
 extern char D_80069942;
 extern char D_80069943;
@@ -17,7 +34,6 @@ extern char D_800699B6;
 extern char D_800699B7;
 
 extern void func_titlescreen_and_loading_800733B0();                                  /* extern */
-extern int D_800698F0;
 
 extern void func_credits_8006EE18();                                  /* extern */
 
