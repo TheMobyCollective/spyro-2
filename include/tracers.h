@@ -23,6 +23,7 @@ typedef struct {
     unsigned char unk67; //0x2D
     Colour unk68;        //0x2E
 } Tracer;
+extern Tracer D_8006A2B4[0x20]; // 0xD80
 
 void VecToShortVecScaled(Vector3D16*, Vector3D16*); // fDivVectorBy4AndMakeShort
 void ShortVecCopy(Vector3D16*, Vector3D16*); // fSetShortVector
