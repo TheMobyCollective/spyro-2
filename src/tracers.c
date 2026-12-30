@@ -1,7 +1,7 @@
 #include "common.h"
 #include "tracers.h"
 
-// https://decomp.me/scratch/HSPtC
+// https://decomp.me/scratch/9Z0rf
 INCLUDE_ASM("asm/nonmatchings/tracers", func_800502FC);
 
 // https://decomp.me/scratch/mCnvb
